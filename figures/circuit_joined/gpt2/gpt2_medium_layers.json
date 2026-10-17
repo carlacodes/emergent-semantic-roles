@@ -1,0 +1,108 @@
+{
+  "embeddings": {
+    "f1": 0.175,
+    "from_interrupted_run": true
+  },
+  "layer_1": {
+    "f1": 0.29,
+    "from_interrupted_run": true
+  },
+  "layer_2": {
+    "f1": 0.304,
+    "from_interrupted_run": true
+  },
+  "layer_3": {
+    "f1": 0.298,
+    "from_interrupted_run": true
+  },
+  "layer_4": {
+    "f1": 0.292,
+    "from_interrupted_run": true
+  },
+  "layer_5": {
+    "f1": 0.303,
+    "from_interrupted_run": true
+  },
+  "layer_6": {
+    "f1": 0.316,
+    "from_interrupted_run": true
+  },
+  "layer_7": {
+    "f1": 0.342,
+    "from_interrupted_run": true
+  },
+  "layer_8": {
+    "f1": 0.324,
+    "from_interrupted_run": true
+  },
+  "layer_9": {
+    "f1": 0.34299999999999997,
+    "from_interrupted_run": true
+  },
+  "layer_10": {
+    "f1": 0.382,
+    "from_interrupted_run": true
+  },
+  "layer_11": {
+    "f1": 0.366,
+    "from_interrupted_run": true
+  },
+  "layer_12": {
+    "f1": 0.434,
+    "from_interrupted_run": true
+  },
+  "layer_13": {
+    "f1": 0.4,
+    "from_interrupted_run": true
+  },
+  "layer_14": {
+    "f1": 0.41100000000000003,
+    "from_interrupted_run": true
+  },
+  "layer_15": {
+    "f1": 0.415,
+    "from_interrupted_run": true
+  },
+  "layer_16": {
+    "f1": 0.39,
+    "from_interrupted_run": true
+  },
+  "layer_17": {
+    "f1": 0.414,
+    "from_interrupted_run": true
+  },
+  "layer_18": {
+    "f1": 0.43700000000000006,
+    "from_interrupted_run": true
+  },
+  "layer_19": {
+    "start_acc": 0.46000000834465027,
+    "end_acc": 0.4399999976158142,
+    "f1": 0.40205923778460795
+  },
+  "layer_20": {
+    "start_acc": 0.49000000953674316,
+    "end_acc": 0.43799999356269836,
+    "f1": 0.3926988180301742
+  },
+  "layer_21": {
+    "start_acc": 0.5019999742507935,
+    "end_acc": 0.4519999921321869,
+    "f1": 0.44248077469794106
+  },
+  "layer_22": {
+    "start_acc": 0.4440000057220459,
+    "end_acc": 0.4560000002384186,
+    "f1": 0.41721190652235135
+  },
+  "layer_23": {
+    "start_acc": 0.4399999976158142,
+    "end_acc": 0.45399999618530273,
+    "f1": 0.42732308281477266
+  },
+  "layer_24": {
+    "start_acc": 0.30399999022483826,
+    "end_acc": 0.3499999940395355,
+    "f1": 0.3131172163845994
+  }
+}

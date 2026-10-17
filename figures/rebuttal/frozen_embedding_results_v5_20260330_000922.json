@@ -1,0 +1,144 @@
+{
+  "seeds": [
+    42,
+    1042,
+    2042,
+    3042,
+    4042
+  ],
+  "configs": [
+    "tiny"
+  ],
+  "pretrained_source": "figures/rebuttal/frozen_embedding_results_v4_20260325_233353.json",
+  "random_baseline_source": "rerun with seed fix (seed passed to _train_impl)",
+  "results": {
+    "tiny": {
+      "fully_frozen": {
+        "pretrained_f1_mean": 0.1954,
+        "pretrained_f1_std": 0.0039,
+        "pretrained_f1_all": [
+          0.199,
+          0.1927,
+          0.2008,
+          0.1939,
+          0.1906
+        ],
+        "random_f1_mean": 0.2341,
+        "random_f1_std": 0.016,
+        "random_f1_all": [
+          0.2271,
+          0.2212,
+          0.2511,
+          0.2158,
+          0.2551
+        ],
+        "emergence_mean": -0.0387,
+        "n_seeds": 5
+      },
+      "sep_only": {
+        "pretrained_f1_mean": 0.2393,
+        "pretrained_f1_std": 0.0098,
+        "pretrained_f1_all": [
+          0.2493,
+          0.225,
+          0.2416,
+          0.2309,
+          0.2495
+        ],
+        "random_f1_mean": 0.2439,
+        "random_f1_std": 0.013,
+        "random_f1_all": [
+          0.2374,
+          0.2275,
+          0.2568,
+          0.2365,
+          0.2616
+        ],
+        "emergence_mean": -0.0047,
+        "n_seeds": 5
+      }
+    }
+  },
+  "raw_random_results": [
+    {
+      "config_name": "tiny",
+      "freeze_mode": "fully_frozen",
+      "random_baseline": true,
+      "seed": 42,
+      "f1": 0.2271470230009991,
+      "model_dir": "/models/TinyQA_spe200k_frozen_random_20260329-230716"
+    },
+    {
+      "config_name": "tiny",
+      "freeze_mode": "fully_frozen",
+      "random_baseline": true,
+      "seed": 1042,
+      "f1": 0.22120215351287484,
+      "model_dir": "/models/TinyQA_spe200k_frozen_random_20260329-230716"
+    },
+    {
+      "config_name": "tiny",
+      "freeze_mode": "fully_frozen",
+      "random_baseline": true,
+      "seed": 2042,
+      "f1": 0.2510508635969035,
+      "model_dir": "/models/TinyQA_spe200k_frozen_random_20260329-230718"
+    },
+    {
+      "config_name": "tiny",
+      "freeze_mode": "fully_frozen",
+      "random_baseline": true,
+      "seed": 3042,
+      "f1": 0.21584417339898315,
+      "model_dir": "/models/TinyQA_spe200k_frozen_random_20260329-230723"
+    },
+    {
+      "config_name": "tiny",
+      "freeze_mode": "fully_frozen",
+      "random_baseline": true,
+      "seed": 4042,
+      "f1": 0.25508193815051333,
+      "model_dir": "/models/TinyQA_spe200k_frozen_random_20260329-230722"
+    },
+    {
+      "config_name": "tiny",
+      "freeze_mode": "sep_only",
+      "random_baseline": true,
+      "seed": 42,
+      "f1": 0.23736200261364518,
+      "model_dir": "/models/TinyQA_spe200k_frozen_random_20260329-230723"
+    },
+    {
+      "config_name": "tiny",
+      "freeze_mode": "sep_only",
+      "random_baseline": true,
+      "seed": 1042,
+      "f1": 0.22749735389978215,
+      "model_dir": "/models/TinyQA_spe200k_frozen_random_20260329-230723"
+    },
+    {
+      "config_name": "tiny",
+      "freeze_mode": "sep_only",
+      "random_baseline": true,
+      "seed": 2042,
+      "f1": 0.25677870656538576,
+      "model_dir": "/models/TinyQA_spe200k_frozen_random_20260329-230725"
+    },
+    {
+      "config_name": "tiny",
+      "freeze_mode": "sep_only",
+      "random_baseline": true,
+      "seed": 3042,
+      "f1": 0.23648008115364452,
+      "model_dir": "/models/TinyQA_spe200k_frozen_random_20260329-230729"
+    },
+    {
+      "config_name": "tiny",
+      "freeze_mode": "sep_only",
+      "random_baseline": true,
+      "seed": 4042,
+      "f1": 0.26159287524684577,
+      "model_dir": "/models/TinyQA_spe200k_frozen_random_20260329-230732"
+    }
+  ]
+}

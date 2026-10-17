@@ -1,0 +1,30 @@
+{
+  "tiny": {
+    "fully_frozen_f1": 0.1906,
+    "original_frozen_f1": 0.342,
+    "random_f1": 0.2517,
+    "emergence_fully_frozen": -0.0612,
+    "emergence_original": 0.0903
+  },
+  "small": {
+    "fully_frozen_f1": 0.206,
+    "original_frozen_f1": 0.3477,
+    "random_f1": 0.2868,
+    "emergence_fully_frozen": -0.0807,
+    "emergence_original": 0.0609
+  },
+  "base": {
+    "fully_frozen_f1": 0.2226,
+    "original_frozen_f1": 0.3944,
+    "random_f1": 0.2991,
+    "emergence_fully_frozen": -0.0765,
+    "emergence_original": 0.0953
+  },
+  "medium": {
+    "fully_frozen_f1": 0.2229,
+    "original_frozen_f1": 0.388,
+    "random_f1": 0.3163,
+    "emergence_fully_frozen": -0.0934,
+    "emergence_original": 0.0717
+  }
+}

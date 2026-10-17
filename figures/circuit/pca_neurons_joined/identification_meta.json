@@ -1,0 +1,53 @@
+{
+  "n_examples": 500,
+  "max_samples": 500,
+  "separator": " [SEP] ",
+  "checkpoint": "toy_llm_qasrl_finetuned.pth",
+  "sample_input": "what might be oxygenated ? [SEP] Plans to artificially oxygenate areas of the Baltic that have experienced eutrophication have been proposed by the University of Gothenburg and Inocean AB .",
+  "role_counts": {
+    "tiny": {
+      "Patient": 4,
+      "null": 1,
+      "Time": 4,
+      "Agent": 7,
+      "Instrument": 8,
+      "Manner": 3,
+      "Theme": 9,
+      "Location": 1,
+      "Reason": 3
+    },
+    "small": {
+      "Time": 21,
+      "Manner": 14,
+      "Location": 9,
+      "Agent": 12,
+      "Patient": 3,
+      "Theme": 7,
+      "null": 2,
+      "Reason": 7,
+      "Instrument": 5
+    },
+    "base": {
+      "Agent": 25,
+      "Time": 21,
+      "Theme": 18,
+      "null": 4,
+      "Instrument": 7,
+      "Location": 15,
+      "Manner": 10,
+      "Patient": 8,
+      "Reason": 12
+    },
+    "medium": {
+      "Time": 34,
+      "Agent": 28,
+      "Location": 16,
+      "Instrument": 13,
+      "Theme": 35,
+      "Manner": 12,
+      "null": 5,
+      "Reason": 15,
+      "Patient": 2
+    }
+  }
+}

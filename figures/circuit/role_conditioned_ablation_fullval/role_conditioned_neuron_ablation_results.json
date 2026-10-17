@@ -1,0 +1,1934 @@
+{
+  "n_seeds": 5,
+  "seeds": [
+    42,
+    43,
+    44,
+    45,
+    46
+  ],
+  "n_epochs": 10,
+  "roles": [
+    "Agent",
+    "Location",
+    "Time",
+    "Manner"
+  ],
+  "metric": "last_epoch_exact_span_match",
+  "tiny": {
+    "per_seed": [
+      {
+        "config": "tiny",
+        "seed": 42,
+        "baseline_per_role": {
+          "Theme": 0.04995287464655985,
+          "Manner": 0.0,
+          "Agent": 0.0625,
+          "Location": 0.03763440860215054,
+          "Time": 0.029914529914529916,
+          "Reason": 0.0136986301369863,
+          "Other": 0.0,
+          "Recipient": 0.0,
+          "Overall": 0.04580852038479157
+        },
+        "ablation_per_role": {
+          "Agent": {
+            "n_neurons": 10,
+            "baseline_role_f1": 0.0625,
+            "ablated_role_f1": 0.078125,
+            "delta": 0.015625,
+            "all_roles_ablated_f1": {
+              "Theme": 0.051837888784165884,
+              "Manner": 0.0,
+              "Agent": 0.078125,
+              "Location": 0.026881720430107527,
+              "Time": 0.03418803418803419,
+              "Reason": 0.0136986301369863,
+              "Other": 0.0,
+              "Recipient": 0.0,
+              "Overall": 0.04993128721942281
+            }
+          },
+          "Location": {
+            "n_neurons": 5,
+            "baseline_role_f1": 0.03763440860215054,
+            "ablated_role_f1": 0.04838709677419355,
+            "delta": 0.010752688172043008,
+            "all_roles_ablated_f1": {
+              "Theme": 0.057492931196983975,
+              "Manner": 0.0,
+              "Agent": 0.07421875,
+              "Location": 0.04838709677419355,
+              "Time": 0.021367521367521368,
+              "Reason": 0.0,
+              "Other": 0.0,
+              "Recipient": 0.0,
+              "Overall": 0.05176362803481448
+            }
+          },
+          "Time": {
+            "n_neurons": 10,
+            "baseline_role_f1": 0.029914529914529916,
+            "ablated_role_f1": 0.038461538461538464,
+            "delta": 0.008547008547008548,
+            "all_roles_ablated_f1": {
+              "Theme": 0.0471253534401508,
+              "Manner": 0.0,
+              "Agent": 0.068359375,
+              "Location": 0.043010752688172046,
+              "Time": 0.038461538461538464,
+              "Reason": 0.0136986301369863,
+              "Other": 0.0,
+              "Recipient": 0.0,
+              "Overall": 0.047182775996335316
+            }
+          },
+          "Manner": {
+            "n_neurons": 2,
+            "baseline_role_f1": 0.0,
+            "ablated_role_f1": 0.0,
+            "delta": 0.0,
+            "all_roles_ablated_f1": {
+              "Theme": 0.0527803958529689,
+              "Manner": 0.0,
+              "Agent": 0.0625,
+              "Location": 0.03763440860215054,
+              "Time": 0.029914529914529916,
+              "Reason": 0.0136986301369863,
+              "Other": 0.0,
+              "Recipient": 0.0,
+              "Overall": 0.047182775996335316
+            }
+          }
+        }
+      },
+      {
+        "config": "tiny",
+        "seed": 43,
+        "baseline_per_role": {
+          "Theme": 0.05466540999057493,
+          "Manner": 0.0,
+          "Agent": 0.1171875,
+          "Location": 0.03225806451612903,
+          "Time": 0.029914529914529916,
+          "Reason": 0.0136986301369863,
+          "Other": 0.0,
+          "Recipient": 0.0,
+          "Overall": 0.060467246907924876
+        },
+        "ablation_per_role": {
+          "Agent": {
+            "n_neurons": 10,
+            "baseline_role_f1": 0.1171875,
+            "ablated_role_f1": 0.12890625,
+            "delta": 0.01171875,
+            "all_roles_ablated_f1": {
+              "Theme": 0.05372290292177191,
+              "Manner": 0.0,
+              "Agent": 0.12890625,
+              "Location": 0.026881720430107527,
+              "Time": 0.029914529914529916,
+              "Reason": 0.0136986301369863,
+              "Other": 0.0,
+              "Recipient": 0.0,
+              "Overall": 0.062299587723316535
+            }
+          },
+          "Location": {
+            "n_neurons": 5,
+            "baseline_role_f1": 0.03225806451612903,
+            "ablated_role_f1": 0.03225806451612903,
+            "delta": 0.0,
+            "all_roles_ablated_f1": {
+              "Theme": 0.061262959472196045,
+              "Manner": 0.0,
+              "Agent": 0.13671875,
+              "Location": 0.03225806451612903,
+              "Time": 0.029914529914529916,
+              "Reason": 0.0136986301369863,
+              "Other": 0.0,
+              "Recipient": 0.0,
+              "Overall": 0.06825469537333945
+            }
+          },
+          "Time": {
+            "n_neurons": 10,
+            "baseline_role_f1": 0.029914529914529916,
+            "ablated_role_f1": 0.02564102564102564,
+            "delta": -0.004273504273504276,
+            "all_roles_ablated_f1": {
+              "Theme": 0.060320452403393024,
+              "Manner": 0.0,
+              "Agent": 0.14453125,
+              "Location": 0.026881720430107527,
+              "Time": 0.02564102564102564,
+              "Reason": 0.0,
+              "Other": 0.0,
+              "Recipient": 0.0,
+              "Overall": 0.06825469537333945
+            }
+          },
+          "Manner": {
+            "n_neurons": 2,
+            "baseline_role_f1": 0.0,
+            "ablated_role_f1": 0.0,
+            "delta": 0.0,
+            "all_roles_ablated_f1": {
+              "Theme": 0.05655042412818096,
+              "Manner": 0.0,
+              "Agent": 0.123046875,
+              "Location": 0.026881720430107527,
+              "Time": 0.029914529914529916,
+              "Reason": 0.0,
+              "Other": 0.0,
+              "Recipient": 0.0,
+              "Overall": 0.06184150251946862
+            }
+          }
+        }
+      },
+      {
+        "config": "tiny",
+        "seed": 44,
+        "baseline_per_role": {
+          "Theme": 0.04995287464655985,
+          "Manner": 0.0,
+          "Agent": 0.154296875,
+          "Location": 0.043010752688172046,
+          "Time": 0.038461538461538464,
+          "Reason": 0.0273972602739726,
+          "Other": 0.0,
+          "Recipient": 0.0,
+          "Overall": 0.06917086578103528
+        },
+        "ablation_per_role": {
+          "Agent": {
+            "n_neurons": 10,
+            "baseline_role_f1": 0.154296875,
+            "ablated_role_f1": 0.158203125,
+            "delta": 0.00390625,
+            "all_roles_ablated_f1": {
+              "Theme": 0.05372290292177191,
+              "Manner": 0.0,
+              "Agent": 0.158203125,
+              "Location": 0.03763440860215054,
+              "Time": 0.038461538461538464,
+              "Reason": 0.0273972602739726,
+              "Other": 0.0,
+              "Recipient": 0.0,
+              "Overall": 0.07146129180027486
+            }
+          },
+          "Location": {
+            "n_neurons": 5,
+            "baseline_role_f1": 0.043010752688172046,
+            "ablated_role_f1": 0.03763440860215054,
+            "delta": -0.0053763440860215075,
+            "all_roles_ablated_f1": {
+              "Theme": 0.04995287464655985,
+              "Manner": 0.0,
+              "Agent": 0.1640625,
+              "Location": 0.03763440860215054,
+              "Time": 0.03418803418803419,
+              "Reason": 0.0273972602739726,
+              "Other": 0.0,
+              "Recipient": 0.0,
+              "Overall": 0.07054512139257901
+            }
+          },
+          "Time": {
+            "n_neurons": 10,
+            "baseline_role_f1": 0.038461538461538464,
+            "ablated_role_f1": 0.038461538461538464,
+            "delta": 0.0,
+            "all_roles_ablated_f1": {
+              "Theme": 0.049010367577756835,
+              "Manner": 0.0,
+              "Agent": 0.142578125,
+              "Location": 0.03225806451612903,
+              "Time": 0.038461538461538464,
+              "Reason": 0.0273972602739726,
+              "Other": 0.0,
+              "Recipient": 0.0,
+              "Overall": 0.06504809894640404
+            }
+          },
+          "Manner": {
+            "n_neurons": 2,
+            "baseline_role_f1": 0.0,
+            "ablated_role_f1": 0.0,
+            "delta": 0.0,
+            "all_roles_ablated_f1": {
+              "Theme": 0.04806786050895382,
+              "Manner": 0.0,
+              "Agent": 0.16015625,
+              "Location": 0.03225806451612903,
+              "Time": 0.02564102564102564,
+              "Reason": 0.0273972602739726,
+              "Other": 0.0,
+              "Recipient": 0.0,
+              "Overall": 0.0673385249656436
+            }
+          }
+        }
+      },
+      {
+        "config": "tiny",
+        "seed": 45,
+        "baseline_per_role": {
+          "Theme": 0.05089538171536286,
+          "Manner": 0.0,
+          "Agent": 0.185546875,
+          "Location": 0.010752688172043012,
+          "Time": 0.021367521367521368,
+          "Reason": 0.0136986301369863,
+          "Other": 0.0,
+          "Recipient": 0.0,
+          "Overall": 0.07191937700412276
+        },
+        "ablation_per_role": {
+          "Agent": {
+            "n_neurons": 10,
+            "baseline_role_f1": 0.185546875,
+            "ablated_role_f1": 0.197265625,
+            "delta": 0.01171875,
+            "all_roles_ablated_f1": {
+              "Theme": 0.05089538171536286,
+              "Manner": 0.0,
+              "Agent": 0.197265625,
+              "Location": 0.005376344086021506,
+              "Time": 0.01282051282051282,
+              "Reason": 0.0,
+              "Other": 0.0,
+              "Recipient": 0.0,
+              "Overall": 0.0728355474118186
+            }
+          },
+          "Location": {
+            "n_neurons": 5,
+            "baseline_role_f1": 0.010752688172043012,
+            "ablated_role_f1": 0.021505376344086023,
+            "delta": 0.010752688172043012,
+            "all_roles_ablated_f1": {
+              "Theme": 0.051837888784165884,
+              "Manner": 0.0,
+              "Agent": 0.19140625,
+              "Location": 0.021505376344086023,
+              "Time": 0.029914529914529916,
+              "Reason": 0.0,
+              "Other": 0.0,
+              "Recipient": 0.0,
+              "Overall": 0.07512597343105817
+            }
+          },
+          "Time": {
+            "n_neurons": 10,
+            "baseline_role_f1": 0.021367521367521368,
+            "ablated_role_f1": 0.03418803418803419,
+            "delta": 0.012820512820512824,
+            "all_roles_ablated_f1": {
+              "Theme": 0.04995287464655985,
+              "Manner": 0.0,
+              "Agent": 0.193359375,
+              "Location": 0.016129032258064516,
+              "Time": 0.03418803418803419,
+              "Reason": 0.0136986301369863,
+              "Other": 0.0,
+              "Recipient": 0.0,
+              "Overall": 0.07512597343105817
+            }
+          },
+          "Manner": {
+            "n_neurons": 2,
+            "baseline_role_f1": 0.0,
+            "ablated_role_f1": 0.0,
+            "delta": 0.0,
+            "all_roles_ablated_f1": {
+              "Theme": 0.049010367577756835,
+              "Manner": 0.0,
+              "Agent": 0.154296875,
+              "Location": 0.016129032258064516,
+              "Time": 0.02564102564102564,
+              "Reason": 0.0,
+              "Other": 0.0,
+              "Recipient": 0.0,
+              "Overall": 0.0641319285387082
+            }
+          }
+        }
+      },
+      {
+        "config": "tiny",
+        "seed": 46,
+        "baseline_per_role": {
+          "Theme": 0.04429783223374175,
+          "Manner": 0.0,
+          "Agent": 0.146484375,
+          "Location": 0.016129032258064516,
+          "Time": 0.05128205128205128,
+          "Reason": 0.0136986301369863,
+          "Other": 0.0,
+          "Recipient": 0.0,
+          "Overall": 0.06321575813101236
+        },
+        "ablation_per_role": {
+          "Agent": {
+            "n_neurons": 10,
+            "baseline_role_f1": 0.146484375,
+            "ablated_role_f1": 0.171875,
+            "delta": 0.025390625,
+            "all_roles_ablated_f1": {
+              "Theme": 0.04806786050895382,
+              "Manner": 0.0,
+              "Agent": 0.171875,
+              "Location": 0.021505376344086023,
+              "Time": 0.038461538461538464,
+              "Reason": 0.0136986301369863,
+              "Other": 0.0,
+              "Recipient": 0.0,
+              "Overall": 0.0700870361887311
+            }
+          },
+          "Location": {
+            "n_neurons": 5,
+            "baseline_role_f1": 0.016129032258064516,
+            "ablated_role_f1": 0.016129032258064516,
+            "delta": 0.0,
+            "all_roles_ablated_f1": {
+              "Theme": 0.04995287464655985,
+              "Manner": 0.0,
+              "Agent": 0.1484375,
+              "Location": 0.016129032258064516,
+              "Time": 0.04700854700854701,
+              "Reason": 0.0,
+              "Other": 0.0,
+              "Recipient": 0.0,
+              "Overall": 0.06550618415025194
+            }
+          },
+          "Time": {
+            "n_neurons": 10,
+            "baseline_role_f1": 0.05128205128205128,
+            "ablated_role_f1": 0.0641025641025641,
+            "delta": 0.012820512820512817,
+            "all_roles_ablated_f1": {
+              "Theme": 0.04806786050895382,
+              "Manner": 0.0,
+              "Agent": 0.158203125,
+              "Location": 0.010752688172043012,
+              "Time": 0.0641025641025641,
+              "Reason": 0.0136986301369863,
+              "Other": 0.0,
+              "Recipient": 0.0,
+              "Overall": 0.06871278057718735
+            }
+          },
+          "Manner": {
+            "n_neurons": 2,
+            "baseline_role_f1": 0.0,
+            "ablated_role_f1": 0.0,
+            "delta": 0.0,
+            "all_roles_ablated_f1": {
+              "Theme": 0.04429783223374175,
+              "Manner": 0.0,
+              "Agent": 0.154296875,
+              "Location": 0.021505376344086023,
+              "Time": 0.04700854700854701,
+              "Reason": 0.0136986301369863,
+              "Other": 0.0,
+              "Recipient": 0.0,
+              "Overall": 0.06504809894640404
+            }
+          }
+        }
+      }
+    ],
+    "aggregate": {
+      "Agent": {
+        "n_neurons": 10,
+        "n_seeds": 5,
+        "baseline_mean": 0.133203125,
+        "baseline_std": 0.04151298154455724,
+        "ablated_mean": 0.146875,
+        "ablated_std": 0.04084600342865566,
+        "delta_mean": 0.013671875,
+        "delta_std": 0.006987712429686843,
+        "delta_pct_mean": 1.3671875,
+        "delta_pct_std": 0.6987712429686843
+      },
+      "Location": {
+        "n_neurons": 5,
+        "n_seeds": 5,
+        "baseline_mean": 0.027956989247311825,
+        "baseline_std": 0.012447136454613147,
+        "ablated_mean": 0.031182795698924737,
+        "ablated_std": 0.011480729303259475,
+        "delta_mean": 0.0032258064516129024,
+        "delta_std": 0.0064516129032258064,
+        "delta_pct_mean": 0.32258064516129026,
+        "delta_pct_std": 0.6451612903225806
+      },
+      "Time": {
+        "n_neurons": 10,
+        "n_seeds": 5,
+        "baseline_mean": 0.03418803418803419,
+        "baseline_std": 0.010112956894187378,
+        "ablated_mean": 0.040170940170940174,
+        "ablated_std": 0.012848971263566586,
+        "delta_mean": 0.0059829059829059825,
+        "delta_std": 0.006943622568064924,
+        "delta_pct_mean": 0.5982905982905983,
+        "delta_pct_std": 0.6943622568064924
+      },
+      "Manner": {
+        "n_neurons": 2,
+        "n_seeds": 5,
+        "baseline_mean": 0.0,
+        "baseline_std": 0.0,
+        "ablated_mean": 0.0,
+        "ablated_std": 0.0,
+        "delta_mean": 0.0,
+        "delta_std": 0.0,
+        "delta_pct_mean": 0.0,
+        "delta_pct_std": 0.0
+      }
+    }
+  },
+  "small": {
+    "per_seed": [
+      {
+        "config": "small",
+        "seed": 42,
+        "baseline_per_role": {
+          "Theme": 0.15080113100848255,
+          "Manner": 0.05,
+          "Agent": 0.435546875,
+          "Location": 0.10215053763440861,
+          "Time": 0.41025641025641024,
+          "Reason": 0.0273972602739726,
+          "Other": 0.2,
+          "Recipient": 0.0,
+          "Overall": 0.23270728355474118
+        },
+        "ablation_per_role": {
+          "Agent": {
+            "n_neurons": 23,
+            "baseline_role_f1": 0.435546875,
+            "ablated_role_f1": 0.4296875,
+            "delta": -0.005859375,
+            "all_roles_ablated_f1": {
+              "Theme": 0.14326107445805844,
+              "Manner": 0.05,
+              "Agent": 0.4296875,
+              "Location": 0.12903225806451613,
+              "Time": 0.4230769230769231,
+              "Reason": 0.0,
+              "Other": 0.06666666666666667,
+              "Recipient": 0.0,
+              "Overall": 0.22950068712780577
+            }
+          },
+          "Location": {
+            "n_neurons": 10,
+            "baseline_role_f1": 0.10215053763440861,
+            "ablated_role_f1": 0.10215053763440861,
+            "delta": 0.0,
+            "all_roles_ablated_f1": {
+              "Theme": 0.1536286522148916,
+              "Manner": 0.06,
+              "Agent": 0.439453125,
+              "Location": 0.10215053763440861,
+              "Time": 0.41025641025641024,
+              "Reason": 0.0136986301369863,
+              "Other": 0.2,
+              "Recipient": 0.0,
+              "Overall": 0.23499770957398075
+            }
+          },
+          "Time": {
+            "n_neurons": 7,
+            "baseline_role_f1": 0.41025641025641024,
+            "ablated_role_f1": 0.41025641025641024,
+            "delta": 0.0,
+            "all_roles_ablated_f1": {
+              "Theme": 0.15551366635249764,
+              "Manner": 0.05,
+              "Agent": 0.4296875,
+              "Location": 0.11290322580645161,
+              "Time": 0.41025641025641024,
+              "Reason": 0.0136986301369863,
+              "Other": 0.2,
+              "Recipient": 0.0,
+              "Overall": 0.23408153916628494
+            }
+          },
+          "Manner": {
+            "n_neurons": 9,
+            "baseline_role_f1": 0.05,
+            "ablated_role_f1": 0.06,
+            "delta": 0.009999999999999995,
+            "all_roles_ablated_f1": {
+              "Theme": 0.15080113100848255,
+              "Manner": 0.06,
+              "Agent": 0.4375,
+              "Location": 0.0967741935483871,
+              "Time": 0.41025641025641024,
+              "Reason": 0.0136986301369863,
+              "Other": 0.2,
+              "Recipient": 0.0,
+              "Overall": 0.23270728355474118
+            }
+          }
+        }
+      },
+      {
+        "config": "small",
+        "seed": 43,
+        "baseline_per_role": {
+          "Theme": 0.15928369462770972,
+          "Manner": 0.05,
+          "Agent": 0.421875,
+          "Location": 0.10215053763440861,
+          "Time": 0.3888888888888889,
+          "Reason": 0.0,
+          "Other": 0.06666666666666667,
+          "Recipient": 0.0,
+          "Overall": 0.22950068712780577
+        },
+        "ablation_per_role": {
+          "Agent": {
+            "n_neurons": 23,
+            "baseline_role_f1": 0.421875,
+            "ablated_role_f1": 0.42578125,
+            "delta": 0.00390625,
+            "all_roles_ablated_f1": {
+              "Theme": 0.15928369462770972,
+              "Manner": 0.03,
+              "Agent": 0.42578125,
+              "Location": 0.11290322580645161,
+              "Time": 0.41025641025641024,
+              "Reason": 0.0,
+              "Other": 0.06666666666666667,
+              "Recipient": 0.0,
+              "Overall": 0.23270728355474118
+            }
+          },
+          "Location": {
+            "n_neurons": 10,
+            "baseline_role_f1": 0.10215053763440861,
+            "ablated_role_f1": 0.10215053763440861,
+            "delta": 0.0,
+            "all_roles_ablated_f1": {
+              "Theme": 0.1649387370405278,
+              "Manner": 0.04,
+              "Agent": 0.427734375,
+              "Location": 0.10215053763440861,
+              "Time": 0.3888888888888889,
+              "Reason": 0.0,
+              "Other": 0.06666666666666667,
+              "Recipient": 0.0,
+              "Overall": 0.2331653687585891
+            }
+          },
+          "Time": {
+            "n_neurons": 7,
+            "baseline_role_f1": 0.3888888888888889,
+            "ablated_role_f1": 0.4017094017094017,
+            "delta": 0.01282051282051283,
+            "all_roles_ablated_f1": {
+              "Theme": 0.16211121583411875,
+              "Manner": 0.06,
+              "Agent": 0.41796875,
+              "Location": 0.10215053763440861,
+              "Time": 0.4017094017094017,
+              "Reason": 0.0,
+              "Other": 0.06666666666666667,
+              "Recipient": 0.0,
+              "Overall": 0.23179111314704534
+            }
+          },
+          "Manner": {
+            "n_neurons": 9,
+            "baseline_role_f1": 0.05,
+            "ablated_role_f1": 0.05,
+            "delta": 0.0,
+            "all_roles_ablated_f1": {
+              "Theme": 0.1536286522148916,
+              "Manner": 0.05,
+              "Agent": 0.423828125,
+              "Location": 0.11290322580645161,
+              "Time": 0.4017094017094017,
+              "Reason": 0.0136986301369863,
+              "Other": 0.0,
+              "Recipient": 0.0,
+              "Overall": 0.22950068712780577
+            }
+          }
+        }
+      },
+      {
+        "config": "small",
+        "seed": 44,
+        "baseline_per_role": {
+          "Theme": 0.15457115928369464,
+          "Manner": 0.03,
+          "Agent": 0.421875,
+          "Location": 0.13978494623655913,
+          "Time": 0.4017094017094017,
+          "Reason": 0.0136986301369863,
+          "Other": 0.06666666666666667,
+          "Recipient": 0.0,
+          "Overall": 0.23133302794319743
+        },
+        "ablation_per_role": {
+          "Agent": {
+            "n_neurons": 23,
+            "baseline_role_f1": 0.421875,
+            "ablated_role_f1": 0.40625,
+            "delta": -0.015625,
+            "all_roles_ablated_f1": {
+              "Theme": 0.13100848256361922,
+              "Manner": 0.03,
+              "Agent": 0.40625,
+              "Location": 0.10215053763440861,
+              "Time": 0.3803418803418803,
+              "Reason": 0.0136986301369863,
+              "Other": 0.06666666666666667,
+              "Recipient": 0.0,
+              "Overall": 0.21071919377004122
+            }
+          },
+          "Location": {
+            "n_neurons": 10,
+            "baseline_role_f1": 0.13978494623655913,
+            "ablated_role_f1": 0.14516129032258066,
+            "delta": 0.005376344086021528,
+            "all_roles_ablated_f1": {
+              "Theme": 0.1526861451460886,
+              "Manner": 0.04,
+              "Agent": 0.408203125,
+              "Location": 0.14516129032258066,
+              "Time": 0.4017094017094017,
+              "Reason": 0.0136986301369863,
+              "Other": 0.06666666666666667,
+              "Recipient": 0.0,
+              "Overall": 0.22812643151626202
+            }
+          },
+          "Time": {
+            "n_neurons": 7,
+            "baseline_role_f1": 0.4017094017094017,
+            "ablated_role_f1": 0.405982905982906,
+            "delta": 0.004273504273504258,
+            "all_roles_ablated_f1": {
+              "Theme": 0.15551366635249764,
+              "Manner": 0.03,
+              "Agent": 0.40625,
+              "Location": 0.13440860215053763,
+              "Time": 0.405982905982906,
+              "Reason": 0.0136986301369863,
+              "Other": 0.06666666666666667,
+              "Recipient": 0.0,
+              "Overall": 0.22812643151626202
+            }
+          },
+          "Manner": {
+            "n_neurons": 9,
+            "baseline_role_f1": 0.03,
+            "ablated_role_f1": 0.03,
+            "delta": 0.0,
+            "all_roles_ablated_f1": {
+              "Theme": 0.1460885956644675,
+              "Manner": 0.03,
+              "Agent": 0.421875,
+              "Location": 0.13440860215053763,
+              "Time": 0.3888888888888889,
+              "Reason": 0.0136986301369863,
+              "Other": 0.06666666666666667,
+              "Recipient": 0.0,
+              "Overall": 0.22537792029317452
+            }
+          }
+        }
+      },
+      {
+        "config": "small",
+        "seed": 45,
+        "baseline_per_role": {
+          "Theme": 0.14043355325164938,
+          "Manner": 0.03,
+          "Agent": 0.36328125,
+          "Location": 0.08064516129032258,
+          "Time": 0.36324786324786323,
+          "Reason": 0.0136986301369863,
+          "Other": 0.06666666666666667,
+          "Recipient": 0.0,
+          "Overall": 0.2015574896930829
+        },
+        "ablation_per_role": {
+          "Agent": {
+            "n_neurons": 23,
+            "baseline_role_f1": 0.36328125,
+            "ablated_role_f1": 0.369140625,
+            "delta": 0.005859375,
+            "all_roles_ablated_f1": {
+              "Theme": 0.13289349670122527,
+              "Manner": 0.01,
+              "Agent": 0.369140625,
+              "Location": 0.11827956989247312,
+              "Time": 0.3333333333333333,
+              "Reason": 0.0136986301369863,
+              "Other": 0.06666666666666667,
+              "Recipient": 0.0,
+              "Overall": 0.1983508932661475
+            }
+          },
+          "Location": {
+            "n_neurons": 10,
+            "baseline_role_f1": 0.08064516129032258,
+            "ablated_role_f1": 0.08602150537634409,
+            "delta": 0.0053763440860215145,
+            "all_roles_ablated_f1": {
+              "Theme": 0.1423185673892554,
+              "Manner": 0.03,
+              "Agent": 0.369140625,
+              "Location": 0.08602150537634409,
+              "Time": 0.3547008547008547,
+              "Reason": 0.0136986301369863,
+              "Other": 0.06666666666666667,
+              "Recipient": 0.0,
+              "Overall": 0.2033898305084746
+            }
+          },
+          "Time": {
+            "n_neurons": 7,
+            "baseline_role_f1": 0.36324786324786323,
+            "ablated_role_f1": 0.3888888888888889,
+            "delta": 0.02564102564102566,
+            "all_roles_ablated_f1": {
+              "Theme": 0.14420358152686144,
+              "Manner": 0.02,
+              "Agent": 0.365234375,
+              "Location": 0.0913978494623656,
+              "Time": 0.3888888888888889,
+              "Reason": 0.0,
+              "Other": 0.06666666666666667,
+              "Recipient": 0.0,
+              "Overall": 0.20659642693541
+            }
+          },
+          "Manner": {
+            "n_neurons": 9,
+            "baseline_role_f1": 0.03,
+            "ablated_role_f1": 0.02,
+            "delta": -0.009999999999999998,
+            "all_roles_ablated_f1": {
+              "Theme": 0.1357210179076343,
+              "Manner": 0.02,
+              "Agent": 0.361328125,
+              "Location": 0.06989247311827956,
+              "Time": 0.36752136752136755,
+              "Reason": 0.0,
+              "Other": 0.06666666666666667,
+              "Recipient": 0.0,
+              "Overall": 0.19743472285845168
+            }
+          }
+        }
+      },
+      {
+        "config": "small",
+        "seed": 46,
+        "baseline_per_role": {
+          "Theme": 0.15174363807728558,
+          "Manner": 0.08,
+          "Agent": 0.408203125,
+          "Location": 0.11290322580645161,
+          "Time": 0.41025641025641024,
+          "Reason": 0.0,
+          "Other": 0.06666666666666667,
+          "Recipient": 0.0,
+          "Overall": 0.22721026110856618
+        },
+        "ablation_per_role": {
+          "Agent": {
+            "n_neurons": 23,
+            "baseline_role_f1": 0.408203125,
+            "ablated_role_f1": 0.4140625,
+            "delta": 0.005859375,
+            "all_roles_ablated_f1": {
+              "Theme": 0.1536286522148916,
+              "Manner": 0.04,
+              "Agent": 0.4140625,
+              "Location": 0.11827956989247312,
+              "Time": 0.3717948717948718,
+              "Reason": 0.0136986301369863,
+              "Other": 0.06666666666666667,
+              "Recipient": 0.0,
+              "Overall": 0.2244617498854787
+            }
+          },
+          "Location": {
+            "n_neurons": 10,
+            "baseline_role_f1": 0.11290322580645161,
+            "ablated_role_f1": 0.10752688172043011,
+            "delta": -0.005376344086021501,
+            "all_roles_ablated_f1": {
+              "Theme": 0.14891611687087652,
+              "Manner": 0.07,
+              "Agent": 0.40625,
+              "Location": 0.10752688172043011,
+              "Time": 0.41025641025641024,
+              "Reason": 0.0,
+              "Other": 0.06666666666666667,
+              "Recipient": 0.0,
+              "Overall": 0.2244617498854787
+            }
+          },
+          "Time": {
+            "n_neurons": 7,
+            "baseline_role_f1": 0.41025641025641024,
+            "ablated_role_f1": 0.405982905982906,
+            "delta": -0.004273504273504258,
+            "all_roles_ablated_f1": {
+              "Theme": 0.14985862393967955,
+              "Manner": 0.07,
+              "Agent": 0.41015625,
+              "Location": 0.12365591397849462,
+              "Time": 0.405982905982906,
+              "Reason": 0.0,
+              "Other": 0.06666666666666667,
+              "Recipient": 0.0,
+              "Overall": 0.22675217590471827
+            }
+          },
+          "Manner": {
+            "n_neurons": 9,
+            "baseline_role_f1": 0.08,
+            "ablated_role_f1": 0.07,
+            "delta": -0.009999999999999995,
+            "all_roles_ablated_f1": {
+              "Theme": 0.1526861451460886,
+              "Manner": 0.07,
+              "Agent": 0.408203125,
+              "Location": 0.10752688172043011,
+              "Time": 0.4017094017094017,
+              "Reason": 0.0,
+              "Other": 0.06666666666666667,
+              "Recipient": 0.0,
+              "Overall": 0.22583600549702246
+            }
+          }
+        }
+      }
+    ],
+    "aggregate": {
+      "Agent": {
+        "n_neurons": 23,
+        "n_seeds": 5,
+        "baseline_mean": 0.41015625,
+        "baseline_std": 0.02498168274268669,
+        "ablated_mean": 0.408984375,
+        "ablated_std": 0.02159417962669571,
+        "delta_mean": -0.001171875,
+        "delta_std": 0.00843243482223551,
+        "delta_pct_mean": -0.1171875,
+        "delta_pct_std": 0.8432434822235509
+      },
+      "Location": {
+        "n_neurons": 10,
+        "n_seeds": 5,
+        "baseline_mean": 0.1075268817204301,
+        "baseline_std": 0.019234993354836895,
+        "ablated_mean": 0.10860215053763442,
+        "ablated_std": 0.019651254712362436,
+        "delta_mean": 0.0010752688172043084,
+        "delta_std": 0.004023287512660158,
+        "delta_pct_mean": 0.10752688172043084,
+        "delta_pct_std": 0.40232875126601575
+      },
+      "Time": {
+        "n_neurons": 7,
+        "n_seeds": 5,
+        "baseline_mean": 0.3948717948717949,
+        "baseline_std": 0.01764082687226521,
+        "ablated_mean": 0.4025641025641026,
+        "ablated_std": 0.0073524147581560855,
+        "delta_mean": 0.007692307692307698,
+        "delta_std": 0.010606558671787062,
+        "delta_pct_mean": 0.7692307692307698,
+        "delta_pct_std": 1.0606558671787063
+      },
+      "Manner": {
+        "n_neurons": 9,
+        "n_seeds": 5,
+        "baseline_mean": 0.048,
+        "baseline_std": 0.018330302779823362,
+        "ablated_mean": 0.046,
+        "ablated_std": 0.01854723699099141,
+        "delta_mean": -0.0019999999999999996,
+        "delta_std": 0.00748331477354788,
+        "delta_pct_mean": -0.19999999999999996,
+        "delta_pct_std": 0.748331477354788
+      }
+    }
+  },
+  "base": {
+    "per_seed": [
+      {
+        "config": "base",
+        "seed": 42,
+        "baseline_per_role": {
+          "Theme": 0.2582469368520264,
+          "Manner": 0.15,
+          "Agent": 0.453125,
+          "Location": 0.21505376344086022,
+          "Time": 0.42735042735042733,
+          "Reason": 0.0684931506849315,
+          "Other": 0.2,
+          "Recipient": 0.0,
+          "Overall": 0.30645900137425564
+        },
+        "ablation_per_role": {
+          "Agent": {
+            "n_neurons": 25,
+            "baseline_role_f1": 0.453125,
+            "ablated_role_f1": 0.43359375,
+            "delta": -0.01953125,
+            "all_roles_ablated_f1": {
+              "Theme": 0.2563619227144204,
+              "Manner": 0.14,
+              "Agent": 0.43359375,
+              "Location": 0.20430107526881722,
+              "Time": 0.42735042735042733,
+              "Reason": 0.0547945205479452,
+              "Other": 0.2,
+              "Recipient": 0.0,
+              "Overall": 0.29912963811268894
+            }
+          },
+          "Location": {
+            "n_neurons": 15,
+            "baseline_role_f1": 0.21505376344086022,
+            "ablated_role_f1": 0.20967741935483872,
+            "delta": -0.005376344086021501,
+            "all_roles_ablated_f1": {
+              "Theme": 0.2544769085768143,
+              "Manner": 0.17,
+              "Agent": 0.4453125,
+              "Location": 0.20967741935483872,
+              "Time": 0.44871794871794873,
+              "Reason": 0.0547945205479452,
+              "Other": 0.2,
+              "Recipient": 0.0,
+              "Overall": 0.3050847457627119
+            }
+          },
+          "Time": {
+            "n_neurons": 19,
+            "baseline_role_f1": 0.42735042735042733,
+            "ablated_role_f1": 0.41025641025641024,
+            "delta": -0.01709401709401709,
+            "all_roles_ablated_f1": {
+              "Theme": 0.2582469368520264,
+              "Manner": 0.15,
+              "Agent": 0.4453125,
+              "Location": 0.1881720430107527,
+              "Time": 0.41025641025641024,
+              "Reason": 0.0684931506849315,
+              "Other": 0.2,
+              "Recipient": 0.0,
+              "Overall": 0.3005038937242327
+            }
+          },
+          "Manner": {
+            "n_neurons": 20,
+            "baseline_role_f1": 0.15,
+            "ablated_role_f1": 0.14,
+            "delta": -0.009999999999999981,
+            "all_roles_ablated_f1": {
+              "Theme": 0.2535344015080113,
+              "Manner": 0.14,
+              "Agent": 0.447265625,
+              "Location": 0.22043010752688172,
+              "Time": 0.4358974358974359,
+              "Reason": 0.0547945205479452,
+              "Other": 0.2,
+              "Recipient": 0.0,
+              "Overall": 0.3032524049473202
+            }
+          }
+        }
+      },
+      {
+        "config": "base",
+        "seed": 43,
+        "baseline_per_role": {
+          "Theme": 0.29688972667295005,
+          "Manner": 0.19,
+          "Agent": 0.404296875,
+          "Location": 0.26344086021505375,
+          "Time": 0.43162393162393164,
+          "Reason": 0.0684931506849315,
+          "Other": 0.26666666666666666,
+          "Recipient": 0.0,
+          "Overall": 0.320659642693541
+        },
+        "ablation_per_role": {
+          "Agent": {
+            "n_neurons": 25,
+            "baseline_role_f1": 0.404296875,
+            "ablated_role_f1": 0.427734375,
+            "delta": 0.0234375,
+            "all_roles_ablated_f1": {
+              "Theme": 0.2846371347785108,
+              "Manner": 0.22,
+              "Agent": 0.427734375,
+              "Location": 0.26344086021505375,
+              "Time": 0.43162393162393164,
+              "Reason": 0.0684931506849315,
+              "Other": 0.26666666666666666,
+              "Recipient": 0.0,
+              "Overall": 0.32157581310123684
+            }
+          },
+          "Location": {
+            "n_neurons": 15,
+            "baseline_role_f1": 0.26344086021505375,
+            "ablated_role_f1": 0.26344086021505375,
+            "delta": 0.0,
+            "all_roles_ablated_f1": {
+              "Theme": 0.295004712535344,
+              "Manner": 0.16,
+              "Agent": 0.3828125,
+              "Location": 0.26344086021505375,
+              "Time": 0.4017094017094017,
+              "Reason": 0.0958904109589041,
+              "Other": 0.26666666666666666,
+              "Recipient": 0.0,
+              "Overall": 0.31103985341273477
+            }
+          },
+          "Time": {
+            "n_neurons": 19,
+            "baseline_role_f1": 0.43162393162393164,
+            "ablated_role_f1": 0.44017094017094016,
+            "delta": 0.008547008547008517,
+            "all_roles_ablated_f1": {
+              "Theme": 0.292177191328935,
+              "Manner": 0.16,
+              "Agent": 0.408203125,
+              "Location": 0.26881720430107525,
+              "Time": 0.44017094017094016,
+              "Reason": 0.0958904109589041,
+              "Other": 0.26666666666666666,
+              "Recipient": 0.0,
+              "Overall": 0.3202015574896931
+            }
+          },
+          "Manner": {
+            "n_neurons": 20,
+            "baseline_role_f1": 0.19,
+            "ablated_role_f1": 0.2,
+            "delta": 0.010000000000000009,
+            "all_roles_ablated_f1": {
+              "Theme": 0.295004712535344,
+              "Manner": 0.2,
+              "Agent": 0.4140625,
+              "Location": 0.25268817204301075,
+              "Time": 0.42735042735042733,
+              "Reason": 0.1095890410958904,
+              "Other": 0.26666666666666666,
+              "Recipient": 0.0,
+              "Overall": 0.32249198350893266
+            }
+          }
+        }
+      },
+      {
+        "config": "base",
+        "seed": 44,
+        "baseline_per_role": {
+          "Theme": 0.2573044297832234,
+          "Manner": 0.13,
+          "Agent": 0.4375,
+          "Location": 0.24193548387096775,
+          "Time": 0.4358974358974359,
+          "Reason": 0.0410958904109589,
+          "Other": 0.3333333333333333,
+          "Recipient": 0.0,
+          "Overall": 0.30462666055886395
+        },
+        "ablation_per_role": {
+          "Agent": {
+            "n_neurons": 25,
+            "baseline_role_f1": 0.4375,
+            "ablated_role_f1": 0.439453125,
+            "delta": 0.001953125,
+            "all_roles_ablated_f1": {
+              "Theme": 0.2554194156456173,
+              "Manner": 0.14,
+              "Agent": 0.439453125,
+              "Location": 0.23118279569892472,
+              "Time": 0.4188034188034188,
+              "Reason": 0.0273972602739726,
+              "Other": 0.3333333333333333,
+              "Recipient": 0.0,
+              "Overall": 0.3014200641319285
+            }
+          },
+          "Location": {
+            "n_neurons": 15,
+            "baseline_role_f1": 0.24193548387096775,
+            "ablated_role_f1": 0.22580645161290322,
+            "delta": -0.01612903225806453,
+            "all_roles_ablated_f1": {
+              "Theme": 0.26578699340245054,
+              "Manner": 0.15,
+              "Agent": 0.4375,
+              "Location": 0.22580645161290322,
+              "Time": 0.4358974358974359,
+              "Reason": 0.0410958904109589,
+              "Other": 0.26666666666666666,
+              "Recipient": 0.0,
+              "Overall": 0.3078332569857994
+            }
+          },
+          "Time": {
+            "n_neurons": 19,
+            "baseline_role_f1": 0.4358974358974359,
+            "ablated_role_f1": 0.452991452991453,
+            "delta": 0.01709401709401709,
+            "all_roles_ablated_f1": {
+              "Theme": 0.2573044297832234,
+              "Manner": 0.19,
+              "Agent": 0.455078125,
+              "Location": 0.20430107526881722,
+              "Time": 0.452991452991453,
+              "Reason": 0.0273972602739726,
+              "Other": 0.3333333333333333,
+              "Recipient": 0.0,
+              "Overall": 0.309665597801191
+            }
+          },
+          "Manner": {
+            "n_neurons": 20,
+            "baseline_role_f1": 0.13,
+            "ablated_role_f1": 0.17,
+            "delta": 0.04000000000000001,
+            "all_roles_ablated_f1": {
+              "Theme": 0.26107445805843543,
+              "Manner": 0.17,
+              "Agent": 0.443359375,
+              "Location": 0.23118279569892472,
+              "Time": 0.44871794871794873,
+              "Reason": 0.0547945205479452,
+              "Other": 0.3333333333333333,
+              "Recipient": 0.0,
+              "Overall": 0.31058176820888683
+            }
+          }
+        }
+      },
+      {
+        "config": "base",
+        "seed": 45,
+        "baseline_per_role": {
+          "Theme": 0.27898209236569277,
+          "Manner": 0.2,
+          "Agent": 0.416015625,
+          "Location": 0.20967741935483872,
+          "Time": 0.47863247863247865,
+          "Reason": 0.0547945205479452,
+          "Other": 0.26666666666666666,
+          "Recipient": 0.0,
+          "Overall": 0.315162620247366
+        },
+        "ablation_per_role": {
+          "Agent": {
+            "n_neurons": 25,
+            "baseline_role_f1": 0.416015625,
+            "ablated_role_f1": 0.419921875,
+            "delta": 0.00390625,
+            "all_roles_ablated_f1": {
+              "Theme": 0.27426955702167766,
+              "Manner": 0.21,
+              "Agent": 0.419921875,
+              "Location": 0.1827956989247312,
+              "Time": 0.45726495726495725,
+              "Reason": 0.0958904109589041,
+              "Other": 0.26666666666666666,
+              "Recipient": 0.0,
+              "Overall": 0.31103985341273477
+            }
+          },
+          "Location": {
+            "n_neurons": 15,
+            "baseline_role_f1": 0.20967741935483872,
+            "ablated_role_f1": 0.24193548387096775,
+            "delta": 0.03225806451612903,
+            "all_roles_ablated_f1": {
+              "Theme": 0.2884071630537229,
+              "Manner": 0.2,
+              "Agent": 0.40234375,
+              "Location": 0.24193548387096775,
+              "Time": 0.45726495726495725,
+              "Reason": 0.0821917808219178,
+              "Other": 0.3333333333333333,
+              "Recipient": 0.0,
+              "Overall": 0.3183692166743014
+            }
+          },
+          "Time": {
+            "n_neurons": 19,
+            "baseline_role_f1": 0.47863247863247865,
+            "ablated_role_f1": 0.47435897435897434,
+            "delta": -0.004273504273504314,
+            "all_roles_ablated_f1": {
+              "Theme": 0.2761545711592837,
+              "Manner": 0.15,
+              "Agent": 0.416015625,
+              "Location": 0.20967741935483872,
+              "Time": 0.47435897435897434,
+              "Reason": 0.0547945205479452,
+              "Other": 0.26666666666666666,
+              "Recipient": 0.0,
+              "Overall": 0.31103985341273477
+            }
+          },
+          "Manner": {
+            "n_neurons": 20,
+            "baseline_role_f1": 0.2,
+            "ablated_role_f1": 0.19,
+            "delta": -0.010000000000000009,
+            "all_roles_ablated_f1": {
+              "Theme": 0.2846371347785108,
+              "Manner": 0.19,
+              "Agent": 0.419921875,
+              "Location": 0.17204301075268819,
+              "Time": 0.45726495726495725,
+              "Reason": 0.0958904109589041,
+              "Other": 0.26666666666666666,
+              "Recipient": 0.0,
+              "Overall": 0.3142464498396702
+            }
+          }
+        }
+      },
+      {
+        "config": "base",
+        "seed": 46,
+        "baseline_per_role": {
+          "Theme": 0.27332704995287466,
+          "Manner": 0.17,
+          "Agent": 0.44140625,
+          "Location": 0.16129032258064516,
+          "Time": 0.4358974358974359,
+          "Reason": 0.0684931506849315,
+          "Other": 0.26666666666666666,
+          "Recipient": 0.0,
+          "Overall": 0.3087494273934952
+        },
+        "ablation_per_role": {
+          "Agent": {
+            "n_neurons": 25,
+            "baseline_role_f1": 0.44140625,
+            "ablated_role_f1": 0.443359375,
+            "delta": 0.001953125,
+            "all_roles_ablated_f1": {
+              "Theme": 0.26013195098963243,
+              "Manner": 0.16,
+              "Agent": 0.443359375,
+              "Location": 0.16666666666666666,
+              "Time": 0.405982905982906,
+              "Reason": 0.0958904109589041,
+              "Other": 0.3333333333333333,
+              "Recipient": 0.0,
+              "Overall": 0.30096197892808063
+            }
+          },
+          "Location": {
+            "n_neurons": 15,
+            "baseline_role_f1": 0.16129032258064516,
+            "ablated_role_f1": 0.17204301075268819,
+            "delta": 0.010752688172043029,
+            "all_roles_ablated_f1": {
+              "Theme": 0.2761545711592837,
+              "Manner": 0.19,
+              "Agent": 0.44140625,
+              "Location": 0.17204301075268819,
+              "Time": 0.405982905982906,
+              "Reason": 0.0410958904109589,
+              "Other": 0.3333333333333333,
+              "Recipient": 0.0,
+              "Overall": 0.30829134218964727
+            }
+          },
+          "Time": {
+            "n_neurons": 19,
+            "baseline_role_f1": 0.4358974358974359,
+            "ablated_role_f1": 0.405982905982906,
+            "delta": -0.02991452991452992,
+            "all_roles_ablated_f1": {
+              "Theme": 0.26767200754005654,
+              "Manner": 0.2,
+              "Agent": 0.4609375,
+              "Location": 0.17204301075268819,
+              "Time": 0.405982905982906,
+              "Reason": 0.0410958904109589,
+              "Other": 0.3333333333333333,
+              "Recipient": 0.0,
+              "Overall": 0.3092075125973431
+            }
+          },
+          "Manner": {
+            "n_neurons": 20,
+            "baseline_role_f1": 0.17,
+            "ablated_role_f1": 0.15,
+            "delta": -0.020000000000000018,
+            "all_roles_ablated_f1": {
+              "Theme": 0.2855796418473139,
+              "Manner": 0.15,
+              "Agent": 0.43359375,
+              "Location": 0.20430107526881722,
+              "Time": 0.405982905982906,
+              "Reason": 0.0410958904109589,
+              "Other": 0.3333333333333333,
+              "Recipient": 0.0,
+              "Overall": 0.3119560238204306
+            }
+          }
+        }
+      }
+    ],
+    "aggregate": {
+      "Agent": {
+        "n_neurons": 25,
+        "n_seeds": 5,
+        "baseline_mean": 0.43046875,
+        "baseline_std": 0.01775518465213049,
+        "ablated_mean": 0.4328125,
+        "ablated_std": 0.008341467384399462,
+        "delta_mean": 0.00234375,
+        "delta_std": 0.01361035264858152,
+        "delta_pct_mean": 0.234375,
+        "delta_pct_std": 1.3610352648581518
+      },
+      "Location": {
+        "n_neurons": 15,
+        "n_seeds": 5,
+        "baseline_mean": 0.21827956989247316,
+        "baseline_std": 0.03444218790977842,
+        "ablated_mean": 0.22258064516129034,
+        "ablated_std": 0.030903457770322388,
+        "delta_mean": 0.004301075268817206,
+        "delta_std": 0.016448450043847696,
+        "delta_pct_mean": 0.4301075268817206,
+        "delta_pct_std": 1.6448450043847695
+      },
+      "Time": {
+        "n_neurons": 19,
+        "n_seeds": 5,
+        "baseline_mean": 0.4418803418803419,
+        "baseline_std": 0.018647371136129434,
+        "ablated_mean": 0.4367521367521367,
+        "ablated_std": 0.025839686252702516,
+        "delta_mean": -0.005128205128205143,
+        "delta_std": 0.01696532755664889,
+        "delta_pct_mean": -0.5128205128205143,
+        "delta_pct_std": 1.6965327556648888
+      },
+      "Manner": {
+        "n_neurons": 20,
+        "n_seeds": 5,
+        "baseline_mean": 0.16799999999999998,
+        "baseline_std": 0.025612496949731396,
+        "ablated_mean": 0.16999999999999998,
+        "ablated_std": 0.02280350850198276,
+        "delta_mean": 0.0020000000000000018,
+        "delta_std": 0.021354156504062628,
+        "delta_pct_mean": 0.20000000000000018,
+        "delta_pct_std": 2.1354156504062627
+      }
+    }
+  },
+  "medium": {
+    "per_seed": [
+      {
+        "config": "medium",
+        "seed": 42,
+        "baseline_per_role": {
+          "Theme": 0.2573044297832234,
+          "Manner": 0.33,
+          "Agent": 0.44921875,
+          "Location": 0.22580645161290322,
+          "Time": 0.45726495726495725,
+          "Reason": 0.0821917808219178,
+          "Other": 0.4,
+          "Recipient": 0.0,
+          "Overall": 0.3192853870819973
+        },
+        "ablation_per_role": {
+          "Agent": {
+            "n_neurons": 33,
+            "baseline_role_f1": 0.44921875,
+            "ablated_role_f1": 0.44921875,
+            "delta": 0.0,
+            "all_roles_ablated_f1": {
+              "Theme": 0.2469368520263902,
+              "Manner": 0.3,
+              "Agent": 0.44921875,
+              "Location": 0.24731182795698925,
+              "Time": 0.44871794871794873,
+              "Reason": 0.0684931506849315,
+              "Other": 0.3333333333333333,
+              "Recipient": 0.0,
+              "Overall": 0.31287219422812645
+            }
+          },
+          "Location": {
+            "n_neurons": 15,
+            "baseline_role_f1": 0.22580645161290322,
+            "ablated_role_f1": 0.24731182795698925,
+            "delta": 0.02150537634408603,
+            "all_roles_ablated_f1": {
+              "Theme": 0.2563619227144204,
+              "Manner": 0.35,
+              "Agent": 0.439453125,
+              "Location": 0.24731182795698925,
+              "Time": 0.4658119658119658,
+              "Reason": 0.0821917808219178,
+              "Other": 0.4,
+              "Recipient": 0.0,
+              "Overall": 0.3202015574896931
+            }
+          },
+          "Time": {
+            "n_neurons": 53,
+            "baseline_role_f1": 0.45726495726495725,
+            "ablated_role_f1": 0.44017094017094016,
+            "delta": -0.01709401709401709,
+            "all_roles_ablated_f1": {
+              "Theme": 0.23939679547596607,
+              "Manner": 0.3,
+              "Agent": 0.43359375,
+              "Location": 0.20967741935483872,
+              "Time": 0.44017094017094016,
+              "Reason": 0.0821917808219178,
+              "Other": 0.4,
+              "Recipient": 0.0,
+              "Overall": 0.3023362345396244
+            }
+          },
+          "Manner": {
+            "n_neurons": 21,
+            "baseline_role_f1": 0.33,
+            "ablated_role_f1": 0.29,
+            "delta": -0.040000000000000036,
+            "all_roles_ablated_f1": {
+              "Theme": 0.24882186616399624,
+              "Manner": 0.29,
+              "Agent": 0.439453125,
+              "Location": 0.1989247311827957,
+              "Time": 0.44871794871794873,
+              "Reason": 0.0547945205479452,
+              "Other": 0.13333333333333333,
+              "Recipient": 0.0,
+              "Overall": 0.3050847457627119
+            }
+          }
+        }
+      },
+      {
+        "config": "medium",
+        "seed": 43,
+        "baseline_per_role": {
+          "Theme": 0.29029217719132894,
+          "Manner": 0.27,
+          "Agent": 0.404296875,
+          "Location": 0.23655913978494625,
+          "Time": 0.46153846153846156,
+          "Reason": 0.0410958904109589,
+          "Other": 0.26666666666666666,
+          "Recipient": 0.0,
+          "Overall": 0.3211177278973889
+        },
+        "ablation_per_role": {
+          "Agent": {
+            "n_neurons": 33,
+            "baseline_role_f1": 0.404296875,
+            "ablated_role_f1": 0.400390625,
+            "delta": -0.00390625,
+            "all_roles_ablated_f1": {
+              "Theme": 0.2874646559849199,
+              "Manner": 0.28,
+              "Agent": 0.400390625,
+              "Location": 0.25806451612903225,
+              "Time": 0.4444444444444444,
+              "Reason": 0.0410958904109589,
+              "Other": 0.26666666666666666,
+              "Recipient": 0.0,
+              "Overall": 0.3192853870819973
+            }
+          },
+          "Location": {
+            "n_neurons": 15,
+            "baseline_role_f1": 0.23655913978494625,
+            "ablated_role_f1": 0.26344086021505375,
+            "delta": 0.026881720430107503,
+            "all_roles_ablated_f1": {
+              "Theme": 0.29029217719132894,
+              "Manner": 0.28,
+              "Agent": 0.40625,
+              "Location": 0.26344086021505375,
+              "Time": 0.4700854700854701,
+              "Reason": 0.0410958904109589,
+              "Other": 0.26666666666666666,
+              "Recipient": 0.0,
+              "Overall": 0.32524049473202016
+            }
+          },
+          "Time": {
+            "n_neurons": 53,
+            "baseline_role_f1": 0.46153846153846156,
+            "ablated_role_f1": 0.45726495726495725,
+            "delta": -0.004273504273504314,
+            "all_roles_ablated_f1": {
+              "Theme": 0.28180961357210177,
+              "Manner": 0.32,
+              "Agent": 0.412109375,
+              "Location": 0.25806451612903225,
+              "Time": 0.45726495726495725,
+              "Reason": 0.0547945205479452,
+              "Other": 0.2,
+              "Recipient": 0.0,
+              "Overall": 0.32249198350893266
+            }
+          },
+          "Manner": {
+            "n_neurons": 21,
+            "baseline_role_f1": 0.27,
+            "ablated_role_f1": 0.26,
+            "delta": -0.010000000000000009,
+            "all_roles_ablated_f1": {
+              "Theme": 0.28934967012252594,
+              "Manner": 0.26,
+              "Agent": 0.408203125,
+              "Location": 0.25268817204301075,
+              "Time": 0.4444444444444444,
+              "Reason": 0.0410958904109589,
+              "Other": 0.26666666666666666,
+              "Recipient": 0.0,
+              "Overall": 0.320659642693541
+            }
+          }
+        }
+      },
+      {
+        "config": "medium",
+        "seed": 44,
+        "baseline_per_role": {
+          "Theme": 0.2525918944392083,
+          "Manner": 0.22,
+          "Agent": 0.416015625,
+          "Location": 0.23655913978494625,
+          "Time": 0.47863247863247865,
+          "Reason": 0.0684931506849315,
+          "Other": 0.4,
+          "Recipient": 0.0,
+          "Overall": 0.3069170865781035
+        },
+        "ablation_per_role": {
+          "Agent": {
+            "n_neurons": 33,
+            "baseline_role_f1": 0.416015625,
+            "ablated_role_f1": 0.40234375,
+            "delta": -0.013671875,
+            "all_roles_ablated_f1": {
+              "Theme": 0.23468426013195098,
+              "Manner": 0.22,
+              "Agent": 0.40234375,
+              "Location": 0.25268817204301075,
+              "Time": 0.47435897435897434,
+              "Reason": 0.0410958904109589,
+              "Other": 0.2,
+              "Recipient": 0.0,
+              "Overall": 0.293632615666514
+            }
+          },
+          "Location": {
+            "n_neurons": 15,
+            "baseline_role_f1": 0.23655913978494625,
+            "ablated_role_f1": 0.24193548387096775,
+            "delta": 0.005376344086021501,
+            "all_roles_ablated_f1": {
+              "Theme": 0.2469368520263902,
+              "Manner": 0.22,
+              "Agent": 0.416015625,
+              "Location": 0.24193548387096775,
+              "Time": 0.4700854700854701,
+              "Reason": 0.0821917808219178,
+              "Other": 0.3333333333333333,
+              "Recipient": 0.0,
+              "Overall": 0.30371049015116813
+            }
+          },
+          "Time": {
+            "n_neurons": 53,
+            "baseline_role_f1": 0.47863247863247865,
+            "ablated_role_f1": 0.4700854700854701,
+            "delta": -0.008547008547008572,
+            "all_roles_ablated_f1": {
+              "Theme": 0.2525918944392083,
+              "Manner": 0.19,
+              "Agent": 0.41015625,
+              "Location": 0.22580645161290322,
+              "Time": 0.4700854700854701,
+              "Reason": 0.0547945205479452,
+              "Other": 0.3333333333333333,
+              "Recipient": 0.0,
+              "Overall": 0.3014200641319285
+            }
+          },
+          "Manner": {
+            "n_neurons": 21,
+            "baseline_role_f1": 0.22,
+            "ablated_role_f1": 0.19,
+            "delta": -0.03,
+            "all_roles_ablated_f1": {
+              "Theme": 0.23279924599434496,
+              "Manner": 0.19,
+              "Agent": 0.40625,
+              "Location": 0.25268817204301075,
+              "Time": 0.49145299145299143,
+              "Reason": 0.0410958904109589,
+              "Other": 0.2,
+              "Recipient": 0.0,
+              "Overall": 0.2940907008703619
+            }
+          }
+        }
+      },
+      {
+        "config": "medium",
+        "seed": 45,
+        "baseline_per_role": {
+          "Theme": 0.2403393025447691,
+          "Manner": 0.22,
+          "Agent": 0.439453125,
+          "Location": 0.20430107526881722,
+          "Time": 0.47435897435897434,
+          "Reason": 0.0547945205479452,
+          "Other": 0.4,
+          "Recipient": 0.0,
+          "Overall": 0.30279431974347226
+        },
+        "ablation_per_role": {
+          "Agent": {
+            "n_neurons": 33,
+            "baseline_role_f1": 0.439453125,
+            "ablated_role_f1": 0.431640625,
+            "delta": -0.0078125,
+            "all_roles_ablated_f1": {
+              "Theme": 0.23185673892554196,
+              "Manner": 0.21,
+              "Agent": 0.431640625,
+              "Location": 0.20430107526881722,
+              "Time": 0.4700854700854701,
+              "Reason": 0.0821917808219178,
+              "Other": 0.3333333333333333,
+              "Recipient": 0.0,
+              "Overall": 0.29638112688960144
+            }
+          },
+          "Location": {
+            "n_neurons": 15,
+            "baseline_role_f1": 0.20430107526881722,
+            "ablated_role_f1": 0.1935483870967742,
+            "delta": -0.010752688172043029,
+            "all_roles_ablated_f1": {
+              "Theme": 0.24410933081998115,
+              "Manner": 0.27,
+              "Agent": 0.44140625,
+              "Location": 0.1935483870967742,
+              "Time": 0.48717948717948717,
+              "Reason": 0.0547945205479452,
+              "Other": 0.4,
+              "Recipient": 0.0,
+              "Overall": 0.3078332569857994
+            }
+          },
+          "Time": {
+            "n_neurons": 53,
+            "baseline_role_f1": 0.47435897435897434,
+            "ablated_role_f1": 0.48717948717948717,
+            "delta": 0.01282051282051283,
+            "all_roles_ablated_f1": {
+              "Theme": 0.25070688030160226,
+              "Manner": 0.26,
+              "Agent": 0.4453125,
+              "Location": 0.20967741935483872,
+              "Time": 0.48717948717948717,
+              "Reason": 0.0684931506849315,
+              "Other": 0.4,
+              "Recipient": 0.0,
+              "Overall": 0.31333027943197433
+            }
+          },
+          "Manner": {
+            "n_neurons": 21,
+            "baseline_role_f1": 0.22,
+            "ablated_role_f1": 0.23,
+            "delta": 0.010000000000000009,
+            "all_roles_ablated_f1": {
+              "Theme": 0.2469368520263902,
+              "Manner": 0.23,
+              "Agent": 0.458984375,
+              "Location": 0.17204301075268819,
+              "Time": 0.5085470085470085,
+              "Reason": 0.0821917808219178,
+              "Other": 0.4,
+              "Recipient": 0.0,
+              "Overall": 0.31287219422812645
+            }
+          }
+        }
+      },
+      {
+        "config": "medium",
+        "seed": 46,
+        "baseline_per_role": {
+          "Theme": 0.28934967012252594,
+          "Manner": 0.22,
+          "Agent": 0.462890625,
+          "Location": 0.26344086021505375,
+          "Time": 0.46153846153846156,
+          "Reason": 0.0684931506849315,
+          "Other": 0.2,
+          "Recipient": 0.0,
+          "Overall": 0.33486028401282636
+        },
+        "ablation_per_role": {
+          "Agent": {
+            "n_neurons": 33,
+            "baseline_role_f1": 0.462890625,
+            "ablated_role_f1": 0.458984375,
+            "delta": -0.00390625,
+            "all_roles_ablated_f1": {
+              "Theme": 0.29123468426013194,
+              "Manner": 0.25,
+              "Agent": 0.458984375,
+              "Location": 0.24731182795698925,
+              "Time": 0.45726495726495725,
+              "Reason": 0.0684931506849315,
+              "Other": 0.2,
+              "Recipient": 0.0,
+              "Overall": 0.3344021988089785
+            }
+          },
+          "Location": {
+            "n_neurons": 15,
+            "baseline_role_f1": 0.26344086021505375,
+            "ablated_role_f1": 0.26881720430107525,
+            "delta": 0.005376344086021501,
+            "all_roles_ablated_f1": {
+              "Theme": 0.2884071630537229,
+              "Manner": 0.26,
+              "Agent": 0.455078125,
+              "Location": 0.26881720430107525,
+              "Time": 0.4658119658119658,
+              "Reason": 0.0547945205479452,
+              "Other": 0.2,
+              "Recipient": 0.0,
+              "Overall": 0.33486028401282636
+            }
+          },
+          "Time": {
+            "n_neurons": 53,
+            "baseline_role_f1": 0.46153846153846156,
+            "ablated_role_f1": 0.46153846153846156,
+            "delta": 0.0,
+            "all_roles_ablated_f1": {
+              "Theme": 0.292177191328935,
+              "Manner": 0.25,
+              "Agent": 0.453125,
+              "Location": 0.25806451612903225,
+              "Time": 0.46153846153846156,
+              "Reason": 0.0273972602739726,
+              "Other": 0.13333333333333333,
+              "Recipient": 0.0,
+              "Overall": 0.33302794319743473
+            }
+          },
+          "Manner": {
+            "n_neurons": 21,
+            "baseline_role_f1": 0.22,
+            "ablated_role_f1": 0.23,
+            "delta": 0.010000000000000009,
+            "all_roles_ablated_f1": {
+              "Theme": 0.2827521206409048,
+              "Manner": 0.23,
+              "Agent": 0.44921875,
+              "Location": 0.26881720430107525,
+              "Time": 0.45726495726495725,
+              "Reason": 0.0547945205479452,
+              "Other": 0.2,
+              "Recipient": 0.0,
+              "Overall": 0.32844709115895554
+            }
+          }
+        }
+      }
+    ],
+    "aggregate": {
+      "Agent": {
+        "n_neurons": 33,
+        "n_seeds": 5,
+        "baseline_mean": 0.434375,
+        "baseline_std": 0.021452390965228097,
+        "ablated_mean": 0.428515625,
+        "ablated_std": 0.023844128846924773,
+        "delta_mean": -0.005859375,
+        "delta_std": 0.004621937330546575,
+        "delta_pct_mean": -0.5859375,
+        "delta_pct_std": 0.4621937330546575
+      },
+      "Location": {
+        "n_neurons": 15,
+        "n_seeds": 5,
+        "baseline_mean": 0.23333333333333334,
+        "baseline_std": 0.019114396596377606,
+        "ablated_mean": 0.24301075268817204,
+        "ablated_std": 0.026644111168524443,
+        "delta_mean": 0.009677419354838701,
+        "delta_std": 0.013343735103215978,
+        "delta_pct_mean": 0.9677419354838701,
+        "delta_pct_std": 1.334373510321598
+      },
+      "Time": {
+        "n_neurons": 53,
+        "n_seeds": 5,
+        "baseline_mean": 0.4666666666666667,
+        "baseline_std": 0.008286632234899708,
+        "ablated_mean": 0.46324786324786327,
+        "ablated_std": 0.015432025713904094,
+        "delta_mean": -0.0034188034188034288,
+        "delta_std": 0.009893877694692505,
+        "delta_pct_mean": -0.3418803418803429,
+        "delta_pct_std": 0.9893877694692506
+      },
+      "Manner": {
+        "n_neurons": 21,
+        "n_seeds": 5,
+        "baseline_mean": 0.252,
+        "baseline_std": 0.04354308211415449,
+        "ablated_mean": 0.24,
+        "ablated_std": 0.03346640106136301,
+        "delta_mean": -0.012000000000000005,
+        "delta_std": 0.020396078054371155,
+        "delta_pct_mean": -1.2000000000000006,
+        "delta_pct_std": 2.0396078054371154
+      }
+    }
+  }
+}

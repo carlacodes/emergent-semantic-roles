@@ -1,0 +1,102 @@
+{
+  "tiny": {
+    "config": "tiny",
+    "timestamp": "2026-03-25T16:48:21.993321",
+    "pretrained_model": "TinyQA_spe200k_20251231-005835/toy_llm_unified_pretrained.pth",
+    "original_frozen": {
+      "best_val_f1": 0.34201660853176025,
+      "model_dir": "/models/TinyQA_spe200k_frozen_20260325-164831",
+      "description": "QA head + token embeddings trainable"
+    },
+    "fully_frozen": {
+      "best_val_f1": 0.19058982571709213,
+      "model_dir": "/models/TinyQA_spe200k_frozen_20260325-165010",
+      "description": "QA head only trainable (all embeddings frozen)"
+    },
+    "random_baseline": {
+      "best_val_f1": 0.2517416521878605,
+      "model_dir": "/models/TinyQA_spe200k_frozen_random_20260325-165358",
+      "description": "Random init, QA head only"
+    },
+    "emergence_scores": {
+      "original_frozen_vs_random": 0.09027495634389976,
+      "fully_frozen_vs_random": -0.06115182647076836,
+      "embedding_adaptation_effect": 0.15142678281466812
+    }
+  },
+  "small": {
+    "config": "small",
+    "timestamp": "2026-03-25T16:55:18.800854",
+    "pretrained_model": "SmallQA_spe400k_20251231-020349/toy_llm_unified_pretrained.pth",
+    "original_frozen": {
+      "best_val_f1": 0.3476679136069206,
+      "model_dir": "/models/SmallQA_spe400k_frozen_20260325-165519",
+      "description": "QA head + token embeddings trainable"
+    },
+    "fully_frozen": {
+      "best_val_f1": 0.20601505150827473,
+      "model_dir": "/models/SmallQA_spe400k_frozen_20260325-165722",
+      "description": "QA head only trainable (all embeddings frozen)"
+    },
+    "random_baseline": {
+      "best_val_f1": 0.2867577810721271,
+      "model_dir": "/models/SmallQA_spe400k_frozen_random_20260325-170130",
+      "description": "Random init, QA head only"
+    },
+    "emergence_scores": {
+      "original_frozen_vs_random": 0.06091013253479349,
+      "fully_frozen_vs_random": -0.0807427295638524,
+      "embedding_adaptation_effect": 0.1416528620986459
+    }
+  },
+  "base": {
+    "config": "base",
+    "timestamp": "2026-03-25T17:03:27.723762",
+    "pretrained_model": "BaseQA_spe800k_20251231-020357/toy_llm_unified_pretrained.pth",
+    "original_frozen": {
+      "best_val_f1": 0.39440591541942377,
+      "model_dir": "/models/BaseQA_spe800k_frozen_20260325-170336",
+      "description": "QA head + token embeddings trainable"
+    },
+    "fully_frozen": {
+      "best_val_f1": 0.22255029734959397,
+      "model_dir": "/models/BaseQA_spe800k_frozen_20260325-170808",
+      "description": "QA head only trainable (all embeddings frozen)"
+    },
+    "random_baseline": {
+      "best_val_f1": 0.2990693801050996,
+      "model_dir": "/models/BaseQA_spe800k_frozen_random_20260325-171655",
+      "description": "Random init, QA head only"
+    },
+    "emergence_scores": {
+      "original_frozen_vs_random": 0.09533653531432418,
+      "fully_frozen_vs_random": -0.07651908275550562,
+      "embedding_adaptation_effect": 0.1718556180698298
+    }
+  },
+  "medium": {
+    "config": "medium",
+    "timestamp": "2026-03-25T17:21:01.220934",
+    "pretrained_model": "MediumQA_spe1500k_20251231-020410/toy_llm_unified_pretrained.pth",
+    "original_frozen": {
+      "best_val_f1": 0.3880260750525268,
+      "model_dir": "/models/MediumQA_spe1500k_frozen_20260325-172102",
+      "description": "QA head + token embeddings trainable"
+    },
+    "fully_frozen": {
+      "best_val_f1": 0.2229177820696643,
+      "model_dir": "/models/MediumQA_spe1500k_frozen_20260325-173139",
+      "description": "QA head only trainable (all embeddings frozen)"
+    },
+    "random_baseline": {
+      "best_val_f1": 0.3162873402024968,
+      "model_dir": "/models/MediumQA_spe1500k_frozen_random_20260325-174438",
+      "description": "Random init, QA head only"
+    },
+    "emergence_scores": {
+      "original_frozen_vs_random": 0.07173873485002996,
+      "fully_frozen_vs_random": -0.09336955813283251,
+      "embedding_adaptation_effect": 0.16510829298286248
+    }
+  }
+}
