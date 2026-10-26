@@ -38,7 +38,7 @@ Pre-training lines, mean F1 of the best layer in `figures/rebuttal/emergence_dur
 
 GPT-2 probe JSON: Small layer 11 at 35.9% F1, Medium layer 21 at 44.2% F1.
 
-Sign-reversal Agent Δ token F1, stored as constants in `scripts_for_figs/sign_reversal_across_scales.py`: custom Tiny −0.91±0.64, Small +0.22±0.72, Base +0.68±0.51, Medium −0.09±0.41. GPT-2 Small −9.4±2.1, GPT-2 Medium −0.8±0.7. Pythia-70M −8.3±1.3, Pythia-160M −1.5±1.1, Pythia-410M +0.5±1.5. Those custom points are the frozen lesion. The single-seed retrain table is a separate experiment: Agent Δ −2.9, −1.9, +1.9, +14.4.
+Sign-reversal Agent Δ token F1, stored as constants in `scripts_for_figs/sign_reversal_across_scales.py`: custom Tiny −0.91±0.64, Small +0.22±0.72, Base +0.68±0.51, Medium −0.09±0.41. GPT-2 Small −9.4±2.1, GPT-2 Medium −0.8±0.7. Pythia-70M −8.3±1.3, Pythia-160M −1.5±1.1, Pythia-410M +0.5±1.5. Those custom points are the frozen lesion.
 
 ## Checkpoints
 
@@ -202,24 +202,6 @@ modal run scripts/pythia_experiments_modal.py
 ```
 
 Writes `results/pythia_experiment_results_<timestamp>.json` and prints the best-layer probe F1.
-
-## Role-conditioned retrain table
-
-This is the single-seed retrain, separate from the frozen lesion and from the GPT-2 and Pythia jobs. There is no Modal entrypoint for it on this branch. Download the pretrained weights, then:
-
-```bash
-python scripts/role_conditioned_neuron_ablation.py \
-  --tiny_pretrained downloaded_models/TinyQA_spe200k_20251231-005835/toy_llm_unified_pretrained.pth \
-  --small_pretrained downloaded_models/SmallQA_spe400k_20251231-020349/toy_llm_unified_pretrained.pth \
-  --base_pretrained downloaded_models/BaseQA_spe800k_20251231-020357/toy_llm_unified_pretrained.pth \
-  --medium_pretrained downloaded_models/MediumQA_spe1500k_20251231-020410/toy_llm_unified_pretrained.pth \
-  --circuit_results figures/circuit/pca_neurons_fullval/circuit_analysis_results.json \
-  --srl_labels figures/circuit/srl_labels_propbank.json \
-  --output_dir "$OUT/retrain" \
-  --n_seeds 1
-```
-
-The published Agent Δ values are −2.9, −1.9, +1.9, +14.4. A new training run is a new sample of that protocol.
 
 ## Circuit figures
 

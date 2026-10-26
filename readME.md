@@ -119,7 +119,7 @@ Repeat the Modal command for `small`, `base`, and `medium`, or pass `--config-na
 
 The probe panel is already in the repository at `figures/circuit/emergence_isolation.pdf`. `scripts/circuit_analysis.py` rebuilds it, and it needs the checkpoint directories (`--tiny-model-dir`, `--small-model-dir`, `--output-dir`, plus the pretrained paths for each size you include).
 
-The neuron plot across scales is `figures/circuit/sign_reversal_across_scales.pdf`, drawn by `scripts_for_figs/sign_reversal_across_scales.py`. GPT-2 and Pythia on that plot come from `scripts/gpt2_neuron_ablation_modal.py` and `scripts/pythia_experiments_modal.py`. Those two freeze the public model, train a QA head, and zero the role neurons only at scoring time. The custom-model table in the paper is a different run: `scripts/role_conditioned_neuron_ablation.py` zeros the neurons in the pre-trained checkpoint and then fine-tunes the whole model.
+The neuron plot across scales is `figures/circuit/sign_reversal_across_scales.pdf`, drawn by `scripts_for_figs/sign_reversal_across_scales.py`. GPT-2 and Pythia on that plot come from `scripts/gpt2_neuron_ablation_modal.py` and `scripts/pythia_experiments_modal.py`. Those two freeze the public model, train a QA head, and zero the role neurons only at scoring time. Our points on that plot come from the same procedure, `scripts/role_conditioned_frozen_ablation.py`, using the neuron list in `figures/circuit/pca_neurons_fullval/`.
 
 These appendix plots are in the repository:
 
