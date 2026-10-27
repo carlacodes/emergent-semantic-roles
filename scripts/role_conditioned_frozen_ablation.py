@@ -379,8 +379,9 @@ def main():
     train_loader = DataLoader(train_ds, batch_size=32, shuffle=False, collate_fn=collate_fn)
     val_loader = DataLoader(val_ds, batch_size=32, shuffle=False, collate_fn=collate_fn)
     print(
-        f"Train rows: {len(train_ds)} (dropped {train_ds.skipped_unaligned} with answer not in sentence). "
-        f"Val rows: {len(val_ds)} (dropped {val_ds.skipped_unaligned}). "
+        f"Train rows: {len(train_ds)} (dropped {train_ds.skipped_missing} with the answer not in the sentence "
+        f"as a whole word, {train_ds.skipped_ambiguous} with more than one). "
+        f"Val rows: {len(val_ds)} (dropped {val_ds.skipped_missing} missing, {val_ds.skipped_ambiguous} ambiguous). "
         f"Input format: question{train_ds.separator}sentence"
     )
 

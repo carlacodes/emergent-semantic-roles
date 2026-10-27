@@ -169,6 +169,25 @@ def load_srl_labels(srl_labels_path: str) -> Dict:
     return label_lookup
 
 
+def whole_word_spans(sentence: str, answer: str):
+    """Character starts where `answer` is not inside a larger word."""
+    if not answer:
+        return []
+    spans = []
+    start = 0
+    while True:
+        i = sentence.find(answer, start)
+        if i < 0:
+            break
+        before = sentence[i - 1] if i > 0 else ""
+        end = i + len(answer)
+        after = sentence[end] if end < len(sentence) else ""
+        if not before.isalnum() and not after.isalnum():
+            spans.append(i)
+        start = i + 1
+    return spans
+
+
 def get_simplified_role(role: str) -> str:
     """Map PropBank-style roles to simplified categories."""
     if role.startswith("ARG0"):
@@ -206,7 +225,8 @@ class RoleAwareQASRLDataset(Dataset):
             dataset = dataset.select(range(min(max_samples, len(dataset))))
 
         self.examples = []
-        skipped_unaligned = 0
+        skipped_missing = 0
+        skipped_ambiguous = 0
         for item in dataset:
             question = " ".join(t for t in item["question"] if t != "_") if isinstance(item["question"], list) else item["question"]
             sentence = item["sentence"]
@@ -214,9 +234,16 @@ class RoleAwareQASRLDataset(Dataset):
             if not answers:
                 continue
             answer = answers[0] if isinstance(answers, list) else answers
-            if require_answer_in_sentence and sentence.find(answer) == -1:
-                skipped_unaligned += 1
-                continue
+            spans = whole_word_spans(sentence, answer)
+            answer_at = None
+            if require_answer_in_sentence:
+                if len(spans) == 0:
+                    skipped_missing += 1
+                    continue
+                if len(spans) != 1:
+                    skipped_ambiguous += 1
+                    continue
+                answer_at = spans[0]
 
             # Look up role
             role = "Other"
@@ -225,13 +252,18 @@ class RoleAwareQASRLDataset(Dataset):
                 if key in srl_lookup:
                     role = get_simplified_role(srl_lookup[key])
 
-            self.examples.append({
+            example = {
                 "question": question,
                 "sentence": sentence,
                 "answer": answer,
                 "role": role,
-            })
-        self.skipped_unaligned = skipped_unaligned
+            }
+            if answer_at is not None:
+                example["answer_at"] = answer_at
+            self.examples.append(example)
+        self.skipped_missing = skipped_missing
+        self.skipped_ambiguous = skipped_ambiguous
+        self.skipped_unaligned = skipped_missing + skipped_ambiguous
 
     def __len__(self):
         return len(self.examples)
@@ -251,7 +283,7 @@ class RoleAwareQASRLDataset(Dataset):
         offsets = encoding['offset_mapping'].squeeze(0)
         start_pos, end_pos = 0, 0
         separator_at = text.find(self.separator)
-        answer_at = ex['sentence'].find(ex['answer'])
+        answer_at = ex["answer_at"] if "answer_at" in ex else ex["sentence"].find(ex["answer"])
         if separator_at != -1 and answer_at != -1:
             answer_start = separator_at + len(self.separator) + answer_at
             answer_end = answer_start + len(ex['answer'])
