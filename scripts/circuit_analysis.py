@@ -15,6 +15,8 @@ import numpy as np
 import matplotlib.pyplot as plt
 from pathlib import Path
 from transformers import AutoTokenizer
+
+from fair_lesion_common import whole_word_spans
 from datasets import load_dataset
 from dataclasses import dataclass
 from typing import Optional, List, Tuple
@@ -279,9 +281,11 @@ class QASRLDataset(Dataset):
             sep_pos = combined.find(separator)
             sentence_start_char = sep_pos + len(separator)
 
-            answer_start_char = sentence.find(answer)
-            if answer_start_char == -1:
+            # Once as a whole word, so a short answer is not read inside a longer word.
+            spans = whole_word_spans(sentence, answer)
+            if len(spans) != 1:
                 continue
+            answer_start_char = spans[0]
 
             answer_start_in_combined = sentence_start_char + answer_start_char
             answer_end_in_combined = answer_start_in_combined + len(answer)

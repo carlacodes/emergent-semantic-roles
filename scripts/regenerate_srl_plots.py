@@ -32,6 +32,7 @@ from transformers import AutoTokenizer
 sys.path.insert(0, str(Path(__file__).parent))
 
 # Import model classes from circuit_analysis
+from fair_lesion_common import whole_word_spans
 from circuit_analysis import (
     ToyLLM, ToyLLMForQuestionAnswering, LLMConfig, CONFIGS
 )
@@ -59,19 +60,21 @@ def load_srl_labels(srl_labels_path: str = "figures/circuit/srl_labels_propbank.
     label_lookup = {}
     for split in ['train', 'validation']:
         for item in data.get(split, []):
-            key = (item['question'].strip(), item['answer'].strip())
+            key = (item['sentence'].strip(), item['question'].strip(), item['answer'].strip())
             label_lookup[key] = item['role']
 
     print(f"Loaded {len(label_lookup)} SRL labels from {srl_labels_path}")
     return label_lookup
 
 
-def get_srl_label(question: str, answer: str, srl_lookup: dict = None) -> str:
-    """Get SRL label for a question-answer pair."""
+def get_srl_label(question: str, answer: str, srl_lookup: dict = None, sentence: str = "") -> str:
+    """Get SRL label for a sentence-question-answer row.
+
+    With a lookup, a row missing from it is None (dropped from the plot), so
+    the question-word fallback below never mixes into a label file's output.
+    """
     if srl_lookup is not None:
-        key = (question.strip(), answer.strip())
-        if key in srl_lookup:
-            return srl_lookup[key]
+        return srl_lookup.get((sentence.strip(), question.strip(), answer.strip()))
 
     # Fallback to question-word heuristic
     if isinstance(question, list):
@@ -160,7 +163,10 @@ def prepare_dataloader(tokenizer, batch_size=32, max_samples=500):
         start_positions = []
         end_positions = []
         for i, (sent, ans) in enumerate(zip(sentences, answers)):
-            ans_start = sent.lower().find(ans.lower())
+            # The answer must occur once as a whole word ("it" not inside "with"),
+            # the rule the lesion experiments use.
+            spans = whole_word_spans(sent, ans)
+            ans_start = spans[0] if len(spans) == 1 else -1
             if ans_start >= 0:
                 tokens = tokenizer(sent, return_offsets_mapping=True)
                 offsets = tokens['offset_mapping']
@@ -177,8 +183,9 @@ def prepare_dataloader(tokenizer, batch_size=32, max_samples=500):
                 start_positions.append(min(start_tok, encoding['input_ids'].shape[1] - 1))
                 end_positions.append(min(end_tok, encoding['input_ids'].shape[1] - 1))
             else:
-                start_positions.append(0)
-                end_positions.append(0)
+                # Not found once as a whole word: marked -1 and dropped, not read at [CLS].
+                start_positions.append(-1)
+                end_positions.append(-1)
 
         # Format questions as strings
         question_strs = []
@@ -196,6 +203,7 @@ def prepare_dataloader(tokenizer, batch_size=32, max_samples=500):
             "end_positions": torch.tensor(end_positions),
             "questions": question_strs,
             "answers": answers,
+            "sentences": sentences,
         }
 
     return DataLoader(dataset, batch_size=batch_size, collate_fn=collate_fn)
@@ -207,6 +215,7 @@ def extract_representations_with_roles(model, dataloader, device, layer_idx, srl
     all_representations = []
     all_roles = []
     all_texts = []
+    dropped = 0
 
     with torch.no_grad():
         for batch in tqdm(dataloader, desc="Extracting representations"):
@@ -222,18 +231,20 @@ def extract_representations_with_roles(model, dataloader, device, layer_idx, srl
             for i in range(len(batch["questions"])):
                 start_pos = batch["start_positions"][i].item()
                 end_pos = batch["end_positions"][i].item()
+                question = batch["questions"][i]
+                answer = batch["answers"][i]
+                role = get_srl_label(question, answer, srl_lookup, batch["sentences"][i])
+                if start_pos < 0 or role is None:
+                    dropped += 1
+                    continue
 
                 # Average representation over answer span
                 answer_repr = layer_output[i, start_pos:end_pos+1, :].mean(dim=0)
                 all_representations.append(answer_repr.cpu().numpy())
-
-                # Get semantic role
-                question = batch["questions"][i]
-                answer = batch["answers"][i]
-                role = get_srl_label(question, answer, srl_lookup)
                 all_roles.append(role)
                 all_texts.append(answer)
 
+    print(f"Dropped {dropped} rows (answer not once as a whole word in the sentence, or no label)")
     return np.array(all_representations), all_roles, all_texts
 
 
@@ -286,9 +297,8 @@ def plot_tsne(representations, roles, output_path, model_name, perplexity=30):
                 random_state=42, max_iter=1000)
     embeddings_2d = tsne.fit_transform(representations)
 
-    fig, ax = plt.subplots(figsize=(8, 6))
-
     unique_roles = sorted(set(roles))
+    fig, ax = plt.subplots(figsize=(7, 6))
     for role in unique_roles:
         mask = [r == role for r in roles]
         points = embeddings_2d[mask]
@@ -301,9 +311,9 @@ def plot_tsne(representations, roles, output_path, model_name, perplexity=30):
     ax.set_xlabel("t-SNE Dimension 1", fontsize=16)
     ax.set_ylabel("t-SNE Dimension 2", fontsize=16)
     ax.set_title(f"{model_name}: PropBank Role Representations (t-SNE)", fontsize=16)
-    ax.legend(loc='center left', bbox_to_anchor=(1, 0.5), frameon=False, fontsize=16)
+    ax.legend(loc='center left', bbox_to_anchor=(1, 0.5), frameon=False, fontsize=11,
+              ncol=2 if len(unique_roles) > 12 else 1)
 
-    plt.tight_layout()
     plt.savefig(output_path, format='pdf', bbox_inches='tight')
     plt.savefig(output_path.with_suffix('.png'), format='png', bbox_inches='tight', dpi=150)
     print(f"  Saved t-SNE plot to {output_path}")
@@ -317,9 +327,8 @@ def plot_pca(representations, roles, output_path, model_name):
     embeddings_2d = pca.fit_transform(representations)
     var_explained = pca.explained_variance_ratio_
 
-    fig, ax = plt.subplots(figsize=(8, 6))
-
     unique_roles = sorted(set(roles))
+    fig, ax = plt.subplots(figsize=(7, 6))
     for role in unique_roles:
         mask = [r == role for r in roles]
         points = embeddings_2d[mask]
@@ -332,9 +341,9 @@ def plot_pca(representations, roles, output_path, model_name):
     ax.set_xlabel(f"PC1 ({var_explained[0]*100:.1f}% variance)", fontsize=16)
     ax.set_ylabel(f"PC2 ({var_explained[1]*100:.1f}% variance)", fontsize=16)
     ax.set_title(f"{model_name}: PropBank Role Representations (PCA)", fontsize=16)
-    ax.legend(loc='center left', bbox_to_anchor=(1, 0.5), frameon=False, fontsize=16)
+    ax.legend(loc='center left', bbox_to_anchor=(1, 0.5), frameon=False, fontsize=11,
+              ncol=2 if len(unique_roles) > 12 else 1)
 
-    plt.tight_layout()
     plt.savefig(output_path, format='pdf', bbox_inches='tight')
     plt.savefig(output_path.with_suffix('.png'), format='png', bbox_inches='tight', dpi=150)
     print(f"  Saved PCA plot to {output_path}")
@@ -385,9 +394,9 @@ def main():
     # Process each model
     models_to_process = [
         ("tiny", args.tiny_model_dir, "Tiny (0.4M)"),
-        ("small", args.small_model_dir, "Small (2M)"),
-        ("base", args.base_model_dir, "Base (50M)"),
-        ("medium", args.medium_model_dir, "Medium (200M)"),
+        ("small", args.small_model_dir, "Small (3.2M)"),
+        ("base", args.base_model_dir, "Base (18.9M)"),
+        ("medium", args.medium_model_dir, "Medium (56.7M)"),
     ]
 
     for model_key, model_dir, model_name in models_to_process:

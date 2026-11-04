@@ -19,19 +19,42 @@ Approach:
 This addresses Reviewer 91Td W2 ("lack of technical innovation") by providing
 circuit-level causal evidence beyond individual neuron ablation.
 
+Camera-ready (Table 11): roles come from the AllenNLP label file (SRL_LABELS_FILE),
+looked up by (sentence, question, answer) as in the lesion experiments, with
+unlabelled rows as "Other"; seeds 42/1042/2042/3042/4042; answers located by a
+unique whole-word match; the probe trains and scores only sentence positions
+(not padding, the question or the separator). Each model and seed is saved to the figure3-lesion-results
+volume under circuit_v4_masked_<labels>/, and a rerun skips finished ones.
+
 Usage:
     modal run scripts/gpt2_activation_patching_modal.py
+    modal run scripts/gpt2_activation_patching_modal.py --models tiny --seeds 42   # smoke test
 """
 
 import json
+import os
+from pathlib import Path
+
 import modal
 
 app = modal.App("circuit-analysis")
-results_volume = modal.Volume.from_name("llm-models", create_if_missing=True)
+_ROOT = Path(__file__).resolve().parents[1]
+# Results go to the lesion volume, one file per model and seed, so a preempted
+# run resumes instead of starting over.
+results_volume = modal.Volume.from_name("figure3-lesion-results", create_if_missing=True)
+RESULTS_DIR = "/results"
+GPU = [name.strip() for name in os.environ.get("CIRCUIT_GPU", "L4,A10G").split(",") if name.strip()]
+# Role labels: AllenNLP SRL labels by default, looked up by (sentence, question,
+# answer) as in the lesion experiments. The file name is baked into the image.
+LABELS_FILE = os.environ.get("SRL_LABELS_FILE", "srl_labels_allennlp.json")
+RUN_NAME = "circuit_v4_masked_" + LABELS_FILE.removeprefix("srl_labels_").removesuffix(".json")
 image = modal.Image.debian_slim(python_version="3.11").pip_install(
-    "torch>=2.0.0", "transformers>=4.30.0", "datasets>=2.14.0,<3.0.0",
+    "torch>=2.0.0", "transformers>=4.30.0,<5", "datasets>=2.14.0,<3.0.0",
     "numpy", "scipy", "scikit-learn",
 )
+image = image.env({"SRL_LABELS_FILE": LABELS_FILE})
+image = image.add_local_file(str(_ROOT / "scripts" / "fair_lesion_common.py"), remote_path="/root/fair_lesion_common.py")
+image = image.add_local_file(str(_ROOT / "figures" / "circuit" / LABELS_FILE), remote_path=f"/root/{LABELS_FILE}")
 
 GPT2_CONFIGS = {
     "gpt2": {"n_layers": 12, "n_heads": 12, "hidden_size": 768, "head_dim": 64, "label": "GPT-2 Small (124M)"},
@@ -49,30 +72,49 @@ CUSTOM_CONFIGS = {
                "pretrained_dir": "MediumQA_spe1500k_20251231-020410"},
 }
 
-N_SEEDS = 3
+SEEDS = [42, 1042, 2042, 3042, 4042]
+N_SEEDS = len(SEEDS)
+
+for _cfg in CUSTOM_CONFIGS.values():
+    _local = _ROOT / "downloaded_models" / _cfg["pretrained_dir"] / "toy_llm_unified_pretrained.pth"
+    if _local.exists():
+        image = image.add_local_file(str(_local), remote_path=f"/models/{_cfg['pretrained_dir']}/toy_llm_unified_pretrained.pth")
 
 
-def extract_semantic_role_from_question(question) -> str:
-    if isinstance(question, list):
-        if not question:
-            return "Other"
-        first_word = question[0].lower().strip() if question[0] else ""
-        question_str = " ".join(w for w in question if w and w != "_").lower()
-    else:
-        question_str = question.lower().strip()
-        first_word = question_str.split()[0] if question_str else ""
-    if first_word == "who": return "Agent"
-    if first_word == "what":
-        if "by" in question_str: return "Instrument"
-        if "to" in question_str: return "Patient"
-        return "Theme"
-    if first_word == "where": return "Location"
-    if first_word == "when": return "Time"
-    if first_word == "why": return "Reason"
-    if first_word == "how":
-        if "much" in question_str or "many" in question_str: return "Quantity"
-        return "Manner"
-    return "Other"
+def whole_word_spans(sentence, answer):
+    """Character starts where `answer` is not inside a larger word (as in fair_lesion_common)."""
+    spans, start = [], 0
+    while answer:
+        found = sentence.find(answer, start)
+        if found < 0:
+            break
+        end = found + len(answer)
+        before = sentence[found - 1] if found > 0 else ""
+        after = sentence[end] if end < len(sentence) else ""
+        if not before.isalnum() and not after.isalnum():
+            spans.append(found)
+        start = found + 1
+    return spans
+
+
+def _result_path(model_name, seed):
+    return Path(RESULTS_DIR) / RUN_NAME / f"{model_name}_seed{seed}.json"
+
+
+def _save(result):
+    path = _result_path(result["model_name"], result["seed"])
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(result, indent=2))
+    results_volume.commit()
+    return result
+
+
+@app.function(image=image, volumes={RESULTS_DIR: results_volume})
+def done_runs():
+    """(model, seed) pairs that already have a result on the volume."""
+    results_volume.reload()
+    folder = Path(RESULTS_DIR) / RUN_NAME
+    return [json.loads(f.read_text()) for f in sorted(folder.glob("*_seed*.json"))] if folder.exists() else []
 
 
 # ============================================================
@@ -87,6 +129,9 @@ def _build_shared_components():
     import torch.nn as nn
     from torch.utils.data import Dataset
     from datasets import load_dataset
+    from fair_lesion_common import load_propbank, masked_logits, question_text
+
+    propbank = load_propbank(f"/root/{os.environ['SRL_LABELS_FILE']}")
 
     class QASRLDataset(Dataset):
         def __init__(self, tokenizer, split, max_seq_len=512):
@@ -110,10 +155,12 @@ def _build_shared_components():
                 )
                 sep_pos = combined.find(separator)
                 sentence_start_char = sep_pos + len(separator)
-                answer_start_char = sentence.find(answer)
-                if answer_start_char == -1:
+                # Once as a whole word, so a short answer is not read inside a longer word.
+                spans = whole_word_spans(sentence, answer)
+                if len(spans) != 1:
                     skipped += 1
                     continue
+                answer_start_char = spans[0]
                 answer_start_in_combined = sentence_start_char + answer_start_char
                 answer_end_in_combined = answer_start_in_combined + len(answer)
                 offset_mapping = encoding["offset_mapping"].squeeze(0)
@@ -130,14 +177,26 @@ def _build_shared_components():
                 if start_token is None or end_token is None or start_token > end_token:
                     skipped += 1
                     continue
+                # Sentence tokens: the only positions an answer may start or end at.
+                attention = encoding["attention_mask"].squeeze(0)
+                context = torch.tensor([int(bool(attention[i]) and offset_mapping[i, 0].item() >= sentence_start_char
+                                            and offset_mapping[i, 1].item() > offset_mapping[i, 0].item())
+                                        for i in range(offset_mapping.shape[0])])
+                if not (context[start_token] and context[end_token]):
+                    skipped += 1
+                    continue
                 self.examples.append({
                     "input_ids": encoding["input_ids"].squeeze(0),
                     "attention_mask": encoding["attention_mask"].squeeze(0),
+                    "context_mask": context,
                     "start_position": start_token,
                     "end_position": end_token,
-                    "role": extract_semantic_role_from_question(question),
+                    "role": propbank.get((sentence.lower().strip(), question_text(question).lower().strip(),
+                                          answer.lower().strip()), "Other"),
                 })
-            print(f"  [{split}] {len(self.examples)} examples (skipped {skipped})")
+            from collections import Counter
+            roles = Counter(x["role"] for x in self.examples)
+            print(f"  [{split}] {len(self.examples)} examples (skipped {skipped}); roles {dict(roles.most_common())}")
 
         def __len__(self): return len(self.examples)
         def __getitem__(self, idx): return self.examples[idx]
@@ -146,6 +205,7 @@ def _build_shared_components():
         return {
             "input_ids": torch.stack([x["input_ids"] for x in batch]),
             "attention_mask": torch.stack([x["attention_mask"] for x in batch]),
+            "context_mask": torch.stack([x["context_mask"] for x in batch]),
             "start_positions": torch.tensor([x["start_position"] for x in batch]),
             "end_positions": torch.tensor([x["end_position"] for x in batch]),
             "roles": [x["role"] for x in batch],
@@ -159,7 +219,25 @@ def _build_shared_components():
         def forward(self, hidden_states):
             return self.start_classifier(hidden_states).squeeze(-1), self.end_classifier(hidden_states).squeeze(-1)
 
-    def compute_f1(model, qa_head, dataloader, device, role_filter=None, get_hidden_states=None):
+    def trim(batch, device):
+        """Inputs and sentence mask cut to the longest row in the batch. Rows are
+        right-padded and the models are causal, so real tokens see the same context."""
+        n = int(batch["attention_mask"].sum(dim=1).max())
+        return tuple(batch[k][:, :n].to(device) for k in ("input_ids", "attention_mask", "context_mask"))
+
+    def span_logits(qa_head, hidden, context):
+        """Start and end logits with every position outside the sentence masked out,
+        so padding, the question and the separator can never be the answer."""
+        start, end = qa_head(hidden)
+        return masked_logits(start, context), masked_logits(end, context)
+
+    def compute_f1_both(model, qa_head, dataloader, device, get_hidden_states=None, role="Agent"):
+        """(role F1, overall F1) from one pass over the data."""
+        scores = compute_f1(model, qa_head, dataloader, device, get_hidden_states=get_hidden_states, per_example=True)
+        picked = [f for f, r in scores if r == role]
+        return (float(np.mean(picked)) if picked else 0.0), (float(np.mean([f for f, _ in scores])) if scores else 0.0)
+
+    def compute_f1(model, qa_head, dataloader, device, role_filter=None, get_hidden_states=None, per_example=False):
         """Compute token-level F1, optionally filtered to a specific role.
 
         Args:
@@ -175,11 +253,10 @@ def _build_shared_components():
         f1_scores = []
         with torch.no_grad():
             for batch in dataloader:
-                input_ids = batch["input_ids"].to(device)
-                attention_mask = batch["attention_mask"].to(device)
+                input_ids, attention_mask, context = trim(batch, device)
                 outputs = model(input_ids, attention_mask=attention_mask)
                 hidden = get_hidden_states(outputs)
-                start_logits, end_logits = qa_head(hidden)
+                start_logits, end_logits = span_logits(qa_head, hidden, context)
                 start_preds = start_logits.argmax(dim=-1).cpu()
                 end_preds = end_logits.argmax(dim=-1).cpu()
                 for i in range(len(batch["roles"])):
@@ -189,19 +266,21 @@ def _build_shared_components():
                     gs, ge = batch["start_positions"][i].item(), batch["end_positions"][i].item()
                     # Treat invalid spans (start > end) as empty predictions
                     if ps > pe:
-                        f1_scores.append(0.0)
+                        f1_scores.append((0.0, batch["roles"][i]))
                         continue
                     pred_tok = set(range(ps, pe + 1))
                     gold_tok = set(range(gs, ge + 1))
                     if not pred_tok or not gold_tok:
-                        f1_scores.append(0.0)
+                        f1_scores.append((0.0, batch["roles"][i]))
                     else:
                         overlap = len(pred_tok & gold_tok)
                         prec = overlap / len(pred_tok)
                         rec = overlap / len(gold_tok)
                         f1 = 2 * prec * rec / (prec + rec) if (prec + rec) > 0 else 0
-                        f1_scores.append(f1)
-        return float(np.mean(f1_scores)) if f1_scores else 0.0
+                        f1_scores.append((f1, batch["roles"][i]))
+        if per_example:
+            return f1_scores
+        return float(np.mean([f for f, _ in f1_scores])) if f1_scores else 0.0
 
     def gini(values):
         values = sorted(values)
@@ -268,13 +347,12 @@ def _build_shared_components():
         for epoch in range(30):
             qa_head.train()
             for batch in train_loader:
-                input_ids = batch["input_ids"].to(device)
-                attention_mask = batch["attention_mask"].to(device)
+                input_ids, attention_mask, context = trim(batch, device)
                 with torch.no_grad():
                     outputs = model(input_ids, attention_mask=attention_mask)
                 hidden = get_hidden_states(outputs)
                 optimizer.zero_grad()
-                sl, el = qa_head(hidden)
+                sl, el = span_logits(qa_head, hidden, context)
                 loss = criterion(sl, batch["start_positions"].to(device)) + criterion(el, batch["end_positions"].to(device))
                 loss.backward()
                 torch.nn.utils.clip_grad_norm_(qa_head.parameters(), 1.0)
@@ -284,11 +362,10 @@ def _build_shared_components():
             vl = 0; nvb = 0
             with torch.no_grad():
                 for batch in val_loader:
-                    input_ids = batch["input_ids"].to(device)
-                    attention_mask = batch["attention_mask"].to(device)
+                    input_ids, attention_mask, context = trim(batch, device)
                     outputs = model(input_ids, attention_mask=attention_mask)
                     hidden = get_hidden_states(outputs)
-                    sl, el = qa_head(hidden)
+                    sl, el = span_logits(qa_head, hidden, context)
                     loss = criterion(sl, batch["start_positions"].to(device)) + criterion(el, batch["end_positions"].to(device))
                     vl += loss.item(); nvb += 1
             avg_vl = vl / nvb
@@ -306,14 +383,14 @@ def _build_shared_components():
         qa_head.eval()
         return best_val_loss
 
-    return QASRLDataset, collate_fn, LinearQAHead, compute_f1, compute_concentration, train_qa_head
+    return QASRLDataset, collate_fn, LinearQAHead, compute_f1, compute_f1_both, compute_concentration, train_qa_head
 
 
 # ============================================================
 # GPT-2 circuit analysis
 # ============================================================
 
-@app.function(gpu="H100", timeout=10800, image=image, volumes={"/models": results_volume})
+@app.function(gpu=GPU, timeout=6 * 3600, memory=16384, image=image, volumes={RESULTS_DIR: results_volume})
 def run_gpt2_circuit_analysis(model_name: str, seed: int):
     """Circuit analysis for one GPT-2 model with a specific seed."""
     import numpy as np
@@ -332,7 +409,7 @@ def run_gpt2_circuit_analysis(model_name: str, seed: int):
     hidden_size = config["hidden_size"]
     head_dim = config["head_dim"]
 
-    QASRLDataset, collate_fn, LinearQAHead, compute_f1, compute_concentration, train_qa_head = _build_shared_components()
+    QASRLDataset, collate_fn, LinearQAHead, compute_f1, compute_f1_both, compute_concentration, train_qa_head = _build_shared_components()
 
     print(f"\n{'='*70}")
     print(f"CIRCUIT ANALYSIS — {config['label']} (seed={seed})")
@@ -362,8 +439,7 @@ def run_gpt2_circuit_analysis(model_name: str, seed: int):
     qa_head = LinearQAHead(hidden_size).to(device)
     train_qa_head(model, qa_head, train_loader, val_loader, device, get_hidden)
 
-    baseline_agent_f1 = compute_f1(model, qa_head, val_loader, device, role_filter="Agent", get_hidden_states=get_hidden)
-    baseline_overall_f1 = compute_f1(model, qa_head, val_loader, device, get_hidden_states=get_hidden)
+    baseline_agent_f1, baseline_overall_f1 = compute_f1_both(model, qa_head, val_loader, device, get_hidden)
     print(f"  Baseline Agent F1: {baseline_agent_f1:.4f}")
     print(f"  Baseline Overall F1: {baseline_overall_f1:.4f}")
     if baseline_agent_f1 < 0.10:
@@ -385,8 +461,7 @@ def run_gpt2_circuit_analysis(model_name: str, seed: int):
             return hook_fn
 
         handle = block.attn.register_forward_hook(make_zero_hook())
-        attn_ablated_agent_f1 = compute_f1(model, qa_head, val_loader, device, role_filter="Agent", get_hidden_states=get_hidden)
-        attn_ablated_overall_f1 = compute_f1(model, qa_head, val_loader, device, get_hidden_states=get_hidden)
+        attn_ablated_agent_f1, attn_ablated_overall_f1 = compute_f1_both(model, qa_head, val_loader, device, get_hidden)
         handle.remove()
 
         # Ablate MLP
@@ -396,8 +471,7 @@ def run_gpt2_circuit_analysis(model_name: str, seed: int):
             return hook_fn
 
         handle = block.mlp.register_forward_hook(make_zero_mlp_hook())
-        mlp_ablated_agent_f1 = compute_f1(model, qa_head, val_loader, device, role_filter="Agent", get_hidden_states=get_hidden)
-        mlp_ablated_overall_f1 = compute_f1(model, qa_head, val_loader, device, get_hidden_states=get_hidden)
+        mlp_ablated_agent_f1, mlp_ablated_overall_f1 = compute_f1_both(model, qa_head, val_loader, device, get_hidden)
         handle.remove()
 
         attn_delta = attn_ablated_agent_f1 - baseline_agent_f1
@@ -412,7 +486,8 @@ def run_gpt2_circuit_analysis(model_name: str, seed: int):
         print(f"    Layer {layer_idx:2d} ({depth_pct:3d}%): attn Δ={attn_delta:+.4f}  mlp Δ={mlp_delta:+.4f}")
 
     # Save intermediate
-    intermediate_path = f"/models/circuit_phase1_{model_name.replace('-', '_')}_seed{seed}.json"
+    intermediate_path = f"{RESULTS_DIR}/{RUN_NAME}/_phase1/{model_name}_seed{seed}.json"
+    Path(intermediate_path).parent.mkdir(parents=True, exist_ok=True)
     with open(intermediate_path, "w") as f:
         json.dump({"model_name": model_name, "seed": seed, "phase": 1,
                     "baseline_agent_f1": round(baseline_agent_f1, 4),
@@ -485,7 +560,7 @@ def run_gpt2_circuit_analysis(model_name: str, seed: int):
     print(f"\n  Gini (all): {concentration['gini_all_components']:.4f}")
     print(f"  80% coverage: {concentration['n_components_for_80pct']}/{concentration['total_components']}")
 
-    return {
+    result = {
         "model_name": model_name, "model_family": "gpt2",
         "label": config["label"], "seed": seed,
         "n_layers": n_layers, "n_heads": n_heads,
@@ -495,7 +570,10 @@ def run_gpt2_circuit_analysis(model_name: str, seed: int):
         "head_results": {str(k): {str(h): d for h, d in v.items()} for k, v in head_results.items()},
         "random_control": random_control,
         "concentration": concentration,
+        "labels": os.environ["SRL_LABELS_FILE"],
+        "span_mask": "sentence",
     }
+    return _save(result)
 
 
 # ============================================================
@@ -610,7 +688,7 @@ def _build_custom_model_classes():
 # Custom model circuit analysis
 # ============================================================
 
-@app.function(gpu="H100", timeout=10800, image=image, volumes={"/models": results_volume})
+@app.function(gpu=GPU, timeout=6 * 3600, memory=16384, image=image, volumes={RESULTS_DIR: results_volume})
 def run_custom_circuit_analysis(config_name: str, seed: int):
     """Circuit analysis for one custom ToyLLM model with a specific seed."""
     import numpy as np
@@ -630,7 +708,7 @@ def run_custom_circuit_analysis(config_name: str, seed: int):
     hidden_size = config["hidden_size"]
     head_dim = config["head_dim"]
 
-    QASRLDataset, collate_fn, LinearQAHead, compute_f1, compute_concentration, train_qa_head = _build_shared_components()
+    QASRLDataset, collate_fn, LinearQAHead, compute_f1, compute_f1_both, compute_concentration, train_qa_head = _build_shared_components()
     LLMConfig, ToyLLM = _build_custom_model_classes()
 
     print(f"\n{'='*70}")
@@ -676,8 +754,7 @@ def run_custom_circuit_analysis(config_name: str, seed: int):
     qa_head = LinearQAHead(hidden_size).to(device)
     train_qa_head(model, qa_head, train_loader, val_loader, device, get_hidden)
 
-    baseline_agent_f1 = compute_f1(model, qa_head, val_loader, device, role_filter="Agent", get_hidden_states=get_hidden)
-    baseline_overall_f1 = compute_f1(model, qa_head, val_loader, device, get_hidden_states=get_hidden)
+    baseline_agent_f1, baseline_overall_f1 = compute_f1_both(model, qa_head, val_loader, device, get_hidden)
     print(f"  Baseline Agent F1: {baseline_agent_f1:.4f}")
     print(f"  Baseline Overall F1: {baseline_overall_f1:.4f}")
     if baseline_agent_f1 < 0.10:
@@ -701,14 +778,12 @@ def run_custom_circuit_analysis(config_name: str, seed: int):
             return hook_fn
 
         handle = block.attention.register_forward_hook(make_zero_hook())
-        attn_ablated_agent_f1 = compute_f1(model, qa_head, val_loader, device, role_filter="Agent", get_hidden_states=get_hidden)
-        attn_ablated_overall_f1 = compute_f1(model, qa_head, val_loader, device, get_hidden_states=get_hidden)
+        attn_ablated_agent_f1, attn_ablated_overall_f1 = compute_f1_both(model, qa_head, val_loader, device, get_hidden)
         handle.remove()
 
         # Ablate FFN
         handle = block.ffn.register_forward_hook(make_zero_hook())
-        mlp_ablated_agent_f1 = compute_f1(model, qa_head, val_loader, device, role_filter="Agent", get_hidden_states=get_hidden)
-        mlp_ablated_overall_f1 = compute_f1(model, qa_head, val_loader, device, get_hidden_states=get_hidden)
+        mlp_ablated_agent_f1, mlp_ablated_overall_f1 = compute_f1_both(model, qa_head, val_loader, device, get_hidden)
         handle.remove()
 
         attn_delta = attn_ablated_agent_f1 - baseline_agent_f1
@@ -723,7 +798,8 @@ def run_custom_circuit_analysis(config_name: str, seed: int):
         print(f"    Layer {layer_idx:2d} ({depth_pct:3d}%): attn Δ={attn_delta:+.4f}  ffn Δ={mlp_delta:+.4f}")
 
     # Save intermediate
-    intermediate_path = f"/models/circuit_phase1_custom_{config_name}_seed{seed}.json"
+    intermediate_path = f"{RESULTS_DIR}/{RUN_NAME}/_phase1/custom_{config_name}_seed{seed}.json"
+    Path(intermediate_path).parent.mkdir(parents=True, exist_ok=True)
     with open(intermediate_path, "w") as f:
         json.dump({"model_name": config_name, "seed": seed, "phase": 1,
                     "baseline_agent_f1": round(baseline_agent_f1, 4),
@@ -796,7 +872,7 @@ def run_custom_circuit_analysis(config_name: str, seed: int):
     print(f"\n  Gini (all): {concentration['gini_all_components']:.4f}")
     print(f"  80% coverage: {concentration['n_components_for_80pct']}/{concentration['total_components']}")
 
-    return {
+    result = {
         "model_name": config_name, "model_family": "custom",
         "label": config["label"], "seed": seed,
         "n_layers": n_layers, "n_heads": n_heads,
@@ -806,7 +882,10 @@ def run_custom_circuit_analysis(config_name: str, seed: int):
         "head_results": {str(k): {str(h): d for h, d in v.items()} for k, v in head_results.items()},
         "random_control": random_control,
         "concentration": concentration,
+        "labels": os.environ["SRL_LABELS_FILE"],
+        "span_mask": "sentence",
     }
+    return _save(result)
 
 
 # ============================================================
@@ -814,12 +893,16 @@ def run_custom_circuit_analysis(config_name: str, seed: int):
 # ============================================================
 
 @app.local_entrypoint()
-def main():
+def main(models: str = "", seeds: str = ""):
+    """--models tiny,gpt2 and --seeds 42 restrict the run (e.g. for a smoke test)."""
     from datetime import datetime
     import numpy as np
 
     all_models = list(CUSTOM_CONFIGS.keys()) + list(GPT2_CONFIGS.keys())
-    total_runs = len(all_models) * N_SEEDS
+    if models:
+        all_models = [m for m in all_models if m in models.split(",")]
+    run_seeds = [int(x) for x in seeds.split(",")] if seeds else SEEDS
+    total_runs = len(all_models) * len(run_seeds)
 
     print("=" * 90)
     print("CIRCUIT ANALYSIS — Activation Patching")
@@ -828,17 +911,25 @@ def main():
     print(f"  GPT-2:  {list(GPT2_CONFIGS.keys())}")
     print("=" * 90)
 
-    # Launch all runs in parallel
-    handles = {}
-    for config_name in CUSTOM_CONFIGS:
-        for seed in range(N_SEEDS):
-            handles[(config_name, seed)] = run_custom_circuit_analysis.spawn(config_name=config_name, seed=seed)
-    for model_name in GPT2_CONFIGS:
-        for seed in range(N_SEEDS):
-            handles[(model_name, seed)] = run_gpt2_circuit_analysis.spawn(model_name=model_name, seed=seed)
-
-    # Collect results grouped by model
+    # Runs already on the volume are reused; the rest launch in parallel.
     all_seed_results = {m: [] for m in all_models}
+    for result in done_runs.remote():
+        if result.get("span_mask") != "sentence" or result.get("labels") != LABELS_FILE:
+            continue
+        if result["model_name"] in all_seed_results and result["seed"] in run_seeds:
+            all_seed_results[result["model_name"]].append(result)
+            print(f"  {result['model_name']} seed={result['seed']} already done")
+    have = {(r["model_name"], r["seed"]) for rs in all_seed_results.values() for r in rs}
+    handles = {}
+    for model_name in all_models:
+        for seed in run_seeds:
+            if (model_name, seed) in have:
+                continue
+            fn = run_custom_circuit_analysis if model_name in CUSTOM_CONFIGS else run_gpt2_circuit_analysis
+            kwargs = {"config_name": model_name} if model_name in CUSTOM_CONFIGS else {"model_name": model_name}
+            handles[(model_name, seed)] = fn.spawn(seed=seed, **kwargs)
+    print(f"  Launched {len(handles)} runs")
+
     for (model_name, seed), handle in handles.items():
         result = handle.get()
         all_seed_results[model_name].append(result)
@@ -872,7 +963,7 @@ def main():
     # Print comparison
     print(f"\n{'='*90}")
     print("CIRCUIT CONCENTRATION COMPARISON ACROSS ALL MODELS")
-    print(f"  (mean +/- std over {N_SEEDS} seeds)")
+    print(f"  (mean +/- std over {len(run_seeds)} seeds)")
     print(f"{'='*90}")
 
     print(f"\n  {'Model':<28} {'Agent F1':>16} {'Gini':>16} {'80% coverage':>16}")
@@ -887,8 +978,10 @@ def main():
 
     # Check prediction: Gini should decrease with scale (within each family)
     print(f"\n  CONCENTRATION TREND (higher Gini = more concentrated):")
-    for family, models in [("Custom", list(CUSTOM_CONFIGS.keys())), ("GPT-2", list(GPT2_CONFIGS.keys()))]:
-        ginis = [(m, aggregates[m]['gini_all_mean']) for m in models]
+    for family, members in [("Custom", list(CUSTOM_CONFIGS.keys())), ("GPT-2", list(GPT2_CONFIGS.keys()))]:
+        ginis = [(m, aggregates[m]['gini_all_mean']) for m in members if m in aggregates]
+        if len(ginis) < 2:
+            continue
         trend = "DECREASING" if all(ginis[i][1] >= ginis[i+1][1] for i in range(len(ginis)-1)) else "NON-MONOTONIC"
         print(f"    {family}: {' → '.join(f'{m}={g:.3f}' for m, g in ginis)} [{trend}]")
         if trend == "DECREASING":
@@ -900,7 +993,7 @@ def main():
     from pathlib import Path
     out_dir = Path("results")
     out_dir.mkdir(parents=True, exist_ok=True)
-    output_path = out_dir / f"circuit_analysis_all_models_{timestamp}.json"
+    output_path = out_dir / f"circuit_analysis_{RUN_NAME}_{timestamp}.json"
     with open(output_path, "w") as f:
         json.dump(output, f, indent=2)
     print(f"\nResults saved to {output_path}")
