@@ -38,7 +38,7 @@ Pre-training lines, mean F1 of the best layer in `figures/rebuttal/emergence_dur
 
 GPT-2 probe JSON: Small layer 11 at 35.9% F1, Medium layer 21 at 44.2% F1.
 
-Sign-reversal Agent Δ token F1, retrain lesion, from the result files in `archive/run_outputs/` (see Sign reversal below): custom Tiny −0.60±1.75, Small −0.34±2.00, Base −0.10±2.31, Medium −0.25±1.12. GPT-2 Small −0.57±2.18, GPT-2 Medium +1.36±2.41. Pythia-70M −0.14±3.33, Pythia-160M −1.01±4.69, Pythia-410M −0.31±2.41. No model differs from its random control after Holm correction.
+Sign-reversal Agent Δ token F1, retrain lesion, from the files the lesion runners write to `archive/run_outputs/` (see Sign reversal below): custom Tiny −0.60±1.75, Small −0.34±2.00, Base −0.10±2.31, Medium −0.25±1.12. GPT-2 Small −0.57±2.18, GPT-2 Medium +1.36±2.41. Pythia-70M −0.14±3.33, Pythia-160M −1.01±4.69, Pythia-410M −0.31±2.41. No model differs from its random control after Holm correction.
 
 ## Checkpoints
 
@@ -176,9 +176,9 @@ The fit prints α = 0.326 ± 0.028, β = 0.10 ± 0.05, R² = −0.072. The scrip
 
 ```bash
 python scripts_for_figs/sign_reversal_across_scales.py --output-dir "$OUT/sign" --arm retrain \
-  --custom archive/run_outputs/paper_custom_lesion_custom_persistent_v3_allennlp_20261101_174435.json \
+  --custom archive/run_outputs/paper_custom_lesion_custom_persistent_v3_allennlp_<timestamp>.json \
   --public archive/run_outputs/paper_public_lesion_public_retrain_v3_allennlp_min5_merged.json
-python scripts_for_figs/lesion_stats.py --role Agent --retrain archive/run_outputs/paper_custom_lesion_custom_persistent_v3_allennlp_20261101_174435.json archive/run_outputs/paper_public_lesion_public_retrain_v3_allennlp_min5_merged.json
+python scripts_for_figs/lesion_stats.py --role Agent --retrain archive/run_outputs/paper_custom_lesion_custom_persistent_v3_allennlp_<timestamp>.json archive/run_outputs/paper_public_lesion_public_retrain_v3_allennlp_min5_merged.json
 ```
 
 The loader refuses smoke runs, files without the AllenNLP labels or the sentence-only answer mask, and seeds other than the five above.

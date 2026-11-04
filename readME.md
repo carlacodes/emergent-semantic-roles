@@ -119,14 +119,14 @@ Repeat the Modal command for `small`, `base`, and `medium`, or pass `--config-na
 
 The probe panel is already in the repository at `figures/circuit/emergence_isolation.pdf`. `scripts/circuit_analysis.py` rebuilds it, and it needs the checkpoint directories (`--tiny-model-dir`, `--small-model-dir`, `--output-dir`, plus the pretrained paths for each size you include).
 
-The neuron plot across scales is `figures/circuit/sign_reversal_across_scales.pdf`, drawn by `scripts_for_figs/sign_reversal_across_scales.py`. Every point is the retrain lesion: the role's neurons are zeroed in the pre-trained weights and held at zero while the whole model is fine-tuned on QA-SRL, against the same number of random neurons. Our four models come from `scripts/paper_custom_lesion.py`, and GPT-2 and Pythia from `scripts/paper_public_lesion.py` (the `_modal.py` files run the same code on Modal). Both pick neurons on training rows only, stop early on a dev split carved from training, use the AllenNLP role labels, and run five seeds. The results behind the paper are in `archive/run_outputs/`:
+The neuron plot across scales is `figures/circuit/sign_reversal_across_scales.pdf`, drawn by `scripts_for_figs/sign_reversal_across_scales.py`. Every point is the retrain lesion: the role's neurons are zeroed in the pre-trained weights and held at zero while the whole model is fine-tuned on QA-SRL, against the same number of random neurons. Our four models come from `scripts/paper_custom_lesion.py`, and GPT-2 and Pythia from `scripts/paper_public_lesion.py` (the `_modal.py` files run the same code on Modal). Both pick neurons on training rows only, stop early on a dev split carved from training, use the AllenNLP role labels, and run five seeds. The runners write their results to `archive/run_outputs/`. The GPT-2/Pythia retrain file is the output of `scripts_for_figs/merge_retrain_seeds.py`, which combines that run's per-seed files:
 
 ```bash
 python scripts_for_figs/sign_reversal_across_scales.py --arm retrain \
-  --custom archive/run_outputs/paper_custom_lesion_custom_persistent_v3_allennlp_20261101_174435.json \
+  --custom archive/run_outputs/paper_custom_lesion_custom_persistent_v3_allennlp_<timestamp>.json \
   --public archive/run_outputs/paper_public_lesion_public_retrain_v3_allennlp_min5_merged.json
 python scripts_for_figs/lesion_stats.py --role Agent --retrain \
-  archive/run_outputs/paper_custom_lesion_custom_persistent_v3_allennlp_20261101_174435.json \
+  archive/run_outputs/paper_custom_lesion_custom_persistent_v3_allennlp_<timestamp>.json \
   archive/run_outputs/paper_public_lesion_public_retrain_v3_allennlp_min5_merged.json
 ```
 
