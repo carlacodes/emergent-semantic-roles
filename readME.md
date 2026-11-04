@@ -119,13 +119,24 @@ Repeat the Modal command for `small`, `base`, and `medium`, or pass `--config-na
 
 The probe panel is already in the repository at `figures/circuit/emergence_isolation.pdf`. `scripts/circuit_analysis.py` rebuilds it, and it needs the checkpoint directories (`--tiny-model-dir`, `--small-model-dir`, `--output-dir`, plus the pretrained paths for each size you include).
 
-The neuron plot across scales is `figures/circuit/sign_reversal_across_scales.pdf`, drawn by `scripts_for_figs/sign_reversal_across_scales.py`. GPT-2 and Pythia on that plot come from `scripts/gpt2_neuron_ablation_modal.py` and `scripts/pythia_experiments_modal.py`. Those two freeze the public model, train a QA head, and zero the role neurons only at scoring time. Our points on that plot come from the same procedure, `scripts/role_conditioned_frozen_ablation.py`, using the neuron list in `figures/circuit/pca_neurons_fullval/`.
+The neuron plot across scales is `figures/circuit/sign_reversal_across_scales.pdf`, drawn by `scripts_for_figs/sign_reversal_across_scales.py`. Every point is the retrain lesion: the role's neurons are zeroed in the pre-trained weights and held at zero while the whole model is fine-tuned on QA-SRL, against the same number of random neurons. Our four models come from `scripts/paper_custom_lesion.py`, and GPT-2 and Pythia from `scripts/paper_public_lesion.py` (the `_modal.py` files run the same code on Modal). Both pick neurons on training rows only, stop early on a dev split carved from training, use the AllenNLP role labels, and run five seeds. The results behind the paper are in `archive/run_outputs/`:
+
+```bash
+python scripts_for_figs/sign_reversal_across_scales.py --arm retrain \
+  --custom archive/run_outputs/paper_custom_lesion_custom_persistent_v3_allennlp_20261101_174435.json \
+  --public archive/run_outputs/paper_public_lesion_public_retrain_v3_allennlp_min5_merged.json
+python scripts_for_figs/lesion_stats.py --role Agent --retrain \
+  archive/run_outputs/paper_custom_lesion_custom_persistent_v3_allennlp_20261101_174435.json \
+  archive/run_outputs/paper_public_lesion_public_retrain_v3_allennlp_min5_merged.json
+```
+
+The second command prints the paired lesion-against-random tests with Holm correction. The custom file is also the role table and its overall-F1 block. The table scripts are in `scripts_for_figs/`: `critical_layer_table.py` (critical layer per role), `circuit_table.py` (component concentration) and `generate_rebuttal_figures.py` (pre-training convergence). Each docstring gives the command and its input.
 
 These appendix plots are in the repository:
 
-- PropBank PCA and t-SNE, one pair per size, under `figures/circuit/`.
-- The Small-model neuron heatmap, `figures/circuit/small_2m_neuron_selectivity_heatmap.pdf`, from the full-validation neuron list in `figures/circuit/pca_neurons_fullval/`.
-- Co-activation, `figures/circuit/powerlaw_fit_with_uncertainty.pdf`, from `figures/circuit/pca_neurons_fullval/coactivation.json`. Same-role neurons correlate more than different-role neurons (about 0.35 against 0.13), and there is no clear increase with depth. `scripts/generate_powerlaw_fit_with_uncertainty.py` reads that file.
+- PropBank PCA and t-SNE, one pair per size, under `figures/circuit/`, coloured by the AllenNLP labels.
+- The Small-model neuron heatmap, `figures/circuit/small_2m_neuron_selectivity_heatmap.pdf`, from the neuron list in `archive/run_outputs/role_labels_rerun/neurons_allennlp/circuit_analysis_results.json`, which `scripts/role_neuron_figures.py` writes.
+- Co-activation, `figures/circuit/powerlaw_fit_with_uncertainty.pdf`, from `archive/run_outputs/role_labels_rerun/neurons_allennlp/coactivation.json`. Same-role neurons correlate more than different-role neurons (about 0.28 against −0.01), and there is no clear increase with depth. Pass that file to `scripts/generate_powerlaw_fit_with_uncertainty.py` with `--results`.
 - GPT-2 layer probing and the pre-training emergence lines, under `figures/rebuttal/`.
 
 The figure scripts write under `figures/` in this repository. Pass `--output-dir` to write a copy somewhere else.
