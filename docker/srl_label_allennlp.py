@@ -1,13 +1,21 @@
 """
-Label QA-SRL dataset with PropBank roles using AllenNLP's BERT-based SRL model.
-Runs inside Docker container with Python 3.9.
+Label QA-SRL answers with PropBank roles using AllenNLP's BERT SRL model.
+
+Each QA-SRL question is about one verb, given by the row's predicate_idx. The
+model runs on QA-SRL's own tokens, and the answer's role is read from the frame
+whose verb sits at predicate_idx. An answer gets the argument label covering
+most of its tokens, if that covers more than half of them; otherwise "Other".
+An answer that does not occur exactly once as a token sequence is "Other" too.
+
+An earlier version took the first verb in the sentence whose argument overlapped
+the answer, which is often not the verb the question asks about.
+Runs inside the Docker image (Python 3.9).
 """
 
 import json
 import os
 import argparse
-from collections import defaultdict
-from typing import Dict, Optional, Tuple
+from collections import Counter, defaultdict
 from tqdm import tqdm
 
 import allennlp_models  # noqa: F401  (registers the SRL predictor)
@@ -33,110 +41,6 @@ def load_qasrl(split: str):
     except TypeError:
         return load_dataset("luheng/qa_srl", split=split)
 
-
-def find_answer_in_srl(srl_result: Dict, answer: str, sentence: str) -> Tuple[str, Optional[str]]:
-    """
-    Find the PropBank role for an answer span in the SRL result.
-
-    Returns:
-        (role, verb) tuple
-    """
-    answer_lower = answer.lower().strip()
-    sentence_lower = sentence.lower()
-
-    # Find answer position in sentence
-    answer_start = sentence_lower.find(answer_lower)
-    if answer_start == -1:
-        # Try without leading/trailing articles
-        for prefix in ['the ', 'a ', 'an ']:
-            if answer_lower.startswith(prefix):
-                answer_lower = answer_lower[len(prefix):]
-                answer_start = sentence_lower.find(answer_lower)
-                if answer_start >= 0:
-                    break
-
-    if answer_start == -1:
-        return "Other", None
-
-    answer_end = answer_start + len(answer_lower)
-
-    # Check each verb's arguments
-    for verb_info in srl_result.get("verbs", []):
-        verb = verb_info.get("verb", "")
-        tags = verb_info.get("tags", [])
-        words = srl_result.get("words", [])
-
-        if not tags or not words:
-            continue
-
-        # Build character-level spans from BIO tags
-        current_tag = None
-        current_start = 0
-        spans = []
-
-        char_pos = 0
-        for i, (word, tag) in enumerate(zip(words, tags)):
-            word_start = char_pos
-            word_end = char_pos + len(word)
-
-            if tag.startswith("B-"):
-                if current_tag:
-                    spans.append((current_tag, current_start, char_pos - 1))
-                current_tag = tag[2:]  # Remove "B-"
-                current_start = word_start
-            elif tag.startswith("I-"):
-                pass  # Continue current span
-            elif tag == "O":
-                if current_tag:
-                    spans.append((current_tag, current_start, char_pos - 1))
-                    current_tag = None
-
-            char_pos = word_end + 1  # +1 for space
-
-        if current_tag:
-            spans.append((current_tag, current_start, char_pos - 1))
-
-        # Find which span contains/overlaps with the answer
-        for role, span_start, span_end in spans:
-            # Check for significant overlap
-            overlap_start = max(answer_start, span_start)
-            overlap_end = min(answer_end, span_end + 1)
-            overlap = max(0, overlap_end - overlap_start)
-
-            # If >50% of answer overlaps with span, consider it a match
-            if overlap > len(answer_lower) * 0.5:
-                # Map to PropBank-style labels with thematic role names
-                role_mapping = {
-                    "ARG0": "ARG0-Agent",
-                    "ARG1": "ARG1-Patient",
-                    "ARG2": "ARG2-Recipient",
-                    "ARG3": "ARG3",
-                    "ARG4": "ARG4",
-                    "ARGM-LOC": "ARGM-LOC",
-                    "ARGM-TMP": "ARGM-TMP",
-                    "ARGM-MNR": "ARGM-MNR",
-                    "ARGM-CAU": "ARGM-CAU",
-                    "ARGM-PRP": "ARGM-PRP",
-                    "ARGM-DIR": "ARGM-DIR",
-                    "ARGM-EXT": "ARGM-EXT",
-                    "ARGM-DIS": "ARGM-DIS",
-                    "ARGM-ADV": "ARGM-ADV",
-                    "ARGM-MOD": "ARGM-MOD",
-                    "ARGM-NEG": "ARGM-NEG",
-                    "ARGM-PRD": "ARGM-PRD",
-                    "ARGM-COM": "ARGM-COM",
-                    "ARGM-GOL": "ARGM-GOL",
-                    "R-ARG0": "ARG0-Agent",
-                    "R-ARG1": "ARG1-Patient",
-                    "R-ARG2": "ARG2-Recipient",
-                    "R-ARGM-LOC": "ARGM-LOC",
-                    "R-ARGM-TMP": "ARGM-TMP",
-                    "C-ARG0": "ARG0-Agent",
-                    "C-ARG1": "ARG1-Patient",
-                }
-                return role_mapping.get(role, role), verb
-
-    return "Other", None
 
 
 def refine_arg1_label(role: str, verb: str, question: str) -> str:
@@ -203,127 +107,81 @@ def refine_arg1_label(role: str, verb: str, question: str) -> str:
     return "ARG1-Theme"
 
 
-def process_qasrl_with_allennlp(output_path: str, max_examples: int = None):
-    """Process QA-SRL dataset with AllenNLP SRL labeling."""
+ROLE_NAMES = {
+    "ARG0": "ARG0-Agent",
+    "ARG1": "ARG1-Patient",
+    "ARG2": "ARG2-Recipient",
+}
 
-    print("Loading AllenNLP SRL predictor (BERT-based)...")
-    print(f"Checkpoint: {SRL_MODEL_URL}")
-    predictor = Predictor.from_path(SRL_MODEL_URL)
 
-    print("Loading QA-SRL dataset...")
-    train_data = load_qasrl("train")
-    val_data = load_qasrl("validation")
+def role_name(tag):
+    """BIO tag body to the label vocabulary of srl_labels_propbank.json."""
+    for prefix in ("R-", "C-"):
+        if tag.startswith(prefix):
+            tag = tag[len(prefix):]
+    return ROLE_NAMES.get(tag, tag)
 
-    results = {
-        "train": [],
-        "validation": [],
-        "statistics": defaultdict(int),
-        "label_distribution": defaultdict(int),
-    }
 
-    # Cache SRL results per sentence
-    srl_cache = {}
+def answer_tokens(tokens, answer):
+    """Token indices of the answer, if it occurs exactly once."""
+    target = answer.split()
+    hits = [i for i in range(len(tokens) - len(target) + 1) if tokens[i:i + len(target)] == target]
+    return list(range(hits[0], hits[0] + len(target))) if len(hits) == 1 else None
 
-    for split_name, dataset in [("train", train_data), ("validation", val_data)]:
-        print(f"\nProcessing {split_name} split ({len(dataset)} examples)...")
 
-        examples_to_process = dataset
-        if max_examples:
-            examples_to_process = dataset.select(range(min(max_examples, len(dataset))))
-
-        for idx, example in enumerate(tqdm(examples_to_process, desc=f"Processing {split_name}")):
-            sentence = example["sentence"]
-            question_tokens = example["question"]
-            answers = example.get("answers", [])
-
-            if not answers:
-                results["statistics"]["no_answers"] += 1
-                continue
-
-            # Format question
-            question_str = " ".join(t for t in question_tokens if t != "_")
-
-            # Get SRL parse for sentence (with caching)
-            if sentence not in srl_cache:
-                try:
-                    srl_result = predictor.predict(sentence=sentence)
-                    srl_cache[sentence] = srl_result
-                    results["statistics"]["srl_success"] += 1
-                except Exception as e:
-                    print(f"SRL error: {e}")
-                    srl_cache[sentence] = None
-                    results["statistics"]["srl_error"] += 1
-
-            srl_result = srl_cache[sentence]
-
-            for answer_text in answers:
-                if srl_result:
-                    role, verb = find_answer_in_srl(srl_result, answer_text, sentence)
-                    # Refine ARG1 based on verb semantics
-                    role = refine_arg1_label(role, verb, question_str)
-                else:
-                    role = "Other"
-                    verb = None
-
-                results["label_distribution"][role] += 1
-
-                results[split_name].append({
-                    "sentence": sentence,
-                    "question": question_str,
-                    "answer": answer_text,
-                    "role": role,
-                    "verb": verb,
-                    "original_idx": idx,
-                })
-                results["statistics"]["processed"] += 1
-
-    # Convert to regular dicts
-    results["statistics"] = dict(results["statistics"])
-    results["label_distribution"] = dict(results["label_distribution"])
-
-    # Print statistics
-    print("\n" + "="*60)
-    print("SRL LABELING STATISTICS (AllenNLP BERT)")
-    print("="*60)
-    print(f"Total processed: {results['statistics'].get('processed', 0)}")
-    print(f"SRL successes: {results['statistics'].get('srl_success', 0)}")
-    print(f"SRL errors: {results['statistics'].get('srl_error', 0)}")
-
-    print(f"\nLabel distribution:")
-    total = results["statistics"].get("processed", 1)
-    for label, count in sorted(results["label_distribution"].items(), key=lambda x: -x[1]):
-        pct = count / total * 100
-        print(f"  {label}: {count} ({pct:.1f}%)")
-
-    # Save results
-    print(f"\nSaving results to {output_path}...")
-    output_dir = os.path.dirname(output_path)
-    if output_dir:
-        os.makedirs(output_dir, exist_ok=True)
-    with open(output_path, "w") as f:
-        json.dump(results, f, indent=2)
-
-    print("Done!")
-    return results
+def label(frame_tags, indices):
+    covered = Counter(frame_tags[i][2:] for i in indices if frame_tags[i] != "O" and frame_tags[i][2:] != "V")
+    if not covered:
+        return "Other"
+    tag, count = covered.most_common(1)[0]
+    return role_name(tag) if count > len(indices) / 2 else "Other"
 
 
 def main():
-    parser = argparse.ArgumentParser(description="Add SRL labels using AllenNLP")
-    parser.add_argument(
-        "--output",
-        type=str,
-        default="/output/srl_labels_allennlp.json",
-        help="Output path for labeled data",
-    )
-    parser.add_argument(
-        "--max-examples",
-        type=int,
-        default=None,
-        help="Maximum examples to process per split (for testing)",
-    )
+    parser = argparse.ArgumentParser(description=__doc__.splitlines()[1])
+    parser.add_argument("--output", default="/output/srl_labels_allennlp.json")
+    parser.add_argument("--max-examples", type=int, default=None, help="Per split, for testing")
     args = parser.parse_args()
 
-    process_qasrl_with_allennlp(args.output, args.max_examples)
+    predictor = Predictor.from_path(SRL_MODEL_URL)
+    results = {"train": [], "validation": [], "statistics": defaultdict(int), "label_distribution": defaultdict(int)}
+    cache = {}
+    for split in ("train", "validation"):
+        data = load_qasrl(split)
+        if args.max_examples:
+            data = data.select(range(min(args.max_examples, len(data))))
+        for idx, row in enumerate(tqdm(data, desc=split)):
+            if not row["answers"]:
+                results["statistics"]["no_answers"] += 1
+                continue
+            tokens = row["sentence"].split()
+            if row["sentence"] not in cache:
+                cache[row["sentence"]] = predictor.predict_tokenized(tokenized_sentence=tokens)
+            frames = [verb for verb in cache[row["sentence"]]["verbs"]
+                      if verb["tags"][row["predicate_idx"]] == "B-V"]
+            question = " ".join(t for t in row["question"] if t != "_")
+            for answer in row["answers"]:
+                indices = answer_tokens(tokens, answer)
+                if not frames:
+                    role, reason = "Other", "no_frame_for_predicate"
+                elif indices is None:
+                    role, reason = "Other", "answer_not_unique"
+                else:
+                    role, reason = label(frames[0]["tags"], indices), "ok"
+                role = refine_arg1_label(role, row["predicate"], question)
+                results["statistics"][reason] += 1
+                results["label_distribution"][role] += 1
+                results[split].append({
+                    "sentence": row["sentence"], "question": question, "answer": answer, "role": role,
+                    "verb": row["predicate"], "predicate_idx": row["predicate_idx"], "original_idx": idx,
+                })
+    results["statistics"] = dict(results["statistics"])
+    results["label_distribution"] = dict(results["label_distribution"])
+    print(json.dumps({"statistics": results["statistics"], "labels": results["label_distribution"]}, indent=2))
+    os.makedirs(os.path.dirname(args.output) or ".", exist_ok=True)
+    with open(args.output, "w") as handle:
+        json.dump(results, handle, indent=2)
+    print(f"Wrote {args.output}")
 
 
 if __name__ == "__main__":

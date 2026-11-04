@@ -27,4 +27,13 @@ docker run --rm -v "$(pwd)/figures/circuit:/output" srl-labeler \
   --output /output/srl_labels_allennlp.json
 ```
 
-Leave `srl_labels_propbank.json` where it is. The plots were drawn from that file. A fresh run writes `srl_labels_allennlp.json`, which has the same fields the lookup uses (`question`, `answer`, `role`).
+`srl_labels_propbank.json` holds question-word labels (who → ARG0-Agent, when → ARGM-TMP, and so on), not AllenNLP output. arXiv v1's lesion and neuron-selection results were computed from it; the camera-ready uses `srl_labels_allennlp.json`. `srl_labels_allennlp.json` is this container's output: each answer's role comes from the frame of the verb the question asks about (QA-SRL's `predicate_idx`). Both files have the fields the lookup uses (`question`, `answer`, `role`).
+
+Rebuild the image after editing `srl_label_allennlp.py`, or mount the folder and run the script directly:
+
+```bash
+docker run --rm -v "$(pwd)/docker:/app2" -v "$(pwd)/figures/circuit:/output" -w /app2 \
+  --entrypoint python srl-labeler /app2/srl_label_allennlp.py --output /output/srl_labels_allennlp.json
+```
+
+An earlier version of the script took the first verb in the sentence with an overlapping argument, which is often not the question's verb. Its output (January 2026) is in git history.

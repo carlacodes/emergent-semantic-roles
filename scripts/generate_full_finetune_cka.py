@@ -198,7 +198,8 @@ def get_activations(model, dataloader, device, n_samples=500):
 
             # Get activations from each layer
             for i, layer in enumerate(model.layers):
-                x = layer(x, attention_mask)
+                # Causal, as in pre-training and fine-tuning.
+                x = layer(x, attention_mask, is_causal=True)
                 layer_pooled = (x * mask).sum(1) / (mask.sum(1) + 1e-10)
                 all_activations[f'layer_{i+1}'].append(layer_pooled.cpu().numpy())
 
@@ -235,7 +236,13 @@ def load_model(config, checkpoint_path, device, vocab_size=30522, max_seq_len=51
     if llm_state_dict:
         filtered_state_dict = llm_state_dict
 
-    model.load_state_dict(filtered_state_dict, strict=False)
+    # The checkpoints call the final LayerNorm norm_out; this model calls it final_norm.
+    filtered_state_dict = {k.replace("norm_out.", "final_norm.", 1) if k.startswith("norm_out.") else k: v
+                           for k, v in filtered_state_dict.items()}
+    missing, _ = model.load_state_dict(filtered_state_dict, strict=False)
+    if missing:
+        # A missing backbone tensor would leave randomly initialised weights in the comparison.
+        raise RuntimeError(f"{checkpoint_path} is missing {len(missing)} backbone tensors, e.g. {missing[:3]}")
     return model
 
 
@@ -375,7 +382,8 @@ def main():
         ax.grid(True, alpha=0.3, linestyle='--')
 
     plt.tight_layout()
-    fig_path = output_dir / "cka_temporal_combined.pdf"
+    # Not cka_temporal_combined.pdf, which is the manuscript figure from generate_cka_paper_figure.py.
+    fig_path = output_dir / "cka_full_finetune_tiny_small.pdf"
     plt.savefig(fig_path, format='pdf')
     plt.savefig(fig_path.with_suffix('.png'), format='png')
     print(f"Saved figure to {fig_path}")

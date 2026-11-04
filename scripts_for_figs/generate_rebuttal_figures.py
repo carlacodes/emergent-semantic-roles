@@ -34,6 +34,18 @@ OUTPUT_DIR = Path("figures/rebuttal")
 OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
 
 CONFIGS = ["tiny", "small", "base", "medium"]
+# Pre-training probes rerun on joined QA-SRL questions (977c19d6). The older
+# figures/emergence_{config}_results.json and figures/pretraining_emergence/
+# files fed the probe the Python list text of each question; never read them.
+EMERGENCE_DIR = FIGURES_DIR / "circuit_joined" / "emergence"
+
+
+def emergence_json(config):
+    """The joined-question pre-training probe results for one scale."""
+    path = EMERGENCE_DIR / f"pretraining_emergence_{config}.json"
+    if not path.exists():
+        raise SystemExit(f"{path} is missing; the pre-fix emergence files are not a substitute")
+    return path
 LAYER_COLORS = plt.cm.viridis(np.linspace(0.2, 0.9, 10))
 
 
@@ -69,13 +81,7 @@ def generate_emergence_figure():
     csv_rows = [["config", "epoch", "layer", "f1"]]
 
     for idx, config in enumerate(CONFIGS):
-        path = FIGURES_DIR / f"emergence_{config}_results.json"
-        if not path.exists():
-            path = FIGURES_DIR / f"pretraining_emergence/pretraining_emergence_{config}.json"
-        if not path.exists():
-            print(f"  Skipping {config}: no results found")
-            axes[idx].set_title(f"{config_labels[config]} (no data)")
-            continue
+        path = emergence_json(config)
 
         with open(path) as f:
             data = json.load(f)
@@ -121,8 +127,7 @@ def generate_emergence_figure():
     print(f"  Saved emergence figure to {OUTPUT_DIR}/emergence_during_pretraining.pdf")
 
     # Do not replace figures/rebuttal/emergence_during_pretraining.csv.
-    # That file is the input to pretraining_emergence_lines.py. The JSON
-    # this script reads is an earlier Medium curve (best layer about 30.7% F1).
+    # That file is the input to pretraining_emergence_lines.py.
     csv_path = OUTPUT_DIR / "emergence_during_pretraining_from_json.csv"
     with open(csv_path, "w", newline="") as f:
         writer = csv.writer(f)
@@ -141,11 +146,7 @@ def generate_best_layer_summary():
     }
 
     for config in CONFIGS:
-        path = FIGURES_DIR / f"emergence_{config}_results.json"
-        if not path.exists():
-            path = FIGURES_DIR / f"pretraining_emergence/pretraining_emergence_{config}.json"
-        if not path.exists():
-            continue
+        path = emergence_json(config)
 
         with open(path) as f:
             data = json.load(f)
@@ -371,20 +372,16 @@ def print_summary():
     # Emergence
     print("\n--- Emergence During Pretraining ---")
     for config in CONFIGS:
-        for p in [FIGURES_DIR / f"emergence_{config}_results.json",
-                  FIGURES_DIR / f"pretraining_emergence/pretraining_emergence_{config}.json"]:
-            if p.exists():
-                with open(p) as f:
-                    data = json.load(f)
-                probing = data.get("probing_results", {})
-                if probing:
-                    last_ep = str(max(int(k) for k in probing.keys()))
-                    layers = probing[last_ep]
-                    best_layer = max(layers, key=lambda l: layers[l]["f1"])
-                    best_f1 = layers[best_layer]["f1"] * 100
-                    print(f"  {config:8s}: final epoch {last_ep}, "
-                          f"best layer = {best_layer} (F1 = {best_f1:.1f}%)")
-                break
+        with open(emergence_json(config)) as f:
+            data = json.load(f)
+        probing = data.get("probing_results", {})
+        if probing:
+            last_ep = str(max(int(k) for k in probing.keys()))
+            layers = probing[last_ep]
+            best_layer = max(layers, key=lambda l: layers[l]["f1"])
+            best_f1 = layers[best_layer]["f1"] * 100
+            print(f"  {config:8s}: final epoch {last_ep}, "
+                  f"best layer = {best_layer} (F1 = {best_f1:.1f}%)")
 
     # GPT-2
     print("\n--- GPT-2 Probing ---")

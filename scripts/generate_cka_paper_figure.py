@@ -106,7 +106,8 @@ def plot_cka_vs_pretrained_combined(results_dict, output_path):
         ax.set_ylabel('CKA(Finetuned, Pretrained)')
         ax.set_title(title)
         ax.legend(loc='lower left', ncol=3, frameon=False, fontsize=7)
-        ax.set_ylim(0.3, 1.05)
+        # From 0: Small's two deepest layers end at 0.23 and 0.27.
+        ax.set_ylim(0, 1.05)
         ax.grid(True, alpha=0.3, linestyle='--')
 
     plt.tight_layout()

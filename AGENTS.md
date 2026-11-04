@@ -1,12 +1,10 @@
 # Replicating the findings
 
-The manuscript is not in this repository. On Carla's machine it is `/Users/carlagriffiths/Downloads/llm_interp_paper_arxiv_04102026/example_paper.tex`. Leave that file alone unless she asks for an edit.
-
 Run the commands from the repository root. Each section is one figure: the job you submit, the file that job writes, the script that draws the figure, and the number to check.
 
-A drawing script accepts `--output-dir`. A check of the drawing script writes under `/tmp` so the PDF already in `figures/` stays the manuscript copy. A recompute you intend to keep writes its JSON where the drawing script reads it.
+A drawing script accepts `--output-dir`. A check of the drawing script writes under `/tmp` so the PDF already in `figures/` is not overwritten. A recompute you intend to keep writes its JSON where the drawing script reads it.
 
-On this machine `/usr/bin/python3` imports numpy and matplotlib. The project venv hangs on those imports. Set `MPLBACKEND=Agg`.
+Set `MPLBACKEND=Agg` when drawing without a display.
 
 The four runs on the Modal volume `llm-models` are:
 
@@ -32,13 +30,13 @@ Five seeds, 42, 1042, 2042, 3042, 4042. Validation F1 is mean ± population stan
 
 Δ_pre (frozen minus random) is 12.1, 14.3, 18.1, 18.6. Δ_ft (full minus frozen) is 8.2, 13.7, 20.2, 21.1. E = Δ_pre / (Δ_pre + Δ_ft).
 
-Co-activation power law, from `figures/circuit/pca_neurons_fullval/coactivation.json`: α = 0.229 ± 0.050, β = 0.11 ± 0.14, R² = 0.038. The manuscript rounds that to 0.23 ± 0.05, 0.11 ± 0.14, and 0.04.
+Co-activation power law, from `archive/run_outputs/role_labels_rerun/neurons_allennlp/coactivation.json`: α = 0.326 ± 0.028, β = 0.10 ± 0.05, R² = −0.072. The manuscript rounds that to 0.33, 0.10 and −0.07. Within-role correlation averages 0.28 and across-role −0.01.
 
-Pre-training lines, mean F1 of the best layer in `figures/rebuttal/emergence_during_pretraining.csv`: Tiny `block_2` 18.65 (the figure labels this L2), Small `final_norm` 21.43, Base `block_5` 26.11, Medium `block_7` 34.00.
+Pre-training lines, mean F1 of the best layer in `figures/rebuttal/emergence_during_pretraining.csv`: Tiny `block_2` 18.65 (the figure labels this L2), Small `final_norm` 21.43, Base `block_5` 26.11, Medium `block_7` 34.00. The convergence table is the last checkpoint instead, from `print_summary()` in `scripts_for_figs/generate_rebuttal_figures.py`: Tiny `block_2` 20.4, Small `final_norm` 23.0, Base `final_norm` 27.6, Medium `block_7` 34.8.
 
 GPT-2 probe JSON: Small layer 11 at 35.9% F1, Medium layer 21 at 44.2% F1.
 
-Sign-reversal Agent Δ token F1, stored as constants in `scripts_for_figs/sign_reversal_across_scales.py`: custom Tiny −0.91±0.64, Small +0.22±0.72, Base +0.68±0.51, Medium −0.09±0.41. GPT-2 Small −9.4±2.1, GPT-2 Medium −0.8±0.7. Pythia-70M −8.3±1.3, Pythia-160M −1.5±1.1, Pythia-410M +0.5±1.5. Those custom points are the frozen lesion.
+Sign-reversal Agent Δ token F1, retrain lesion, from the files the lesion runners write to `archive/run_outputs/` (see Sign reversal below): custom Tiny −0.60±1.75, Small −0.34±2.00, Base −0.10±2.31, Medium −0.25±1.12. GPT-2 Small −0.57±2.18, GPT-2 Medium +1.36±2.41. Pythia-70M −0.14±3.33, Pythia-160M −1.01±4.69, Pythia-410M −0.31±2.41. No model differs from its random control after Holm correction.
 
 ## Checkpoints
 
@@ -78,7 +76,7 @@ The JSON written at the end of that run has frozen and random only. Run `--retri
 
 ```bash
 export MPLBACKEND=Agg
-OUT=/tmp/freezellm-redraw
+OUT=/tmp/esr-redraw
 mkdir -p "$OUT"
 python scripts/generate_paper_figures.py --output-dir "$OUT/paper"
 python scripts/generate_emergence_decomposition.py --output-dir "$OUT/emergence"
@@ -150,58 +148,53 @@ python scripts_for_figs/pretraining_emergence_lines.py \
 
 ## Small heatmap
 
-The manuscript heatmap reads `figures/circuit/pca_neurons_fullval/circuit_analysis_results.json` (2,168 validation rows).
+The manuscript heatmap reads `archive/run_outputs/role_labels_rerun/neurons_allennlp/circuit_analysis_results.json` (AllenNLP labels, 2,108 validation rows).
 
 ```bash
-python scripts_for_figs/neuron_selectivity_alt.py --output-dir "$OUT/heatmap"
+python scripts_for_figs/neuron_selectivity_alt.py --output-dir "$OUT/heatmap" \
+  --results archive/run_outputs/role_labels_rerun/neurons_allennlp/circuit_analysis_results.json
 ```
 
-Small counts in that file: Agent 2/4/0/1 across L0–L3, Location 3/2/3/6, Manner 1/1/4/3, Time 5/2/8/7. Quantity is absent. About 20 neurons per layer.
+Small counts in that file: Agent 12/5/9/7 across L0–L3, Location 4/4/3/3, Manner 2/3/0/2, Time 2/8/6/5, Theme 0/0/2/2, Recipient 0/0/0/1. 20 neurons per layer. `scripts/role_neuron_figures.py --srl-labels figures/circuit/srl_labels_allennlp.json` rebuilds the file and its `coactivation.json`.
 
 A new circuit run writes its own `circuit_analysis_results.json`. Point the heatmap at it with `--results`. A 500-example probe is a different neuron list from the full-validation file.
 
 ## Power law
 
 ```bash
-python scripts/generate_powerlaw_fit_with_uncertainty.py --output-dir "$OUT/powerlaw"
+python scripts/generate_powerlaw_fit_with_uncertainty.py --output-dir "$OUT/powerlaw" \
+  --results archive/run_outputs/role_labels_rerun/neurons_allennlp/coactivation.json
 ```
 
-The default input is `figures/circuit/pca_neurons_fullval/coactivation.json`. The fit prints α = 0.229 ± 0.050, β = 0.11 ± 0.14, R² = 0.038. No script in this repository writes that JSON. The histogram uses `np.random.seed(0)`.
+The fit prints α = 0.326 ± 0.028, β = 0.10 ± 0.05, R² = −0.072. The script's default input, `figures/circuit/pca_neurons_fullval/coactivation.json`, is the arXiv v1 neuron list and fits α = 0.229. The histogram uses `np.random.seed(0)`.
 
 `scripts/coactivation_distribution_analysis.py` reads `figures/circuit/circuit_analysis_results.json`. That older file fits α = 0.286, β = 1.31, R² = 0.529.
 
 ## Sign reversal
 
 ```bash
-python scripts_for_figs/sign_reversal_across_scales.py --output-dir "$OUT/sign"
+python scripts_for_figs/sign_reversal_across_scales.py --output-dir "$OUT/sign" --arm retrain \
+  --custom archive/run_outputs/paper_custom_lesion_custom_persistent_v3_allennlp_<timestamp>.json \
+  --public archive/run_outputs/paper_public_lesion_public_retrain_v3_allennlp_min5_merged.json
+python scripts_for_figs/lesion_stats.py --role Agent --retrain archive/run_outputs/paper_custom_lesion_custom_persistent_v3_allennlp_<timestamp>.json archive/run_outputs/paper_public_lesion_public_retrain_v3_allennlp_min5_merged.json
 ```
 
-The points are the `DATA` list in that script. Submitting the jobs below writes new JSON. The figure changes when those constants are updated from the new JSON.
+The loader refuses smoke runs, files without the AllenNLP labels or the sentence-only answer mask, and seeds other than the five above.
 
-Custom frozen lesion, five seeds, after the weight files are in `downloaded_models/`:
+Custom retrain lesion, five seeds, after the pretrained weight files are in `downloaded_models/`. It runs on CUDA, Apple MPS or CPU; `scripts/paper_custom_lesion_modal.py` runs the same code on Modal:
 
 ```bash
-python scripts/role_conditioned_frozen_ablation.py \
-  --output_dir "$OUT/frozen-lesion"
+python scripts/paper_custom_lesion.py --scales tiny small base medium
 ```
 
-The defaults point at the four `toy_llm_unified_pretrained.pth` files, the full-validation circuit JSON, and `figures/circuit/srl_labels_propbank.json`. The script exits when a pretrained file is missing. Importing it loads torch.
-
-GPT-2, five seeds, no extra arguments:
+GPT-2 and Pythia retrain lesion. The default keeps no checkpoint before epoch 5 (`RETRAIN_MIN_EPOCHS`), which is the camera-ready setting:
 
 ```bash
-modal run scripts/gpt2_neuron_ablation_modal.py
+modal run --detach scripts/paper_public_lesion_modal.py --arm retrain
+modal run --detach scripts/paper_public_lesion_modal.py   # no-retrain arm, the appendix table
 ```
 
-Writes `results/gpt2_neuron_ablation_results_v2_<timestamp>.json`.
-
-Pythia 70M, 160M, and 410M:
-
-```bash
-modal run scripts/pythia_experiments_modal.py
-```
-
-Writes `results/pythia_experiment_results_<timestamp>.json` and prints the best-layer probe F1.
+Both runners default to `figures/circuit/srl_labels_allennlp.json`; `SRL_LABELS_FILE=srl_labels_propbank.json` gives the question-word labels. `scripts/gpt2_neuron_ablation_modal.py`, `scripts/pythia_experiments_modal.py` and `scripts/role_conditioned_frozen_ablation.py` are the arXiv v1 lesion and are not used for the camera-ready.
 
 ## Circuit figures
 
@@ -232,7 +225,7 @@ modal run scripts_for_figs/download_checkpoints.py \
 
 python scripts/regenerate_srl_plots.py \
   --output-dir "$OUT/srl" \
-  --srl-labels figures/circuit/srl_labels_propbank.json
+  --srl-labels figures/circuit/srl_labels_allennlp.json
 ```
 
 The model-directory defaults are the four runs under `downloaded_models/`.
@@ -282,6 +275,6 @@ Random init: add `--random-baseline --skip-pretrain`.
 
 ## Labels
 
-The plots read `figures/circuit/srl_labels_propbank.json`. Leave that file in place. A rebuilt AllenNLP run writes `srl_labels_allennlp.json` and has no `is_passive` field.
+The camera-ready results read `figures/circuit/srl_labels_allennlp.json`, the AllenNLP labeler's output with each role taken from the question's own verb. `figures/circuit/srl_labels_propbank.json` is the question-word mapping arXiv v1 used. Leave both files in place. The AllenNLP file has no `is_passive` field.
 
-Build the labeler when `docker/Dockerfile` pins `linux/amd64`, `datasets==2.10.1`, and `pyarrow==14.0.2`, and follow `docker/README.md`. The Dockerfile on this branch is the unpinned `python:3.9-slim` image. The pinned Dockerfile is on the `docker-repro` branch. Pass `--output /output/srl_labels_allennlp.json`.
+Build the labeler as described in `docker/README.md` and pass `--output /output/srl_labels_allennlp.json`.
