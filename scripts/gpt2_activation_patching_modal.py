@@ -16,8 +16,7 @@ Approach:
   5. Compute circuit concentration metrics (Gini coefficient, components needed for 80%)
   6. Compare across scales — prediction: smaller=concentrated, larger=distributed
 
-This addresses Reviewer 91Td W2 ("lack of technical innovation") by providing
-circuit-level causal evidence beyond individual neuron ablation.
+This gives circuit-level causal evidence beyond individual neuron ablation.
 
 Camera-ready (Table 11): roles come from the AllenNLP label file (SRL_LABELS_FILE),
 looked up by (sentence, question, answer) as in the lesion experiments, with

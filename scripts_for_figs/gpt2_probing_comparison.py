@@ -3,7 +3,7 @@
 GPT-2 Probing Comparison: Layer-wise probing analysis on HuggingFace GPT-2 models
 (gpt2 and gpt2-medium) for semantic role understanding on QA-SRL.
 
-Addresses reviewer K5dB's question: why not compare with properly-trained open-source models?
+Compares the custom models with properly-trained open-source models.
 
 For each GPT-2 variant:
   1. Load pretrained GPT-2 from HuggingFace (frozen)

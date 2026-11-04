@@ -1,12 +1,10 @@
 # Replicating the findings
 
-The manuscript is not in this repository. On Carla's machine it is `/Users/carlagriffiths/Downloads/llm_interp_paper_accepted_04112026/example_paper.tex` (camera-ready). Leave that file alone unless she asks for an edit.
-
 Run the commands from the repository root. Each section is one figure: the job you submit, the file that job writes, the script that draws the figure, and the number to check.
 
-A drawing script accepts `--output-dir`. A check of the drawing script writes under `/tmp` so the PDF already in `figures/` stays the manuscript copy. A recompute you intend to keep writes its JSON where the drawing script reads it.
+A drawing script accepts `--output-dir`. A check of the drawing script writes under `/tmp` so the PDF already in `figures/` is not overwritten. A recompute you intend to keep writes its JSON where the drawing script reads it.
 
-On this machine `/usr/bin/python3` imports numpy and matplotlib. The project venv hangs on those imports. Set `MPLBACKEND=Agg`.
+Set `MPLBACKEND=Agg` when drawing without a display.
 
 The four runs on the Modal volume `llm-models` are:
 
@@ -78,7 +76,7 @@ The JSON written at the end of that run has frozen and random only. Run `--retri
 
 ```bash
 export MPLBACKEND=Agg
-OUT=/tmp/freezellm-redraw
+OUT=/tmp/esr-redraw
 mkdir -p "$OUT"
 python scripts/generate_paper_figures.py --output-dir "$OUT/paper"
 python scripts/generate_emergence_decomposition.py --output-dir "$OUT/emergence"
@@ -279,4 +277,4 @@ Random init: add `--random-baseline --skip-pretrain`.
 
 The camera-ready results read `figures/circuit/srl_labels_allennlp.json`, the AllenNLP labeler's output with each role taken from the question's own verb. `figures/circuit/srl_labels_propbank.json` is the question-word mapping arXiv v1 used. Leave both files in place. The AllenNLP file has no `is_passive` field.
 
-Build the labeler when `docker/Dockerfile` pins `linux/amd64`, `datasets==2.10.1`, and `pyarrow==14.0.2`, and follow `docker/README.md`. The Dockerfile on this branch is the unpinned `python:3.9-slim` image. The pinned Dockerfile is on the `docker-repro` branch. Pass `--output /output/srl_labels_allennlp.json`.
+Build the labeler as described in `docker/README.md` and pass `--output /output/srl_labels_allennlp.json`.

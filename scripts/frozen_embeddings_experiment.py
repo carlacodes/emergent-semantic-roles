@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """
-Frozen Embeddings Experiment — Critical Rebuttal Experiment (v4, parallelized)
+Frozen Embeddings Experiment (v4, parallelized)
 
-Addresses reviewer ggfg Q1: token embeddings remain trainable in the "frozen"
-condition, confounding emergence scores with embedding adaptation.
+Tests whether the token embeddings, which stay trainable in the "frozen"
+condition, confound the emergence scores with embedding adaptation.
 
 Skips original frozen condition (already in Table 2 with 5 seeds). Runs only:
   1. Fully frozen: QA head only (all embeddings frozen)

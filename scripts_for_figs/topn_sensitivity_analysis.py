@@ -3,8 +3,7 @@
 Top-N Sensitivity Analysis: Test robustness of neuron ablation results
 to the number of neurons selected per layer.
 
-Addresses Reviewer U8S8's question about why top-5 neurons per PC
-(up to 20 per layer) were chosen. Re-runs role-conditioned ablation
+Checks the choice of top-5 neurons per PC (up to 20 per layer). Re-runs role-conditioned ablation
 with different thresholds (top-3, top-5, top-10, top-20 per layer)
 on the Small model only.
 

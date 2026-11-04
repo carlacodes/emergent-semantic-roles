@@ -5,7 +5,7 @@ GPT-2 Neuron Ablation Analysis (Modal) — Improved Protocol
 Tests whether role-selective neurons found in custom models (Table 3) replicate
 on properly-trained GPT-2 Small and GPT-2 Medium.
 
-Three ablation protocols (addressing reviewer concerns):
+Three ablation protocols:
   1. NO-RETRAIN: Evaluate baseline QA head with ablation active (causal necessity)
   2. RETRAIN: Train new QA head with ablation active (original paper protocol)
   3. RANDOM CONTROL: No-retrain with randomly chosen neurons (same layer/count)
