@@ -82,25 +82,6 @@ def extract_semantic_role_from_question(question) -> str:
     return "Other"
 
 
-def whole_word_spans(sentence: str, answer: str):
-    """Character starts where `answer` is not inside a larger word."""
-    if not answer:
-        return []
-    spans = []
-    start = 0
-    while True:
-        i = sentence.find(answer, start)
-        if i < 0:
-            break
-        before = sentence[i - 1] if i > 0 else ""
-        end = i + len(answer)
-        after = sentence[end] if end < len(sentence) else ""
-        if not before.isalnum() and not after.isalnum():
-            spans.append(i)
-        start = i + 1
-    return spans
-
-
 # ============================================================
 # Shared helpers
 # ============================================================
@@ -171,11 +152,10 @@ def build_dataset_and_loader(tokenizer, split, batch_size=8, max_seq_len=512, ma
 
                 sep_pos = combined.find(separator)
                 sentence_start_char = sep_pos + len(separator)
-                spans = whole_word_spans(sentence, answer)
-                if len(spans) != 1:
+                answer_start_char = sentence.find(answer)
+                if answer_start_char == -1:
                     skipped += 1
                     continue
-                answer_start_char = spans[0]
 
                 answer_start_in_combined = sentence_start_char + answer_start_char
                 answer_end_in_combined = answer_start_in_combined + len(answer)

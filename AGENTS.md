@@ -277,6 +277,6 @@ Random init: add `--random-baseline --skip-pretrain`.
 
 ## Labels
 
-The camera-ready results read `figures/circuit/srl_labels_allennlp.json`, the AllenNLP labeler's output with each role taken from the question's own verb. `figures/circuit/srl_labels_propbank.json` is the question-word mapping arXiv v1 used; `scripts_for_figs/role_label_audit.py` shows the difference. Leave both files in place. The AllenNLP file has no `is_passive` field.
+The camera-ready results read `figures/circuit/srl_labels_allennlp.json`, the AllenNLP labeler's output with each role taken from the question's own verb. `figures/circuit/srl_labels_propbank.json` is the question-word mapping arXiv v1 used. Leave both files in place. The AllenNLP file has no `is_passive` field.
 
 Build the labeler when `docker/Dockerfile` pins `linux/amd64`, `datasets==2.10.1`, and `pyarrow==14.0.2`, and follow `docker/README.md`. The Dockerfile on this branch is the unpinned `python:3.9-slim` image. The pinned Dockerfile is on the `docker-repro` branch. Pass `--output /output/srl_labels_allennlp.json`.

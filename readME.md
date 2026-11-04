@@ -132,9 +132,9 @@ python scripts_for_figs/lesion_stats.py --role Agent --retrain \
 
 The second command prints the paired lesion-against-random tests with Holm correction. The custom file is also the role table and its overall-F1 block. The table scripts are in `scripts_for_figs/`: `critical_layer_table.py` (critical layer per role), `circuit_table.py` (component concentration) and `generate_rebuttal_figures.py` (pre-training convergence). Each docstring gives the command and its input.
 
-These appendix plots are in the repository:
+The PDFs committed under `figures/circuit/` are the arXiv v1 versions. The commands in this section redraw the camera-ready ones, with the AllenNLP labels. The appendix plots are:
 
-- PropBank PCA and t-SNE, one pair per size, under `figures/circuit/`, coloured by the AllenNLP labels.
+- PropBank PCA and t-SNE, one pair per size, under `figures/circuit/`.
 - The Small-model neuron heatmap, `figures/circuit/small_2m_neuron_selectivity_heatmap.pdf`, from the neuron list in `archive/run_outputs/role_labels_rerun/neurons_allennlp/circuit_analysis_results.json`, which `scripts/role_neuron_figures.py` writes.
 - Co-activation, `figures/circuit/powerlaw_fit_with_uncertainty.pdf`, from `archive/run_outputs/role_labels_rerun/neurons_allennlp/coactivation.json`. Same-role neurons correlate more than different-role neurons (about 0.28 against −0.01), and there is no clear increase with depth. Pass that file to `scripts/generate_powerlaw_fit_with_uncertainty.py` with `--results`.
 - GPT-2 layer probing and the pre-training emergence lines, under `figures/rebuttal/`.

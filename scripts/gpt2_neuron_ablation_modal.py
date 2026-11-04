@@ -91,25 +91,6 @@ def extract_semantic_role_from_question(question) -> str:
     return "Other"
 
 
-def whole_word_spans(sentence: str, answer: str):
-    """Character starts where `answer` is not inside a larger word."""
-    if not answer:
-        return []
-    spans = []
-    start = 0
-    while True:
-        i = sentence.find(answer, start)
-        if i < 0:
-            break
-        before = sentence[i - 1] if i > 0 else ""
-        end = i + len(answer)
-        after = sentence[end] if end < len(sentence) else ""
-        if not before.isalnum() and not after.isalnum():
-            spans.append(i)
-        start = i + 1
-    return spans
-
-
 # ============================================================
 # Shared helpers (used by both Modal functions)
 # ============================================================
@@ -146,7 +127,7 @@ def _build_random_ablation_map(ablation_map, ffn_size, rng):
 # Phase 1: Neuron identification (runs once per model)
 # ============================================================
 
-@app.function(gpu="L4", timeout=14400, image=image, volumes={"/models": results_volume})
+@app.function(gpu="H100", timeout=7200, image=image, volumes={"/models": results_volume})
 def identify_neurons(model_name: str = "gpt2"):
     """
     Load GPT-2, extract MLP activations, identify role-selective neurons via PCA+ANOVA.
@@ -199,11 +180,10 @@ def identify_neurons(model_name: str = "gpt2"):
 
                 sep_pos = combined.find(separator)
                 sentence_start_char = sep_pos + len(separator)
-                spans = whole_word_spans(sentence, answer)
-                if len(spans) != 1:
+                answer_start_char = sentence.find(answer)
+                if answer_start_char == -1:
                     skipped += 1
                     continue
-                answer_start_char = spans[0]
 
                 answer_start_in_combined = sentence_start_char + answer_start_char
                 answer_end_in_combined = answer_start_in_combined + len(answer)
@@ -280,9 +260,7 @@ def identify_neurons(model_name: str = "gpt2"):
     for param in model.parameters():
         param.requires_grad = False
 
-    # Extract activations. Keep the mean over the answer span only.
-    # Storing every token of every layer is about 150 GB for GPT-2 Small
-    # and about 400 GB for Medium, and an L4 worker can be killed for that.
+    # Extract activations
     print(f"  Extracting post-GELU MLP activations...")
     model.eval()
     hook_storage = {}
@@ -290,47 +268,48 @@ def identify_neurons(model_name: str = "gpt2"):
 
     def make_hook(layer_idx):
         def hook_fn(module, input, output):
-            hook_storage[layer_idx] = output.detach()
+            hook_storage[layer_idx].append(output.detach().cpu())
         return hook_fn
 
     for layer_idx in range(n_layers):
+        hook_storage[layer_idx] = []
         block = model.h[layer_idx]
         hook = block.mlp.act.register_forward_hook(make_hook(layer_idx))
         hooks.append(hook)
 
     all_roles = []
-    span_means = [[] for _ in range(n_layers)]
+    all_start_positions = []
+    all_end_positions = []
 
     with torch.no_grad():
         for batch_idx, batch in enumerate(val_loader):
             input_ids = batch["input_ids"].to(device)
             attention_mask = batch["attention_mask"].to(device)
             model(input_ids, attention_mask=attention_mask)
-            starts = batch["start_positions"].tolist()
-            ends = batch["end_positions"].tolist()
             all_roles.extend(batch["roles"])
-            for layer_idx in range(n_layers):
-                # Mean on CPU, in float32, as the previous full-tensor path did.
-                acts = hook_storage[layer_idx].cpu()
-                means = [
-                    acts[i, start:end + 1].mean(dim=0)
-                    for i, (start, end) in enumerate(zip(starts, ends))
-                ]
-                span_means[layer_idx].append(torch.stack(means))
+            all_start_positions.extend(batch["start_positions"].tolist())
+            all_end_positions.extend(batch["end_positions"].tolist())
             if (batch_idx + 1) % 20 == 0:
                 print(f"    Extracted batch {batch_idx + 1}/{len(val_loader)}")
 
     for hook in hooks:
         hook.remove()
-    del hook_storage
 
     # Process activations
     n_samples = len(all_roles)
     layer_data = {}
     for layer_idx in range(n_layers):
-        # float32 means, promoted the same way as np.array(...tolist()).
-        activations = torch.cat(span_means[layer_idx], dim=0).double().numpy()
-        span_means[layer_idx] = []
+        all_acts = torch.cat(hook_storage[layer_idx], dim=0).cpu()
+        hook_storage[layer_idx] = []
+
+        sample_activations = []
+        for i in range(n_samples):
+            start = all_start_positions[i]
+            end = all_end_positions[i]
+            span_mean = all_acts[i, start:end + 1].mean(dim=0)
+            sample_activations.append(span_mean)
+
+        activations = np.array(torch.stack(sample_activations).tolist())
         role_indices = {}
         for idx, role in enumerate(all_roles):
             if role not in role_indices:
@@ -342,6 +321,8 @@ def identify_neurons(model_name: str = "gpt2"):
             'roles': all_roles,
             'role_indices': role_indices,
         }
+        del all_acts
+
     # PCA + ANOVA neuron identification
     print(f"  Identifying role-selective neurons via PCA + ANOVA...")
     all_selective_neurons = []
@@ -456,7 +437,7 @@ def identify_neurons(model_name: str = "gpt2"):
 # Phase 2: Per-seed ablation (runs in parallel across seeds)
 # ============================================================
 
-@app.function(gpu="L4", timeout=14400, image=image, volumes={"/models": results_volume})
+@app.function(gpu="H100", timeout=7200, image=image, volumes={"/models": results_volume})
 def run_seed_ablation(model_name: str, role_neurons: dict, seed: int):
     """
     Run all three ablation protocols for one seed on one model.
@@ -510,11 +491,10 @@ def run_seed_ablation(model_name: str, role_neurons: dict, seed: int):
 
                 sep_pos = combined.find(separator)
                 sentence_start_char = sep_pos + len(separator)
-                spans = whole_word_spans(sentence, answer)
-                if len(spans) != 1:
+                answer_start_char = sentence.find(answer)
+                if answer_start_char == -1:
                     skipped += 1
                     continue
-                answer_start_char = spans[0]
 
                 answer_start_in_combined = sentence_start_char + answer_start_char
                 answer_end_in_combined = answer_start_in_combined + len(answer)
@@ -775,8 +755,18 @@ def run_seed_ablation(model_name: str, role_neurons: dict, seed: int):
         nr_f1 = nr_f1_dict.get(role, 0.0)
         print(f"  {role} no-retrain: {b_f1:.3f} -> {nr_f1:.3f} (delta={nr_f1 - b_f1:+.4f})")
 
-        # Retrain is skipped. Figure 3 uses the no-retrain score, and a second
-        # head per role was the bulk of the GPU time.
+        # Protocol 2: RETRAIN (original paper protocol)
+        hook = NeuronAblationHook(ablation_map)
+        hook.attach(model, n_layers)
+        torch.manual_seed(42 + seed)  # Reset seed for fair comparison
+        retrain_head = LinearQAHead(hidden_size).to(device)
+        retrain_head = train_qa_head(model, retrain_head, train_loader, val_loader, device)
+        rt_f1_dict = compute_per_role_f1(model, retrain_head, val_loader, device)
+        hook.remove()
+        rt_f1 = rt_f1_dict.get(role, 0.0)
+        print(f"  {role} retrain:    {b_f1:.3f} -> {rt_f1:.3f} (delta={rt_f1 - b_f1:+.4f})")
+        del retrain_head
+        torch.cuda.empty_cache()
 
         # Protocol 3: RANDOM CONTROL
         random_map = _build_random_ablation_map(ablation_map, ffn_size, rng)
@@ -790,10 +780,10 @@ def run_seed_ablation(model_name: str, role_neurons: dict, seed: int):
         seed_result[role] = {
             "baseline_f1": round(b_f1, 4),
             "no_retrain_f1": round(nr_f1, 4),
-            "retrain_f1": None,
+            "retrain_f1": round(rt_f1, 4),
             "random_control_f1": round(rand_f1, 4),
             "no_retrain_delta": round(nr_f1 - b_f1, 4),
-            "retrain_delta": None,
+            "retrain_delta": round(rt_f1 - b_f1, 4),
             "random_control_delta": round(rand_f1 - b_f1, 4),
         }
 
@@ -813,10 +803,9 @@ def main():
 
     print("=" * 90)
     print("GPT-2 Neuron Ablation — Improved Protocol")
-    print(f"  no-retrain + random control x {N_SEEDS} seeds x 2 models")
-    print("  Retrain heads are skipped")
-    print("  Phase 1: Neuron identification (2 L4s in parallel)")
-    print(f"  Phase 2: Seed ablation ({N_SEEDS * 2} L4s in parallel)")
+    print(f"  3 protocols x {N_SEEDS} seeds x 2 models")
+    print("  Phase 1: Neuron identification (2 H100s in parallel)")
+    print(f"  Phase 2: Seed ablation ({N_SEEDS * 2} H100s in parallel)")
     print("=" * 90)
 
     # Phase 1: Identify neurons (2 tasks in parallel)
@@ -828,11 +817,6 @@ def main():
     print("  GPT-2 Small neurons identified")
     medium_neurons = medium_neurons_handle.get()
     print("  GPT-2 Medium neurons identified")
-
-    phase1_path = "gpt2_phase1_neurons.json"
-    with open(phase1_path, "w") as f:
-        json.dump({"gpt2": small_neurons, "gpt2-medium": medium_neurons}, f)
-    print(f"  Phase 1 saved to {phase1_path}")
 
     if "error" in small_neurons or "error" in medium_neurons:
         print(f"ERROR: {small_neurons.get('error', '')} {medium_neurons.get('error', '')}")
@@ -876,8 +860,10 @@ def main():
 
             baseline_f1s = [sr["results"][role]["baseline_f1"] for sr in seed_results[model_key]]
             nr_deltas = [sr["results"][role]["no_retrain_delta"] for sr in seed_results[model_key]]
+            rt_deltas = [sr["results"][role]["retrain_delta"] for sr in seed_results[model_key]]
             rc_deltas = [sr["results"][role]["random_control_delta"] for sr in seed_results[model_key]]
             nr_f1s = [sr["results"][role]["no_retrain_f1"] for sr in seed_results[model_key]]
+            rt_f1s = [sr["results"][role]["retrain_f1"] for sr in seed_results[model_key]]
             rc_f1s = [sr["results"][role]["random_control_f1"] for sr in seed_results[model_key]]
 
             ablation_results[role] = {
@@ -894,7 +880,14 @@ def main():
                     "delta_pct_mean": round(float(np.mean(nr_deltas)) * 100, 2),
                     "all_deltas": [round(d, 4) for d in nr_deltas],
                 },
-                "retrain": None,
+                "retrain": {
+                    "f1_mean": round(float(np.mean(rt_f1s)), 4),
+                    "f1_std": round(float(np.std(rt_f1s)), 4),
+                    "delta_mean": round(float(np.mean(rt_deltas)), 4),
+                    "delta_std": round(float(np.std(rt_deltas)), 4),
+                    "delta_pct_mean": round(float(np.mean(rt_deltas)) * 100, 2),
+                    "all_deltas": [round(d, 4) for d in rt_deltas],
+                },
                 "random_control": {
                     "f1_mean": round(float(np.mean(rc_f1s)), 4),
                     "f1_std": round(float(np.std(rc_f1s)), 4),
@@ -927,7 +920,7 @@ def main():
         for role in TARGET_ROLES:
             abl = all_results[model_key]["ablation_results"][role]
             n_neurons = abl["n_neurons_ablated"]
-            for protocol in ["no_retrain", "random_control"]:
+            for protocol in ["no_retrain", "retrain", "random_control"]:
                 p = abl[protocol]
                 delta_str = f"{p['delta_mean']:+.4f} +/- {p['delta_std']:.4f}"
                 print(f"{model_key:<16} {role:<10} {protocol:<16} {delta_str:>22} {n_neurons:>10}")
@@ -950,4 +943,3 @@ def main():
     with open(output_path, "w") as f:
         json.dump(all_results, f, indent=2)
     print(f"\nResults saved to {output_path}")
-    print("(Original results preserved in archive/run_outputs/gpt2_neuron_ablation_results.json)")
