@@ -1,0 +1,98 @@
+{
+  "model_name": "tiny",
+  "model_family": "custom",
+  "label": "Custom Tiny (0.4M)",
+  "seed": 1042,
+  "n_layers": 2,
+  "n_heads": 2,
+  "baseline_agent_f1": 0.1921,
+  "baseline_overall_f1": 0.1917,
+  "layer_component_results": {
+    "0": {
+      "depth_pct": 0,
+      "attn_agent_delta": -0.0476,
+      "attn_overall_delta": -0.045,
+      "mlp_agent_delta": -0.1294,
+      "mlp_overall_delta": -0.0791
+    },
+    "1": {
+      "depth_pct": 100,
+      "attn_agent_delta": -0.0595,
+      "attn_overall_delta": -0.0306,
+      "mlp_agent_delta": -0.0104,
+      "mlp_overall_delta": 0.0174
+    }
+  },
+  "head_results": {
+    "1": {
+      "0": -0.013,
+      "1": -0.0074
+    },
+    "0": {
+      "0": 0.0047,
+      "1": -0.0496
+    }
+  },
+  "random_control": {
+    "n_trials": 5,
+    "mean_attn_overall_delta": -0.0393,
+    "std_attn_overall_delta": 0.0071,
+    "mean_mlp_overall_delta": -0.0405,
+    "std_mlp_overall_delta": 0.0473
+  },
+  "concentration": {
+    "gini_attn_layers": 0.0556,
+    "gini_mlp_layers": 0.4256,
+    "gini_all_components": 0.3735,
+    "gini_heads_top3_layers": 0.4695,
+    "n_components_for_80pct": 3,
+    "total_components": 4,
+    "concentration_ratio": 0.75,
+    "most_important_heads": [
+      [
+        0,
+        1,
+        -0.0496
+      ],
+      [
+        1,
+        0,
+        -0.013
+      ],
+      [
+        1,
+        1,
+        -0.0074
+      ],
+      [
+        0,
+        0,
+        0.0047
+      ]
+    ],
+    "least_important_heads": [
+      [
+        0,
+        1,
+        -0.0496
+      ],
+      [
+        1,
+        0,
+        -0.013
+      ],
+      [
+        1,
+        1,
+        -0.0074
+      ],
+      [
+        0,
+        0,
+        0.0047
+      ]
+    ]
+  },
+  "labels": "srl_labels_allennlp.json",
+  "span_mask": "sentence"
+}

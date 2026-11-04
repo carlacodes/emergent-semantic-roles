@@ -1,0 +1,158 @@
+{
+  "model_name": "base",
+  "model_family": "custom",
+  "label": "Custom Base (18.9M)",
+  "seed": 42,
+  "n_layers": 6,
+  "n_heads": 8,
+  "baseline_agent_f1": 0.2535,
+  "baseline_overall_f1": 0.2449,
+  "layer_component_results": {
+    "0": {
+      "depth_pct": 0,
+      "attn_agent_delta": -0.1978,
+      "attn_overall_delta": -0.1272,
+      "mlp_agent_delta": -0.1055,
+      "mlp_overall_delta": -0.0871
+    },
+    "1": {
+      "depth_pct": 20,
+      "attn_agent_delta": -0.0523,
+      "attn_overall_delta": -0.0264,
+      "mlp_agent_delta": -0.035,
+      "mlp_overall_delta": -0.019
+    },
+    "2": {
+      "depth_pct": 40,
+      "attn_agent_delta": -0.0263,
+      "attn_overall_delta": -0.0229,
+      "mlp_agent_delta": -0.034,
+      "mlp_overall_delta": -0.01
+    },
+    "3": {
+      "depth_pct": 60,
+      "attn_agent_delta": -0.0362,
+      "attn_overall_delta": -0.0189,
+      "mlp_agent_delta": -0.0262,
+      "mlp_overall_delta": -0.015
+    },
+    "4": {
+      "depth_pct": 80,
+      "attn_agent_delta": -0.0289,
+      "attn_overall_delta": -0.0153,
+      "mlp_agent_delta": 0.0208,
+      "mlp_overall_delta": 0.0127
+    },
+    "5": {
+      "depth_pct": 100,
+      "attn_agent_delta": 0.0137,
+      "attn_overall_delta": -0.0198,
+      "mlp_agent_delta": 0.0129,
+      "mlp_overall_delta": 0.0011
+    }
+  },
+  "head_results": {
+    "0": {
+      "0": -0.0302,
+      "1": 0.0509,
+      "2": -0.0117,
+      "3": -0.0209,
+      "4": -0.0234,
+      "5": -0.017,
+      "6": -0.0052,
+      "7": 0.0491
+    },
+    "1": {
+      "0": 0.012,
+      "1": -0.0055,
+      "2": -0.0155,
+      "3": 0.002,
+      "4": 0.0117,
+      "5": -0.0018,
+      "6": -0.012,
+      "7": -0.019
+    },
+    "3": {
+      "0": 0.0015,
+      "1": 0.0021,
+      "2": 0.0053,
+      "3": -0.0045,
+      "4": -0.0023,
+      "5": 0.0006,
+      "6": 0.0001,
+      "7": -0.0207
+    }
+  },
+  "random_control": {
+    "n_trials": 5,
+    "mean_attn_overall_delta": -0.0206,
+    "std_attn_overall_delta": 0.003,
+    "mean_mlp_overall_delta": 0.0018,
+    "std_mlp_overall_delta": 0.0136
+  },
+  "concentration": {
+    "gini_attn_layers": 0.4719,
+    "gini_mlp_layers": 0.365,
+    "gini_all_components": 0.4469,
+    "gini_heads_top3_layers": 0.5187,
+    "n_components_for_80pct": 7,
+    "total_components": 12,
+    "concentration_ratio": 0.5833,
+    "most_important_heads": [
+      [
+        0,
+        0,
+        -0.0302
+      ],
+      [
+        0,
+        4,
+        -0.0234
+      ],
+      [
+        0,
+        3,
+        -0.0209
+      ],
+      [
+        3,
+        7,
+        -0.0207
+      ],
+      [
+        1,
+        7,
+        -0.019
+      ]
+    ],
+    "least_important_heads": [
+      [
+        3,
+        2,
+        0.0053
+      ],
+      [
+        1,
+        4,
+        0.0117
+      ],
+      [
+        1,
+        0,
+        0.012
+      ],
+      [
+        0,
+        7,
+        0.0491
+      ],
+      [
+        0,
+        1,
+        0.0509
+      ]
+    ]
+  },
+  "labels": "srl_labels_allennlp.json",
+  "span_mask": "sentence"
+}

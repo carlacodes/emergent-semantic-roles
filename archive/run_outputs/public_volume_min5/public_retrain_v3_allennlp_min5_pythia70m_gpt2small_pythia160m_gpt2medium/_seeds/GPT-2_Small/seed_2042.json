@@ -1,0 +1,1452 @@
+{
+  "label": "GPT-2 Small",
+  "name": "gpt2",
+  "family": "gpt2",
+  "protocol": "paper_pca_p0001_top5_cap20_train_devsplit_persistent_lesion_context_mask",
+  "arm": "retrain",
+  "precision": "bf16-autocast",
+  "n_components": 10,
+  "dev_fraction": 0.1,
+  "n_train": 5563,
+  "n_dev": 634,
+  "n_val": 2108,
+  "n_neurons": {
+    "Agent": 102,
+    "Location": 31,
+    "Time": 64,
+    "Manner": 24
+  },
+  "neurons": {
+    "Agent": [
+      {
+        "layer": 0,
+        "neuron_idx": 1175,
+        "zscore": 0.11442645685597791,
+        "pc_idx": 3
+      },
+      {
+        "layer": 0,
+        "neuron_idx": 1981,
+        "zscore": 0.2745619248639403,
+        "pc_idx": 3
+      },
+      {
+        "layer": 0,
+        "neuron_idx": 1344,
+        "zscore": 0.32439901386621833,
+        "pc_idx": 1
+      },
+      {
+        "layer": 0,
+        "neuron_idx": 2845,
+        "zscore": 0.5888955334529393,
+        "pc_idx": 1
+      },
+      {
+        "layer": 0,
+        "neuron_idx": 1102,
+        "zscore": 0.27616705396616237,
+        "pc_idx": 1
+      },
+      {
+        "layer": 0,
+        "neuron_idx": 705,
+        "zscore": 0.5457536843798729,
+        "pc_idx": 1
+      },
+      {
+        "layer": 0,
+        "neuron_idx": 101,
+        "zscore": 0.10618946251319622,
+        "pc_idx": 6
+      },
+      {
+        "layer": 0,
+        "neuron_idx": 253,
+        "zscore": 0.2430485472885627,
+        "pc_idx": 6
+      },
+      {
+        "layer": 1,
+        "neuron_idx": 2730,
+        "zscore": 0.3673599017863426,
+        "pc_idx": 0
+      },
+      {
+        "layer": 1,
+        "neuron_idx": 57,
+        "zscore": 0.5416227228352388,
+        "pc_idx": 0
+      },
+      {
+        "layer": 1,
+        "neuron_idx": 73,
+        "zscore": 0.39705387435837275,
+        "pc_idx": 0
+      },
+      {
+        "layer": 1,
+        "neuron_idx": 297,
+        "zscore": 0.4051681497286853,
+        "pc_idx": 0
+      },
+      {
+        "layer": 1,
+        "neuron_idx": 2450,
+        "zscore": 0.10227999184524539,
+        "pc_idx": 6
+      },
+      {
+        "layer": 1,
+        "neuron_idx": 1716,
+        "zscore": 0.4537112623050135,
+        "pc_idx": 4
+      },
+      {
+        "layer": 1,
+        "neuron_idx": 2519,
+        "zscore": 0.2401364417348507,
+        "pc_idx": 4
+      },
+      {
+        "layer": 1,
+        "neuron_idx": 1409,
+        "zscore": 0.2602313055863019,
+        "pc_idx": 4
+      },
+      {
+        "layer": 2,
+        "neuron_idx": 2830,
+        "zscore": 0.10162682030873518,
+        "pc_idx": 2
+      },
+      {
+        "layer": 2,
+        "neuron_idx": 2769,
+        "zscore": 0.10697351737531231,
+        "pc_idx": 2
+      },
+      {
+        "layer": 2,
+        "neuron_idx": 2015,
+        "zscore": 0.5271529577494058,
+        "pc_idx": 1
+      },
+      {
+        "layer": 2,
+        "neuron_idx": 1463,
+        "zscore": 0.6315413177629281,
+        "pc_idx": 1
+      },
+      {
+        "layer": 2,
+        "neuron_idx": 355,
+        "zscore": 0.2914874293356893,
+        "pc_idx": 1
+      },
+      {
+        "layer": 2,
+        "neuron_idx": 2531,
+        "zscore": 0.20501445100714646,
+        "pc_idx": 1
+      },
+      {
+        "layer": 2,
+        "neuron_idx": 2643,
+        "zscore": 0.5173684315709819,
+        "pc_idx": 1
+      },
+      {
+        "layer": 3,
+        "neuron_idx": 1395,
+        "zscore": 0.5402584944854133,
+        "pc_idx": 0
+      },
+      {
+        "layer": 3,
+        "neuron_idx": 1848,
+        "zscore": 0.522449553016435,
+        "pc_idx": 0
+      },
+      {
+        "layer": 3,
+        "neuron_idx": 2885,
+        "zscore": 0.6601482635791899,
+        "pc_idx": 0
+      },
+      {
+        "layer": 3,
+        "neuron_idx": 644,
+        "zscore": 0.37890614662945254,
+        "pc_idx": 0
+      },
+      {
+        "layer": 3,
+        "neuron_idx": 564,
+        "zscore": 0.24292866893189397,
+        "pc_idx": 0
+      },
+      {
+        "layer": 3,
+        "neuron_idx": 2636,
+        "zscore": 0.6311608522094737,
+        "pc_idx": 2
+      },
+      {
+        "layer": 3,
+        "neuron_idx": 307,
+        "zscore": 0.3051961367803364,
+        "pc_idx": 2
+      },
+      {
+        "layer": 3,
+        "neuron_idx": 159,
+        "zscore": 0.4316284030863376,
+        "pc_idx": 2
+      },
+      {
+        "layer": 3,
+        "neuron_idx": 1172,
+        "zscore": 0.2924961232456936,
+        "pc_idx": 2
+      },
+      {
+        "layer": 4,
+        "neuron_idx": 787,
+        "zscore": 0.5094112560625523,
+        "pc_idx": 0
+      },
+      {
+        "layer": 4,
+        "neuron_idx": 2883,
+        "zscore": 0.6130079490405967,
+        "pc_idx": 0
+      },
+      {
+        "layer": 4,
+        "neuron_idx": 1894,
+        "zscore": 0.48432011031145816,
+        "pc_idx": 0
+      },
+      {
+        "layer": 4,
+        "neuron_idx": 2072,
+        "zscore": 0.38348226863391693,
+        "pc_idx": 0
+      },
+      {
+        "layer": 4,
+        "neuron_idx": 2304,
+        "zscore": 0.5438055081474266,
+        "pc_idx": 0
+      },
+      {
+        "layer": 4,
+        "neuron_idx": 84,
+        "zscore": 0.496632064646955,
+        "pc_idx": 6
+      },
+      {
+        "layer": 4,
+        "neuron_idx": 2213,
+        "zscore": 0.16096648816812908,
+        "pc_idx": 1
+      },
+      {
+        "layer": 4,
+        "neuron_idx": 2422,
+        "zscore": 0.1349661093739948,
+        "pc_idx": 1
+      },
+      {
+        "layer": 4,
+        "neuron_idx": 2522,
+        "zscore": 0.38208183203161844,
+        "pc_idx": 1
+      },
+      {
+        "layer": 4,
+        "neuron_idx": 1897,
+        "zscore": 0.3019496990075374,
+        "pc_idx": 1
+      },
+      {
+        "layer": 5,
+        "neuron_idx": 654,
+        "zscore": 0.6176207220833344,
+        "pc_idx": 2
+      },
+      {
+        "layer": 5,
+        "neuron_idx": 1888,
+        "zscore": 0.47289190542432813,
+        "pc_idx": 0
+      },
+      {
+        "layer": 5,
+        "neuron_idx": 1998,
+        "zscore": 0.5869790035561039,
+        "pc_idx": 0
+      },
+      {
+        "layer": 5,
+        "neuron_idx": 2376,
+        "zscore": 0.2870826694798793,
+        "pc_idx": 0
+      },
+      {
+        "layer": 5,
+        "neuron_idx": 345,
+        "zscore": 0.40108643447862774,
+        "pc_idx": 0
+      },
+      {
+        "layer": 5,
+        "neuron_idx": 93,
+        "zscore": 0.5381999223391306,
+        "pc_idx": 0
+      },
+      {
+        "layer": 5,
+        "neuron_idx": 1777,
+        "zscore": 0.28629771064295073,
+        "pc_idx": 5
+      },
+      {
+        "layer": 5,
+        "neuron_idx": 2807,
+        "zscore": 0.3940101370828268,
+        "pc_idx": 5
+      },
+      {
+        "layer": 6,
+        "neuron_idx": 578,
+        "zscore": 0.20362475330899027,
+        "pc_idx": 1
+      },
+      {
+        "layer": 6,
+        "neuron_idx": 203,
+        "zscore": 0.10978745360294048,
+        "pc_idx": 1
+      },
+      {
+        "layer": 6,
+        "neuron_idx": 220,
+        "zscore": 0.541002219565624,
+        "pc_idx": 0
+      },
+      {
+        "layer": 6,
+        "neuron_idx": 437,
+        "zscore": 0.42327986929363387,
+        "pc_idx": 0
+      },
+      {
+        "layer": 6,
+        "neuron_idx": 2037,
+        "zscore": 0.4413383521599476,
+        "pc_idx": 0
+      },
+      {
+        "layer": 6,
+        "neuron_idx": 1444,
+        "zscore": 0.6125332436148561,
+        "pc_idx": 0
+      },
+      {
+        "layer": 6,
+        "neuron_idx": 3048,
+        "zscore": 0.47471173081198653,
+        "pc_idx": 0
+      },
+      {
+        "layer": 6,
+        "neuron_idx": 2674,
+        "zscore": 0.11834284696644722,
+        "pc_idx": 4
+      },
+      {
+        "layer": 6,
+        "neuron_idx": 2264,
+        "zscore": 0.3967245944920933,
+        "pc_idx": 4
+      },
+      {
+        "layer": 6,
+        "neuron_idx": 2128,
+        "zscore": 0.5313511565493388,
+        "pc_idx": 4
+      },
+      {
+        "layer": 6,
+        "neuron_idx": 35,
+        "zscore": 0.14509839100856814,
+        "pc_idx": 4
+      },
+      {
+        "layer": 6,
+        "neuron_idx": 1032,
+        "zscore": 0.24469834622320458,
+        "pc_idx": 4
+      },
+      {
+        "layer": 7,
+        "neuron_idx": 1624,
+        "zscore": 0.34184601613842575,
+        "pc_idx": 2
+      },
+      {
+        "layer": 7,
+        "neuron_idx": 2782,
+        "zscore": 0.8233724312887916,
+        "pc_idx": 0
+      },
+      {
+        "layer": 7,
+        "neuron_idx": 2720,
+        "zscore": 0.4580906842097214,
+        "pc_idx": 0
+      },
+      {
+        "layer": 7,
+        "neuron_idx": 2367,
+        "zscore": 0.36791120335090033,
+        "pc_idx": 0
+      },
+      {
+        "layer": 7,
+        "neuron_idx": 1952,
+        "zscore": 0.5880835258860153,
+        "pc_idx": 0
+      },
+      {
+        "layer": 7,
+        "neuron_idx": 289,
+        "zscore": 0.4700404764483289,
+        "pc_idx": 0
+      },
+      {
+        "layer": 7,
+        "neuron_idx": 380,
+        "zscore": 0.23111415438659466,
+        "pc_idx": 6
+      },
+      {
+        "layer": 7,
+        "neuron_idx": 924,
+        "zscore": 0.12212877446209201,
+        "pc_idx": 6
+      },
+      {
+        "layer": 7,
+        "neuron_idx": 2203,
+        "zscore": 0.647068327407711,
+        "pc_idx": 6
+      },
+      {
+        "layer": 7,
+        "neuron_idx": 2975,
+        "zscore": 0.4166707310085896,
+        "pc_idx": 9
+      },
+      {
+        "layer": 7,
+        "neuron_idx": 249,
+        "zscore": 0.5003341935651918,
+        "pc_idx": 9
+      },
+      {
+        "layer": 8,
+        "neuron_idx": 1253,
+        "zscore": 0.5278754933328936,
+        "pc_idx": 0
+      },
+      {
+        "layer": 8,
+        "neuron_idx": 1286,
+        "zscore": 0.5099647568718285,
+        "pc_idx": 0
+      },
+      {
+        "layer": 8,
+        "neuron_idx": 49,
+        "zscore": 0.5265533147626913,
+        "pc_idx": 0
+      },
+      {
+        "layer": 8,
+        "neuron_idx": 1374,
+        "zscore": 0.5319719759667436,
+        "pc_idx": 0
+      },
+      {
+        "layer": 8,
+        "neuron_idx": 389,
+        "zscore": 0.5662376320461658,
+        "pc_idx": 0
+      },
+      {
+        "layer": 8,
+        "neuron_idx": 2814,
+        "zscore": 0.28693040750486565,
+        "pc_idx": 6
+      },
+      {
+        "layer": 8,
+        "neuron_idx": 1189,
+        "zscore": 0.24026205800719844,
+        "pc_idx": 6
+      },
+      {
+        "layer": 8,
+        "neuron_idx": 1798,
+        "zscore": 0.21933771197998497,
+        "pc_idx": 6
+      },
+      {
+        "layer": 9,
+        "neuron_idx": 840,
+        "zscore": 0.5432785146465184,
+        "pc_idx": 0
+      },
+      {
+        "layer": 9,
+        "neuron_idx": 105,
+        "zscore": 0.675797944794827,
+        "pc_idx": 0
+      },
+      {
+        "layer": 9,
+        "neuron_idx": 314,
+        "zscore": 0.32404077971465123,
+        "pc_idx": 0
+      },
+      {
+        "layer": 9,
+        "neuron_idx": 1780,
+        "zscore": 0.2718424392294858,
+        "pc_idx": 0
+      },
+      {
+        "layer": 9,
+        "neuron_idx": 978,
+        "zscore": 0.46655696344049863,
+        "pc_idx": 0
+      },
+      {
+        "layer": 9,
+        "neuron_idx": 806,
+        "zscore": 0.3844377006252388,
+        "pc_idx": 4
+      },
+      {
+        "layer": 9,
+        "neuron_idx": 1889,
+        "zscore": 0.4716100898991597,
+        "pc_idx": 6
+      },
+      {
+        "layer": 10,
+        "neuron_idx": 1590,
+        "zscore": 0.4643394168135846,
+        "pc_idx": 0
+      },
+      {
+        "layer": 10,
+        "neuron_idx": 1186,
+        "zscore": 0.664764474171074,
+        "pc_idx": 0
+      },
+      {
+        "layer": 10,
+        "neuron_idx": 2468,
+        "zscore": 0.5925600980359469,
+        "pc_idx": 0
+      },
+      {
+        "layer": 10,
+        "neuron_idx": 1634,
+        "zscore": 0.3848823745839407,
+        "pc_idx": 0
+      },
+      {
+        "layer": 10,
+        "neuron_idx": 2013,
+        "zscore": 0.5791076914875996,
+        "pc_idx": 0
+      },
+      {
+        "layer": 10,
+        "neuron_idx": 1973,
+        "zscore": 0.46291446364917405,
+        "pc_idx": 1
+      },
+      {
+        "layer": 10,
+        "neuron_idx": 379,
+        "zscore": 0.5545348449310188,
+        "pc_idx": 1
+      },
+      {
+        "layer": 10,
+        "neuron_idx": 1690,
+        "zscore": 0.3747117659082294,
+        "pc_idx": 1
+      },
+      {
+        "layer": 10,
+        "neuron_idx": 428,
+        "zscore": 0.3802601684285211,
+        "pc_idx": 1
+      },
+      {
+        "layer": 11,
+        "neuron_idx": 1660,
+        "zscore": 0.7047104532428374,
+        "pc_idx": 0
+      },
+      {
+        "layer": 11,
+        "neuron_idx": 2187,
+        "zscore": 0.5037760755304113,
+        "pc_idx": 0
+      },
+      {
+        "layer": 11,
+        "neuron_idx": 2983,
+        "zscore": 0.5629497523397751,
+        "pc_idx": 0
+      },
+      {
+        "layer": 11,
+        "neuron_idx": 1050,
+        "zscore": 0.3347142638857256,
+        "pc_idx": 0
+      },
+      {
+        "layer": 11,
+        "neuron_idx": 2008,
+        "zscore": 0.17583306977673804,
+        "pc_idx": 8
+      }
+    ],
+    "Location": [
+      {
+        "layer": 0,
+        "neuron_idx": 132,
+        "zscore": 0.14421246588544806,
+        "pc_idx": 3
+      },
+      {
+        "layer": 0,
+        "neuron_idx": 1899,
+        "zscore": 1.021621499617378,
+        "pc_idx": 6
+      },
+      {
+        "layer": 1,
+        "neuron_idx": 2905,
+        "zscore": 0.21601504428871357,
+        "pc_idx": 6
+      },
+      {
+        "layer": 2,
+        "neuron_idx": 2771,
+        "zscore": 0.13624127276877632,
+        "pc_idx": 5
+      },
+      {
+        "layer": 2,
+        "neuron_idx": 2498,
+        "zscore": 0.5899147508729008,
+        "pc_idx": 5
+      },
+      {
+        "layer": 2,
+        "neuron_idx": 2617,
+        "zscore": 0.11851730020674899,
+        "pc_idx": 4
+      },
+      {
+        "layer": 3,
+        "neuron_idx": 1834,
+        "zscore": 1.4415959086537096,
+        "pc_idx": 1
+      },
+      {
+        "layer": 3,
+        "neuron_idx": 1342,
+        "zscore": 0.9548902712154225,
+        "pc_idx": 1
+      },
+      {
+        "layer": 3,
+        "neuron_idx": 442,
+        "zscore": 0.199243277498926,
+        "pc_idx": 2
+      },
+      {
+        "layer": 3,
+        "neuron_idx": 1545,
+        "zscore": 0.29247030199297974,
+        "pc_idx": 8
+      },
+      {
+        "layer": 3,
+        "neuron_idx": 614,
+        "zscore": 0.3556609605847574,
+        "pc_idx": 8
+      },
+      {
+        "layer": 4,
+        "neuron_idx": 2727,
+        "zscore": 1.184111072487937,
+        "pc_idx": 2
+      },
+      {
+        "layer": 4,
+        "neuron_idx": 2353,
+        "zscore": 0.7975869599579385,
+        "pc_idx": 6
+      },
+      {
+        "layer": 4,
+        "neuron_idx": 2090,
+        "zscore": 0.5408367392525303,
+        "pc_idx": 6
+      },
+      {
+        "layer": 5,
+        "neuron_idx": 951,
+        "zscore": 0.3729893830875676,
+        "pc_idx": 8
+      },
+      {
+        "layer": 5,
+        "neuron_idx": 13,
+        "zscore": 0.23135108330561233,
+        "pc_idx": 8
+      },
+      {
+        "layer": 5,
+        "neuron_idx": 1960,
+        "zscore": 0.7384630635959019,
+        "pc_idx": 8
+      },
+      {
+        "layer": 5,
+        "neuron_idx": 2465,
+        "zscore": 0.47622143141492124,
+        "pc_idx": 5
+      },
+      {
+        "layer": 6,
+        "neuron_idx": 2703,
+        "zscore": 0.1930162208863662,
+        "pc_idx": 5
+      },
+      {
+        "layer": 6,
+        "neuron_idx": 242,
+        "zscore": 0.6866434966794299,
+        "pc_idx": 5
+      },
+      {
+        "layer": 6,
+        "neuron_idx": 2052,
+        "zscore": 0.3405640916688096,
+        "pc_idx": 5
+      },
+      {
+        "layer": 7,
+        "neuron_idx": 482,
+        "zscore": 0.39596248133843925,
+        "pc_idx": 9
+      },
+      {
+        "layer": 7,
+        "neuron_idx": 28,
+        "zscore": 0.8615318935734884,
+        "pc_idx": 9
+      },
+      {
+        "layer": 8,
+        "neuron_idx": 1751,
+        "zscore": 0.12875237887994398,
+        "pc_idx": 4
+      },
+      {
+        "layer": 8,
+        "neuron_idx": 15,
+        "zscore": 0.3007166912898936,
+        "pc_idx": 4
+      },
+      {
+        "layer": 8,
+        "neuron_idx": 1796,
+        "zscore": 0.2345801184224568,
+        "pc_idx": 4
+      },
+      {
+        "layer": 8,
+        "neuron_idx": 1028,
+        "zscore": 0.8724092174994693,
+        "pc_idx": 6
+      },
+      {
+        "layer": 9,
+        "neuron_idx": 1273,
+        "zscore": 1.4833567682142632,
+        "pc_idx": 2
+      },
+      {
+        "layer": 9,
+        "neuron_idx": 304,
+        "zscore": 0.14296919502010647,
+        "pc_idx": 2
+      },
+      {
+        "layer": 9,
+        "neuron_idx": 3015,
+        "zscore": 1.1232667980078839,
+        "pc_idx": 6
+      },
+      {
+        "layer": 10,
+        "neuron_idx": 80,
+        "zscore": 0.16127069165122884,
+        "pc_idx": 2
+      }
+    ],
+    "Time": [
+      {
+        "layer": 0,
+        "neuron_idx": 908,
+        "zscore": 1.4369687414671877,
+        "pc_idx": 3
+      },
+      {
+        "layer": 0,
+        "neuron_idx": 2961,
+        "zscore": 0.43808232963930865,
+        "pc_idx": 7
+      },
+      {
+        "layer": 0,
+        "neuron_idx": 2151,
+        "zscore": 0.671222706199624,
+        "pc_idx": 7
+      },
+      {
+        "layer": 0,
+        "neuron_idx": 1582,
+        "zscore": 0.7790306269240793,
+        "pc_idx": 6
+      },
+      {
+        "layer": 1,
+        "neuron_idx": 699,
+        "zscore": 1.6692725530884613,
+        "pc_idx": 3
+      },
+      {
+        "layer": 1,
+        "neuron_idx": 112,
+        "zscore": 1.2261401588007463,
+        "pc_idx": 3
+      },
+      {
+        "layer": 1,
+        "neuron_idx": 227,
+        "zscore": 1.1220986787096463,
+        "pc_idx": 3
+      },
+      {
+        "layer": 1,
+        "neuron_idx": 1764,
+        "zscore": 0.7745084915715809,
+        "pc_idx": 3
+      },
+      {
+        "layer": 1,
+        "neuron_idx": 62,
+        "zscore": 1.4080555991606958,
+        "pc_idx": 3
+      },
+      {
+        "layer": 1,
+        "neuron_idx": 844,
+        "zscore": 0.24386804322883507,
+        "pc_idx": 0
+      },
+      {
+        "layer": 2,
+        "neuron_idx": 1254,
+        "zscore": 1.5921662293887748,
+        "pc_idx": 2
+      },
+      {
+        "layer": 2,
+        "neuron_idx": 1358,
+        "zscore": 1.6210324934529148,
+        "pc_idx": 2
+      },
+      {
+        "layer": 2,
+        "neuron_idx": 880,
+        "zscore": 1.1253904634643004,
+        "pc_idx": 4
+      },
+      {
+        "layer": 2,
+        "neuron_idx": 631,
+        "zscore": 1.2752643794075686,
+        "pc_idx": 4
+      },
+      {
+        "layer": 3,
+        "neuron_idx": 725,
+        "zscore": 1.8399295236303173,
+        "pc_idx": 1
+      },
+      {
+        "layer": 3,
+        "neuron_idx": 2837,
+        "zscore": 1.664637570049122,
+        "pc_idx": 1
+      },
+      {
+        "layer": 3,
+        "neuron_idx": 2383,
+        "zscore": 1.5753116392044748,
+        "pc_idx": 1
+      },
+      {
+        "layer": 3,
+        "neuron_idx": 2656,
+        "zscore": 1.2217770692362842,
+        "pc_idx": 8
+      },
+      {
+        "layer": 4,
+        "neuron_idx": 364,
+        "zscore": 1.867504063117925,
+        "pc_idx": 2
+      },
+      {
+        "layer": 4,
+        "neuron_idx": 1784,
+        "zscore": 1.6390837513305168,
+        "pc_idx": 2
+      },
+      {
+        "layer": 4,
+        "neuron_idx": 1298,
+        "zscore": 1.8835330729949717,
+        "pc_idx": 2
+      },
+      {
+        "layer": 4,
+        "neuron_idx": 1189,
+        "zscore": 1.4727859499521452,
+        "pc_idx": 2
+      },
+      {
+        "layer": 5,
+        "neuron_idx": 1014,
+        "zscore": 1.61116072110365,
+        "pc_idx": 2
+      },
+      {
+        "layer": 5,
+        "neuron_idx": 2302,
+        "zscore": 1.5743720625546644,
+        "pc_idx": 2
+      },
+      {
+        "layer": 5,
+        "neuron_idx": 1187,
+        "zscore": 1.4139295880514287,
+        "pc_idx": 2
+      },
+      {
+        "layer": 5,
+        "neuron_idx": 1258,
+        "zscore": 1.146660595940957,
+        "pc_idx": 2
+      },
+      {
+        "layer": 5,
+        "neuron_idx": 171,
+        "zscore": 1.6168858435289053,
+        "pc_idx": 8
+      },
+      {
+        "layer": 6,
+        "neuron_idx": 185,
+        "zscore": 1.8321615076007751,
+        "pc_idx": 1
+      },
+      {
+        "layer": 6,
+        "neuron_idx": 1912,
+        "zscore": 1.2770031984421057,
+        "pc_idx": 1
+      },
+      {
+        "layer": 6,
+        "neuron_idx": 1184,
+        "zscore": 1.4871200523947912,
+        "pc_idx": 1
+      },
+      {
+        "layer": 6,
+        "neuron_idx": 758,
+        "zscore": 0.4645065706784785,
+        "pc_idx": 5
+      },
+      {
+        "layer": 7,
+        "neuron_idx": 1529,
+        "zscore": 1.617898783202367,
+        "pc_idx": 2
+      },
+      {
+        "layer": 7,
+        "neuron_idx": 22,
+        "zscore": 1.6606378301139542,
+        "pc_idx": 2
+      },
+      {
+        "layer": 7,
+        "neuron_idx": 185,
+        "zscore": 1.3946172884866352,
+        "pc_idx": 2
+      },
+      {
+        "layer": 7,
+        "neuron_idx": 1224,
+        "zscore": 1.5430567999767586,
+        "pc_idx": 2
+      },
+      {
+        "layer": 8,
+        "neuron_idx": 532,
+        "zscore": 1.7932859700947983,
+        "pc_idx": 2
+      },
+      {
+        "layer": 8,
+        "neuron_idx": 3010,
+        "zscore": 1.382287002554169,
+        "pc_idx": 2
+      },
+      {
+        "layer": 8,
+        "neuron_idx": 1414,
+        "zscore": 1.2458500479197008,
+        "pc_idx": 2
+      },
+      {
+        "layer": 8,
+        "neuron_idx": 1831,
+        "zscore": 1.5041261388292715,
+        "pc_idx": 2
+      },
+      {
+        "layer": 8,
+        "neuron_idx": 2221,
+        "zscore": 1.6629423801382235,
+        "pc_idx": 2
+      },
+      {
+        "layer": 8,
+        "neuron_idx": 627,
+        "zscore": 0.48081529700224024,
+        "pc_idx": 4
+      },
+      {
+        "layer": 9,
+        "neuron_idx": 313,
+        "zscore": 1.6411344427011858,
+        "pc_idx": 2
+      },
+      {
+        "layer": 9,
+        "neuron_idx": 2905,
+        "zscore": 1.8286361763920538,
+        "pc_idx": 2
+      },
+      {
+        "layer": 9,
+        "neuron_idx": 2894,
+        "zscore": 1.3727908338819055,
+        "pc_idx": 2
+      },
+      {
+        "layer": 9,
+        "neuron_idx": 2798,
+        "zscore": 0.2197002790222235,
+        "pc_idx": 4
+      },
+      {
+        "layer": 9,
+        "neuron_idx": 1304,
+        "zscore": 0.26030581613566967,
+        "pc_idx": 6
+      },
+      {
+        "layer": 10,
+        "neuron_idx": 1783,
+        "zscore": 0.825639342338345,
+        "pc_idx": 2
+      },
+      {
+        "layer": 10,
+        "neuron_idx": 1410,
+        "zscore": 1.352661160877841,
+        "pc_idx": 2
+      },
+      {
+        "layer": 10,
+        "neuron_idx": 2690,
+        "zscore": 0.7391973736189734,
+        "pc_idx": 2
+      },
+      {
+        "layer": 10,
+        "neuron_idx": 1425,
+        "zscore": 1.4131523754056337,
+        "pc_idx": 2
+      },
+      {
+        "layer": 10,
+        "neuron_idx": 3045,
+        "zscore": 0.5369543271255411,
+        "pc_idx": 4
+      },
+      {
+        "layer": 10,
+        "neuron_idx": 1793,
+        "zscore": 0.505644913960014,
+        "pc_idx": 4
+      },
+      {
+        "layer": 10,
+        "neuron_idx": 2178,
+        "zscore": 0.5596072167609877,
+        "pc_idx": 4
+      },
+      {
+        "layer": 10,
+        "neuron_idx": 1147,
+        "zscore": 0.48632026454719185,
+        "pc_idx": 4
+      },
+      {
+        "layer": 10,
+        "neuron_idx": 888,
+        "zscore": 0.3671849135454745,
+        "pc_idx": 1
+      },
+      {
+        "layer": 11,
+        "neuron_idx": 2600,
+        "zscore": 0.7558361052806587,
+        "pc_idx": 2
+      },
+      {
+        "layer": 11,
+        "neuron_idx": 458,
+        "zscore": 1.0908967275481554,
+        "pc_idx": 2
+      },
+      {
+        "layer": 11,
+        "neuron_idx": 2910,
+        "zscore": 0.7322738738170129,
+        "pc_idx": 2
+      },
+      {
+        "layer": 11,
+        "neuron_idx": 2856,
+        "zscore": 0.5087215259856877,
+        "pc_idx": 2
+      },
+      {
+        "layer": 11,
+        "neuron_idx": 1522,
+        "zscore": 0.8811383851240234,
+        "pc_idx": 8
+      },
+      {
+        "layer": 11,
+        "neuron_idx": 2984,
+        "zscore": 0.543434520137603,
+        "pc_idx": 8
+      },
+      {
+        "layer": 11,
+        "neuron_idx": 1413,
+        "zscore": 0.20314061972121042,
+        "pc_idx": 8
+      },
+      {
+        "layer": 11,
+        "neuron_idx": 734,
+        "zscore": 1.6233811211470652,
+        "pc_idx": 9
+      },
+      {
+        "layer": 11,
+        "neuron_idx": 1680,
+        "zscore": 0.6551580851791399,
+        "pc_idx": 9
+      }
+    ],
+    "Manner": [
+      {
+        "layer": 0,
+        "neuron_idx": 2211,
+        "zscore": 2.3777239489900612,
+        "pc_idx": 7
+      },
+      {
+        "layer": 0,
+        "neuron_idx": 979,
+        "zscore": 1.665503872149096,
+        "pc_idx": 7
+      },
+      {
+        "layer": 0,
+        "neuron_idx": 1881,
+        "zscore": 1.8136320341565522,
+        "pc_idx": 7
+      },
+      {
+        "layer": 1,
+        "neuron_idx": 484,
+        "zscore": 2.0415544480796366,
+        "pc_idx": 6
+      },
+      {
+        "layer": 1,
+        "neuron_idx": 1835,
+        "zscore": 2.747818437595557,
+        "pc_idx": 6
+      },
+      {
+        "layer": 1,
+        "neuron_idx": 1958,
+        "zscore": 1.9618547738030372,
+        "pc_idx": 6
+      },
+      {
+        "layer": 1,
+        "neuron_idx": 2882,
+        "zscore": 0.3741995808339805,
+        "pc_idx": 4
+      },
+      {
+        "layer": 1,
+        "neuron_idx": 145,
+        "zscore": 0.5491058923008263,
+        "pc_idx": 4
+      },
+      {
+        "layer": 2,
+        "neuron_idx": 1417,
+        "zscore": 2.4939882619156872,
+        "pc_idx": 5
+      },
+      {
+        "layer": 2,
+        "neuron_idx": 648,
+        "zscore": 2.3662616971219053,
+        "pc_idx": 5
+      },
+      {
+        "layer": 2,
+        "neuron_idx": 1524,
+        "zscore": 2.245166726360926,
+        "pc_idx": 5
+      },
+      {
+        "layer": 3,
+        "neuron_idx": 285,
+        "zscore": 2.19347529530781,
+        "pc_idx": 8
+      },
+      {
+        "layer": 4,
+        "neuron_idx": 3060,
+        "zscore": 0.500177794960958,
+        "pc_idx": 1
+      },
+      {
+        "layer": 5,
+        "neuron_idx": 1594,
+        "zscore": 2.2732757554610163,
+        "pc_idx": 8
+      },
+      {
+        "layer": 5,
+        "neuron_idx": 2665,
+        "zscore": 0.5563221120937353,
+        "pc_idx": 5
+      },
+      {
+        "layer": 7,
+        "neuron_idx": 372,
+        "zscore": 0.6566725300372109,
+        "pc_idx": 6
+      },
+      {
+        "layer": 7,
+        "neuron_idx": 722,
+        "zscore": 0.26336741112141565,
+        "pc_idx": 9
+      },
+      {
+        "layer": 8,
+        "neuron_idx": 1917,
+        "zscore": 0.6243130869479829,
+        "pc_idx": 4
+      },
+      {
+        "layer": 9,
+        "neuron_idx": 2969,
+        "zscore": 0.09090289492324846,
+        "pc_idx": 4
+      },
+      {
+        "layer": 9,
+        "neuron_idx": 269,
+        "zscore": 0.5660039402068685,
+        "pc_idx": 4
+      },
+      {
+        "layer": 10,
+        "neuron_idx": 653,
+        "zscore": 0.4854371592546979,
+        "pc_idx": 4
+      },
+      {
+        "layer": 11,
+        "neuron_idx": 1632,
+        "zscore": 0.342684607252675,
+        "pc_idx": 0
+      },
+      {
+        "layer": 11,
+        "neuron_idx": 2555,
+        "zscore": 0.38713464514846996,
+        "pc_idx": 8
+      },
+      {
+        "layer": 11,
+        "neuron_idx": 1615,
+        "zscore": 0.3106410581184661,
+        "pc_idx": 9
+      }
+    ]
+  },
+  "lr": 1e-05,
+  "batch_size": 32,
+  "min_epochs": 5,
+  "per_seed": [
+    {
+      "seed": 2042,
+      "role_fits": {
+        "Agent": {
+          "epochs_run": 19,
+          "best_epoch": 11,
+          "best_dev_loss": 1.2921675771474839
+        },
+        "Location": {
+          "epochs_run": 21,
+          "best_epoch": 13,
+          "best_dev_loss": 1.3179775908589364
+        },
+        "Time": {
+          "epochs_run": 16,
+          "best_epoch": 8,
+          "best_dev_loss": 1.3335981011390685
+        },
+        "Manner": {
+          "epochs_run": 16,
+          "best_epoch": 8,
+          "best_dev_loss": 1.3323898792266846
+        }
+      },
+      "ablation": {
+        "Agent": {
+          "n_neurons": 102,
+          "baseline": 0.6978476993813644,
+          "ablated": 0.7164799518583441,
+          "delta": 0.01863225247697975
+        },
+        "Location": {
+          "n_neurons": 31,
+          "baseline": 0.7032362763738941,
+          "ablated": 0.7085494384318538,
+          "delta": 0.0053131620579597305
+        },
+        "Time": {
+          "n_neurons": 64,
+          "baseline": 0.6911796579596112,
+          "ablated": 0.6780829304559712,
+          "delta": -0.013096727503639993
+        },
+        "Manner": {
+          "n_neurons": 24,
+          "baseline": 0.731618194859108,
+          "ablated": 0.6173885362176178,
+          "delta": -0.11422965864149015
+        }
+      },
+      "random_control": {
+        "Agent": {
+          "n_neurons": 102,
+          "baseline": 0.6978476993813644,
+          "ablated": 0.7031399024596995,
+          "delta": 0.0052922030783351115
+        },
+        "Location": {
+          "n_neurons": 31,
+          "baseline": 0.7032362763738941,
+          "ablated": 0.7064957619863208,
+          "delta": 0.003259485612426727
+        },
+        "Time": {
+          "n_neurons": 64,
+          "baseline": 0.6911796579596112,
+          "ablated": 0.7002264188769373,
+          "delta": 0.009046760917326035
+        },
+        "Manner": {
+          "n_neurons": 24,
+          "baseline": 0.731618194859108,
+          "ablated": 0.6721082714508128,
+          "delta": -0.059509923408295196
+        }
+      },
+      "fit": {
+        "epochs_run": 16,
+        "best_epoch": 8,
+        "best_dev_loss": 1.3326367884874344
+      },
+      "baseline": {
+        "Agent": 0.6978476993813644,
+        "Time": 0.6911796579596112,
+        "Location": 0.7032362763738941,
+        "Manner": 0.731618194859108
+      }
+    }
+  ],
+  "device": "cuda",
+  "peak_gpu_gb": 5.070559232,
+  "smoke": false,
+  "gpu": "NVIDIA A10"
+}

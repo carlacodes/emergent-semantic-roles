@@ -1,0 +1,4677 @@
+{
+  "protocol": "paper_pca_p0001_top5_cap20_train_devsplit_persistent_lesion_context_mask",
+  "arm": "retrain",
+  "run_name": "custom_persistent_v3_allennlp",
+  "persistent": true,
+  "smoke": false,
+  "seeds": [
+    42,
+    1042,
+    2042,
+    3042,
+    4042
+  ],
+  "n_components": 10,
+  "dev_fraction": 0.1,
+  "device": "modal ['L4', 'A10G']",
+  "models": {
+    "Tiny": {
+      "label": "Tiny",
+      "name": "tiny",
+      "n_components": 10,
+      "dev_fraction": 0.1,
+      "n_train": 5563,
+      "n_dev": 634,
+      "n_val": 2108,
+      "n_neurons": {
+        "Agent": 24,
+        "Location": 1,
+        "Time": 8,
+        "Manner": 3
+      },
+      "neurons": {
+        "Agent": [
+          {
+            "layer": 0,
+            "neuron_idx": 161,
+            "zscore": 0.3776901202215575,
+            "pc_idx": 4
+          },
+          {
+            "layer": 0,
+            "neuron_idx": 196,
+            "zscore": 0.2137759188783042,
+            "pc_idx": 4
+          },
+          {
+            "layer": 0,
+            "neuron_idx": 221,
+            "zscore": 0.47587989254757734,
+            "pc_idx": 1
+          },
+          {
+            "layer": 0,
+            "neuron_idx": 454,
+            "zscore": 0.4726941133012071,
+            "pc_idx": 1
+          },
+          {
+            "layer": 0,
+            "neuron_idx": 384,
+            "zscore": 0.6815788448488537,
+            "pc_idx": 1
+          },
+          {
+            "layer": 0,
+            "neuron_idx": 19,
+            "zscore": 0.43850604510573166,
+            "pc_idx": 1
+          },
+          {
+            "layer": 0,
+            "neuron_idx": 213,
+            "zscore": 0.5567409909934863,
+            "pc_idx": 1
+          },
+          {
+            "layer": 0,
+            "neuron_idx": 396,
+            "zscore": 0.5374903105530942,
+            "pc_idx": 5
+          },
+          {
+            "layer": 0,
+            "neuron_idx": 140,
+            "zscore": 0.20514447615569154,
+            "pc_idx": 5
+          },
+          {
+            "layer": 0,
+            "neuron_idx": 21,
+            "zscore": 0.08768298049908868,
+            "pc_idx": 5
+          },
+          {
+            "layer": 0,
+            "neuron_idx": 402,
+            "zscore": 0.40720014387596565,
+            "pc_idx": 5
+          },
+          {
+            "layer": 0,
+            "neuron_idx": 266,
+            "zscore": 0.20787155235967578,
+            "pc_idx": 0
+          },
+          {
+            "layer": 0,
+            "neuron_idx": 496,
+            "zscore": 0.21283867072487866,
+            "pc_idx": 0
+          },
+          {
+            "layer": 0,
+            "neuron_idx": 26,
+            "zscore": 0.2869235227761973,
+            "pc_idx": 0
+          },
+          {
+            "layer": 0,
+            "neuron_idx": 388,
+            "zscore": 0.2254889321030728,
+            "pc_idx": 0
+          },
+          {
+            "layer": 0,
+            "neuron_idx": 294,
+            "zscore": 0.3396581358720034,
+            "pc_idx": 0
+          },
+          {
+            "layer": 1,
+            "neuron_idx": 429,
+            "zscore": 0.39763862331039834,
+            "pc_idx": 2
+          },
+          {
+            "layer": 1,
+            "neuron_idx": 339,
+            "zscore": 0.3816347832136702,
+            "pc_idx": 2
+          },
+          {
+            "layer": 1,
+            "neuron_idx": 201,
+            "zscore": 0.4680395240884101,
+            "pc_idx": 2
+          },
+          {
+            "layer": 1,
+            "neuron_idx": 7,
+            "zscore": 0.36690738089191555,
+            "pc_idx": 2
+          },
+          {
+            "layer": 1,
+            "neuron_idx": 186,
+            "zscore": 0.49070053621026016,
+            "pc_idx": 1
+          },
+          {
+            "layer": 1,
+            "neuron_idx": 409,
+            "zscore": 0.1802998146586198,
+            "pc_idx": 1
+          },
+          {
+            "layer": 1,
+            "neuron_idx": 200,
+            "zscore": 0.4849356933960018,
+            "pc_idx": 0
+          },
+          {
+            "layer": 1,
+            "neuron_idx": 335,
+            "zscore": 0.3367295944556208,
+            "pc_idx": 0
+          }
+        ],
+        "Location": [
+          {
+            "layer": 0,
+            "neuron_idx": 444,
+            "zscore": 0.12317286109964577,
+            "pc_idx": 4
+          }
+        ],
+        "Time": [
+          {
+            "layer": 0,
+            "neuron_idx": 128,
+            "zscore": 1.1357459578590623,
+            "pc_idx": 4
+          },
+          {
+            "layer": 0,
+            "neuron_idx": 414,
+            "zscore": 0.9287814557773975,
+            "pc_idx": 4
+          },
+          {
+            "layer": 1,
+            "neuron_idx": 152,
+            "zscore": 1.0221253188161505,
+            "pc_idx": 6
+          },
+          {
+            "layer": 1,
+            "neuron_idx": 137,
+            "zscore": 0.6679093628778499,
+            "pc_idx": 6
+          },
+          {
+            "layer": 1,
+            "neuron_idx": 384,
+            "zscore": 0.4533153419367015,
+            "pc_idx": 2
+          },
+          {
+            "layer": 1,
+            "neuron_idx": 440,
+            "zscore": 0.8809971383607678,
+            "pc_idx": 1
+          },
+          {
+            "layer": 1,
+            "neuron_idx": 158,
+            "zscore": 0.7369947916184098,
+            "pc_idx": 1
+          },
+          {
+            "layer": 1,
+            "neuron_idx": 378,
+            "zscore": 0.5548127308624404,
+            "pc_idx": 0
+          }
+        ],
+        "Manner": [
+          {
+            "layer": 0,
+            "neuron_idx": 400,
+            "zscore": 1.5167140949190443,
+            "pc_idx": 5
+          },
+          {
+            "layer": 1,
+            "neuron_idx": 94,
+            "zscore": 0.4834352207512805,
+            "pc_idx": 0
+          },
+          {
+            "layer": 1,
+            "neuron_idx": 40,
+            "zscore": 0.5613099435333244,
+            "pc_idx": 0
+          }
+        ]
+      },
+      "arm": "retrain",
+      "persistent": true,
+      "lr": 4e-05,
+      "batch_size": 64,
+      "per_seed": [
+        {
+          "seed": 42,
+          "protocol": "paper_pca_p0001_top5_cap20_train_devsplit_persistent_lesion_context_mask",
+          "arm": "retrain",
+          "device": "cuda",
+          "precision": "bf16-autocast",
+          "lr": 4e-05,
+          "baseline_fit": {
+            "epochs_run": 25,
+            "best_epoch": 17,
+            "best_dev_loss": 2.0432600736618043,
+            "seconds_per_epoch": 0.7005356407165527
+          },
+          "role_fits": {
+            "Agent": {
+              "epochs_run": 26,
+              "best_epoch": 18,
+              "best_dev_loss": 2.0808679938316343,
+              "seconds_per_epoch": 0.7323957406557523
+            },
+            "Location": {
+              "epochs_run": 25,
+              "best_epoch": 17,
+              "best_dev_loss": 2.055598187446594,
+              "seconds_per_epoch": 0.7130085849761962
+            },
+            "Time": {
+              "epochs_run": 25,
+              "best_epoch": 17,
+              "best_dev_loss": 2.058242118358612,
+              "seconds_per_epoch": 0.7159487056732178
+            },
+            "Manner": {
+              "epochs_run": 25,
+              "best_epoch": 17,
+              "best_dev_loss": 2.0429047107696534,
+              "seconds_per_epoch": 0.7372964191436767
+            }
+          },
+          "ablation": {
+            "Agent": {
+              "n_neurons": 24,
+              "baseline": 0.4958384918806016,
+              "ablated": 0.4816565026298174,
+              "delta": -0.014181989250784177,
+              "overall_baseline": 0.4081350176290603,
+              "overall_ablated": 0.4059112458338036,
+              "overall_delta": -0.0022237717952566793
+            },
+            "Location": {
+              "n_neurons": 1,
+              "baseline": 0.4214395056052116,
+              "ablated": 0.4003960537125369,
+              "delta": -0.021043451892674703,
+              "overall_baseline": 0.4081350176290603,
+              "overall_ablated": 0.40680987003329094,
+              "overall_delta": -0.0013251475957693493
+            },
+            "Time": {
+              "n_neurons": 8,
+              "baseline": 0.5380077386189571,
+              "ablated": 0.5283184502955496,
+              "delta": -0.009689288323407541,
+              "overall_baseline": 0.4081350176290603,
+              "overall_ablated": 0.40770872287252075,
+              "overall_delta": -0.00042629475653954696
+            },
+            "Manner": {
+              "n_neurons": 3,
+              "baseline": 0.3743707574482901,
+              "ablated": 0.35119967241279826,
+              "delta": -0.023171085035491867,
+              "overall_baseline": 0.4081350176290603,
+              "overall_ablated": 0.4091286435101233,
+              "overall_delta": 0.0009936258810629983
+            }
+          },
+          "random_control": {
+            "Agent": {
+              "n_neurons": 24,
+              "baseline": 0.4958384918806016,
+              "ablated": 0.48592153076910677,
+              "delta": -0.009916961111494815,
+              "overall_baseline": 0.4081350176290603,
+              "overall_ablated": 0.3980807581581123,
+              "overall_delta": -0.010054259470948013
+            },
+            "Location": {
+              "n_neurons": 1,
+              "baseline": 0.4214395056052116,
+              "ablated": 0.40514433965914215,
+              "delta": -0.016295165946069445,
+              "overall_baseline": 0.4081350176290603,
+              "overall_ablated": 0.4053258275853304,
+              "overall_delta": -0.00280919004372987
+            },
+            "Time": {
+              "n_neurons": 8,
+              "baseline": 0.5380077386189571,
+              "ablated": 0.5463340597987003,
+              "delta": 0.00832632117974319,
+              "overall_baseline": 0.4081350176290603,
+              "overall_ablated": 0.407427414666687,
+              "overall_delta": -0.000707602962373266
+            },
+            "Manner": {
+              "n_neurons": 3,
+              "baseline": 0.3743707574482901,
+              "ablated": 0.36815606818275337,
+              "delta": -0.006214689265536755,
+              "overall_baseline": 0.4081350176290603,
+              "overall_ablated": 0.4082221134600213,
+              "overall_delta": 8.70958309610037e-05
+            }
+          },
+          "gpu": "NVIDIA A10"
+        },
+        {
+          "seed": 1042,
+          "protocol": "paper_pca_p0001_top5_cap20_train_devsplit_persistent_lesion_context_mask",
+          "arm": "retrain",
+          "device": "cuda",
+          "precision": "bf16-autocast",
+          "lr": 4e-05,
+          "baseline_fit": {
+            "epochs_run": 24,
+            "best_epoch": 16,
+            "best_dev_loss": 2.0370896458625793,
+            "seconds_per_epoch": 0.7513061960538229
+          },
+          "role_fits": {
+            "Agent": {
+              "epochs_run": 25,
+              "best_epoch": 17,
+              "best_dev_loss": 2.042943513393402,
+              "seconds_per_epoch": 0.7448795127868653
+            },
+            "Location": {
+              "epochs_run": 24,
+              "best_epoch": 16,
+              "best_dev_loss": 2.0349902510643005,
+              "seconds_per_epoch": 0.7286773025989532
+            },
+            "Time": {
+              "epochs_run": 25,
+              "best_epoch": 17,
+              "best_dev_loss": 2.037294590473175,
+              "seconds_per_epoch": 0.7466928005218506
+            },
+            "Manner": {
+              "epochs_run": 25,
+              "best_epoch": 17,
+              "best_dev_loss": 2.040891671180725,
+              "seconds_per_epoch": 0.7648562145233154
+            }
+          },
+          "ablation": {
+            "Agent": {
+              "n_neurons": 24,
+              "baseline": 0.48419909240936254,
+              "ablated": 0.4557329794062902,
+              "delta": -0.028466113003072335,
+              "overall_baseline": 0.40628866961406007,
+              "overall_ablated": 0.4016024943196173,
+              "overall_delta": -0.004686175294442763
+            },
+            "Location": {
+              "n_neurons": 1,
+              "baseline": 0.40930311513535517,
+              "ablated": 0.40922759776004464,
+              "delta": -7.551737531052982e-05,
+              "overall_baseline": 0.40628866961406007,
+              "overall_ablated": 0.4049961805158216,
+              "overall_delta": -0.0012924890982384807
+            },
+            "Time": {
+              "n_neurons": 8,
+              "baseline": 0.5279193683481563,
+              "ablated": 0.5576309684819327,
+              "delta": 0.029711600133776384,
+              "overall_baseline": 0.40628866961406007,
+              "overall_ablated": 0.42098482359322026,
+              "overall_delta": 0.014696153979160187
+            },
+            "Manner": {
+              "n_neurons": 3,
+              "baseline": 0.33305113335770287,
+              "ablated": 0.3649295974328602,
+              "delta": 0.03187846407515732,
+              "overall_baseline": 0.40628866961406007,
+              "overall_ablated": 0.411650997368613,
+              "overall_delta": 0.00536232775455292
+            }
+          },
+          "random_control": {
+            "Agent": {
+              "n_neurons": 24,
+              "baseline": 0.48419909240936254,
+              "ablated": 0.4889224220634828,
+              "delta": 0.004723329654120256,
+              "overall_baseline": 0.40628866961406007,
+              "overall_ablated": 0.412631183622784,
+              "overall_delta": 0.006342514008723932
+            },
+            "Location": {
+              "n_neurons": 1,
+              "baseline": 0.40930311513535517,
+              "ablated": 0.4044077895013931,
+              "delta": -0.0048953256339620554,
+              "overall_baseline": 0.40628866961406007,
+              "overall_ablated": 0.4039532218750414,
+              "overall_delta": -0.00233544773901867
+            },
+            "Time": {
+              "n_neurons": 8,
+              "baseline": 0.5279193683481563,
+              "ablated": 0.5337300449646379,
+              "delta": 0.005810676616481603,
+              "overall_baseline": 0.40628866961406007,
+              "overall_ablated": 0.40259158248333404,
+              "overall_delta": -0.003697087130726029
+            },
+            "Manner": {
+              "n_neurons": 3,
+              "baseline": 0.33305113335770287,
+              "ablated": 0.3309008496535897,
+              "delta": -0.0021502837041131873,
+              "overall_baseline": 0.40628866961406007,
+              "overall_ablated": 0.40479987417598334,
+              "overall_delta": -0.0014887954380767288
+            }
+          },
+          "gpu": "NVIDIA A10"
+        },
+        {
+          "seed": 2042,
+          "protocol": "paper_pca_p0001_top5_cap20_train_devsplit_persistent_lesion_context_mask",
+          "arm": "retrain",
+          "device": "cuda",
+          "precision": "bf16-autocast",
+          "lr": 4e-05,
+          "baseline_fit": {
+            "epochs_run": 24,
+            "best_epoch": 16,
+            "best_dev_loss": 2.012833368778229,
+            "seconds_per_epoch": 0.7307719985644022
+          },
+          "role_fits": {
+            "Agent": {
+              "epochs_run": 24,
+              "best_epoch": 16,
+              "best_dev_loss": 2.052980399131775,
+              "seconds_per_epoch": 0.7283899982770284
+            },
+            "Location": {
+              "epochs_run": 24,
+              "best_epoch": 16,
+              "best_dev_loss": 2.01805065870285,
+              "seconds_per_epoch": 0.6910418371359507
+            },
+            "Time": {
+              "epochs_run": 24,
+              "best_epoch": 16,
+              "best_dev_loss": 2.011677587032318,
+              "seconds_per_epoch": 0.7094245453675588
+            },
+            "Manner": {
+              "epochs_run": 24,
+              "best_epoch": 16,
+              "best_dev_loss": 2.01328626871109,
+              "seconds_per_epoch": 0.7147106230258942
+            }
+          },
+          "ablation": {
+            "Agent": {
+              "n_neurons": 24,
+              "baseline": 0.4868305736716701,
+              "ablated": 0.5110141713421001,
+              "delta": 0.024183597670430046,
+              "overall_baseline": 0.41284461167062736,
+              "overall_ablated": 0.41766721354003883,
+              "overall_delta": 0.004822601869411469
+            },
+            "Location": {
+              "n_neurons": 1,
+              "baseline": 0.41757194626516086,
+              "ablated": 0.44941674838063067,
+              "delta": 0.031844802115469806,
+              "overall_baseline": 0.41284461167062736,
+              "overall_ablated": 0.4122223802921428,
+              "overall_delta": -0.0006222313784845501
+            },
+            "Time": {
+              "n_neurons": 8,
+              "baseline": 0.5665432055749069,
+              "ablated": 0.5707721424710733,
+              "delta": 0.004228936896166435,
+              "overall_baseline": 0.41284461167062736,
+              "overall_ablated": 0.41487949822026343,
+              "overall_delta": 0.0020348865496360724
+            },
+            "Manner": {
+              "n_neurons": 3,
+              "baseline": 0.42417695010802076,
+              "ablated": 0.48970216676628714,
+              "delta": 0.06552521665826638,
+              "overall_baseline": 0.41284461167062736,
+              "overall_ablated": 0.4138612315290817,
+              "overall_delta": 0.0010166198584543595
+            }
+          },
+          "random_control": {
+            "Agent": {
+              "n_neurons": 24,
+              "baseline": 0.4868305736716701,
+              "ablated": 0.46475179758542623,
+              "delta": -0.022078776086243868,
+              "overall_baseline": 0.41284461167062736,
+              "overall_ablated": 0.4071174921499242,
+              "overall_delta": -0.00572711952070315
+            },
+            "Location": {
+              "n_neurons": 1,
+              "baseline": 0.41757194626516086,
+              "ablated": 0.41730105222084096,
+              "delta": -0.0002708940443199026,
+              "overall_baseline": 0.41284461167062736,
+              "overall_ablated": 0.411416656906215,
+              "overall_delta": -0.0014279547644123758
+            },
+            "Time": {
+              "n_neurons": 8,
+              "baseline": 0.5665432055749069,
+              "ablated": 0.5414880454850854,
+              "delta": -0.02505516008982145,
+              "overall_baseline": 0.41284461167062736,
+              "overall_ablated": 0.4041386727633785,
+              "overall_delta": -0.008705938907248856
+            },
+            "Manner": {
+              "n_neurons": 3,
+              "baseline": 0.42417695010802076,
+              "ablated": 0.4400931176455086,
+              "delta": 0.01591616753748787,
+              "overall_baseline": 0.41284461167062736,
+              "overall_ablated": 0.4095755344258623,
+              "overall_delta": -0.0032690772447650507
+            }
+          },
+          "gpu": "NVIDIA A10"
+        },
+        {
+          "seed": 3042,
+          "protocol": "paper_pca_p0001_top5_cap20_train_devsplit_persistent_lesion_context_mask",
+          "arm": "retrain",
+          "device": "cuda",
+          "precision": "bf16-autocast",
+          "lr": 4e-05,
+          "baseline_fit": {
+            "epochs_run": 26,
+            "best_epoch": 18,
+            "best_dev_loss": 2.048022413253784,
+            "seconds_per_epoch": 0.7176319269033579
+          },
+          "role_fits": {
+            "Agent": {
+              "epochs_run": 26,
+              "best_epoch": 18,
+              "best_dev_loss": 2.0481481075286867,
+              "seconds_per_epoch": 0.7209545649014987
+            },
+            "Location": {
+              "epochs_run": 26,
+              "best_epoch": 18,
+              "best_dev_loss": 2.045945465564728,
+              "seconds_per_epoch": 0.7064803747030405
+            },
+            "Time": {
+              "epochs_run": 26,
+              "best_epoch": 18,
+              "best_dev_loss": 2.0300251603126527,
+              "seconds_per_epoch": 0.7275563203371488
+            },
+            "Manner": {
+              "epochs_run": 24,
+              "best_epoch": 16,
+              "best_dev_loss": 2.0470020294189455,
+              "seconds_per_epoch": 0.7543472647666931
+            }
+          },
+          "ablation": {
+            "Agent": {
+              "n_neurons": 24,
+              "baseline": 0.5040730098347939,
+              "ablated": 0.49372958419226964,
+              "delta": -0.010343425642524218,
+              "overall_baseline": 0.42070060833100825,
+              "overall_ablated": 0.40929687973888446,
+              "overall_delta": -0.011403728592123796
+            },
+            "Location": {
+              "n_neurons": 1,
+              "baseline": 0.4766064830587035,
+              "ablated": 0.4428154253620255,
+              "delta": -0.033791057696678006,
+              "overall_baseline": 0.42070060833100825,
+              "overall_ablated": 0.41384844345101646,
+              "overall_delta": -0.006852164879991796
+            },
+            "Time": {
+              "n_neurons": 8,
+              "baseline": 0.545682762433771,
+              "ablated": 0.5512736032499679,
+              "delta": 0.005590840816196874,
+              "overall_baseline": 0.42070060833100825,
+              "overall_ablated": 0.42438800392900283,
+              "overall_delta": 0.0036873955979945805
+            },
+            "Manner": {
+              "n_neurons": 3,
+              "baseline": 0.34172453466672886,
+              "ablated": 0.357705936325018,
+              "delta": 0.01598140165828915,
+              "overall_baseline": 0.42070060833100825,
+              "overall_ablated": 0.4159377271590071,
+              "overall_delta": -0.004762881172001132
+            }
+          },
+          "random_control": {
+            "Agent": {
+              "n_neurons": 24,
+              "baseline": 0.5040730098347939,
+              "ablated": 0.49352520897580426,
+              "delta": -0.010547800858989598,
+              "overall_baseline": 0.42070060833100825,
+              "overall_ablated": 0.41455184936926953,
+              "overall_delta": -0.006148758961738721
+            },
+            "Location": {
+              "n_neurons": 1,
+              "baseline": 0.4766064830587035,
+              "ablated": 0.4736794858135243,
+              "delta": -0.002926997245179197,
+              "overall_baseline": 0.42070060833100825,
+              "overall_ablated": 0.4105935731877047,
+              "overall_delta": -0.010107035143303578
+            },
+            "Time": {
+              "n_neurons": 8,
+              "baseline": 0.545682762433771,
+              "ablated": 0.5501337818001528,
+              "delta": 0.004451019366381814,
+              "overall_baseline": 0.42070060833100825,
+              "overall_ablated": 0.4194247815347035,
+              "overall_delta": -0.0012758267963047798
+            },
+            "Manner": {
+              "n_neurons": 3,
+              "baseline": 0.34172453466672886,
+              "ablated": 0.34172453466672886,
+              "delta": 0.0,
+              "overall_baseline": 0.42070060833100825,
+              "overall_ablated": 0.41713930827838885,
+              "overall_delta": -0.0035613000526193983
+            }
+          },
+          "gpu": "NVIDIA A10"
+        },
+        {
+          "seed": 4042,
+          "protocol": "paper_pca_p0001_top5_cap20_train_devsplit_persistent_lesion_context_mask",
+          "arm": "retrain",
+          "device": "cuda",
+          "precision": "bf16-autocast",
+          "lr": 4e-05,
+          "baseline_fit": {
+            "epochs_run": 22,
+            "best_epoch": 14,
+            "best_dev_loss": 2.0383864283561706,
+            "seconds_per_epoch": 0.706030856479298
+          },
+          "role_fits": {
+            "Agent": {
+              "epochs_run": 22,
+              "best_epoch": 14,
+              "best_dev_loss": 2.0301989197731016,
+              "seconds_per_epoch": 0.7267911325801503
+            },
+            "Location": {
+              "epochs_run": 22,
+              "best_epoch": 14,
+              "best_dev_loss": 2.043432092666626,
+              "seconds_per_epoch": 0.7160267071290449
+            },
+            "Time": {
+              "epochs_run": 22,
+              "best_epoch": 14,
+              "best_dev_loss": 2.045863425731659,
+              "seconds_per_epoch": 0.7225353392687711
+            },
+            "Manner": {
+              "epochs_run": 22,
+              "best_epoch": 14,
+              "best_dev_loss": 2.032993972301483,
+              "seconds_per_epoch": 0.7293711683966897
+            }
+          },
+          "ablation": {
+            "Agent": {
+              "n_neurons": 24,
+              "baseline": 0.4922499412066964,
+              "ablated": 0.491173629416334,
+              "delta": -0.0010763117903623831,
+              "overall_baseline": 0.4022076887986928,
+              "overall_ablated": 0.40355525728237757,
+              "overall_delta": 0.00134756848368478
+            },
+            "Location": {
+              "n_neurons": 1,
+              "baseline": 0.41995625614506427,
+              "ablated": 0.4266718479279809,
+              "delta": 0.006715591782916641,
+              "overall_baseline": 0.4022076887986928,
+              "overall_ablated": 0.39723340110660404,
+              "overall_delta": -0.004974287692088741
+            },
+            "Time": {
+              "n_neurons": 8,
+              "baseline": 0.5585372817984815,
+              "ablated": 0.5527772014532489,
+              "delta": -0.0057600803452325655,
+              "overall_baseline": 0.4022076887986928,
+              "overall_ablated": 0.4028440284745142,
+              "overall_delta": 0.0006363396758214401
+            },
+            "Manner": {
+              "n_neurons": 3,
+              "baseline": 0.31909882649714877,
+              "ablated": 0.37046615308880243,
+              "delta": 0.05136732659165366,
+              "overall_baseline": 0.4022076887986928,
+              "overall_ablated": 0.3985276307289328,
+              "overall_delta": -0.0036800580697599616
+            }
+          },
+          "random_control": {
+            "Agent": {
+              "n_neurons": 24,
+              "baseline": 0.4922499412066964,
+              "ablated": 0.4846177851344012,
+              "delta": -0.007632156072295226,
+              "overall_baseline": 0.4022076887986928,
+              "overall_ablated": 0.4066670243390382,
+              "overall_delta": 0.004459335540345388
+            },
+            "Location": {
+              "n_neurons": 1,
+              "baseline": 0.41995625614506427,
+              "ablated": 0.4313198925087006,
+              "delta": 0.011363636363636354,
+              "overall_baseline": 0.4022076887986928,
+              "overall_ablated": 0.4045672391631101,
+              "overall_delta": 0.0023595503644173177
+            },
+            "Time": {
+              "n_neurons": 8,
+              "baseline": 0.5585372817984815,
+              "ablated": 0.5694862296672337,
+              "delta": 0.010948947868752223,
+              "overall_baseline": 0.4022076887986928,
+              "overall_ablated": 0.40369892188361256,
+              "overall_delta": 0.0014912330849197741
+            },
+            "Manner": {
+              "n_neurons": 3,
+              "baseline": 0.31909882649714877,
+              "ablated": 0.345718534472789,
+              "delta": 0.026619707975640228,
+              "overall_baseline": 0.4022076887986928,
+              "overall_ablated": 0.40384544536295247,
+              "overall_delta": 0.0016377565642596847
+            }
+          },
+          "gpu": "NVIDIA A10"
+        }
+      ]
+    },
+    "Small": {
+      "label": "Small",
+      "name": "small",
+      "n_components": 10,
+      "dev_fraction": 0.1,
+      "n_train": 5563,
+      "n_dev": 634,
+      "n_val": 2108,
+      "n_neurons": {
+        "Agent": 33,
+        "Location": 14,
+        "Time": 21,
+        "Manner": 7
+      },
+      "neurons": {
+        "Agent": [
+          {
+            "layer": 0,
+            "neuron_idx": 45,
+            "zscore": 0.49735905846196465,
+            "pc_idx": 1
+          },
+          {
+            "layer": 0,
+            "neuron_idx": 51,
+            "zscore": 0.42472969057853044,
+            "pc_idx": 1
+          },
+          {
+            "layer": 0,
+            "neuron_idx": 575,
+            "zscore": 0.3220046810678056,
+            "pc_idx": 1
+          },
+          {
+            "layer": 0,
+            "neuron_idx": 291,
+            "zscore": 0.46937625425597135,
+            "pc_idx": 1
+          },
+          {
+            "layer": 0,
+            "neuron_idx": 41,
+            "zscore": 0.49726236014299213,
+            "pc_idx": 1
+          },
+          {
+            "layer": 0,
+            "neuron_idx": 633,
+            "zscore": 0.1609147379517556,
+            "pc_idx": 2
+          },
+          {
+            "layer": 0,
+            "neuron_idx": 257,
+            "zscore": 0.5202487319670277,
+            "pc_idx": 4
+          },
+          {
+            "layer": 0,
+            "neuron_idx": 969,
+            "zscore": 0.2627693994362178,
+            "pc_idx": 4
+          },
+          {
+            "layer": 0,
+            "neuron_idx": 747,
+            "zscore": 0.5549706669562257,
+            "pc_idx": 4
+          },
+          {
+            "layer": 0,
+            "neuron_idx": 650,
+            "zscore": 0.3719167882487917,
+            "pc_idx": 6
+          },
+          {
+            "layer": 0,
+            "neuron_idx": 349,
+            "zscore": 0.41488173594813404,
+            "pc_idx": 6
+          },
+          {
+            "layer": 0,
+            "neuron_idx": 888,
+            "zscore": 0.45110147398627765,
+            "pc_idx": 6
+          },
+          {
+            "layer": 1,
+            "neuron_idx": 452,
+            "zscore": 0.3236103169185849,
+            "pc_idx": 1
+          },
+          {
+            "layer": 1,
+            "neuron_idx": 363,
+            "zscore": 0.27154330025872,
+            "pc_idx": 1
+          },
+          {
+            "layer": 1,
+            "neuron_idx": 343,
+            "zscore": 0.4271342247156913,
+            "pc_idx": 1
+          },
+          {
+            "layer": 1,
+            "neuron_idx": 264,
+            "zscore": 0.6834390181356907,
+            "pc_idx": 4
+          },
+          {
+            "layer": 1,
+            "neuron_idx": 417,
+            "zscore": 0.36298729994972856,
+            "pc_idx": 0
+          },
+          {
+            "layer": 2,
+            "neuron_idx": 858,
+            "zscore": 0.6463174396819467,
+            "pc_idx": 3
+          },
+          {
+            "layer": 2,
+            "neuron_idx": 551,
+            "zscore": 0.5566087345509072,
+            "pc_idx": 3
+          },
+          {
+            "layer": 2,
+            "neuron_idx": 847,
+            "zscore": 0.45027130586396946,
+            "pc_idx": 3
+          },
+          {
+            "layer": 2,
+            "neuron_idx": 349,
+            "zscore": 0.16570183113132797,
+            "pc_idx": 3
+          },
+          {
+            "layer": 2,
+            "neuron_idx": 1,
+            "zscore": 0.38814348468000265,
+            "pc_idx": 3
+          },
+          {
+            "layer": 2,
+            "neuron_idx": 1011,
+            "zscore": 0.4978457347532711,
+            "pc_idx": 0
+          },
+          {
+            "layer": 2,
+            "neuron_idx": 357,
+            "zscore": 0.25750046083100187,
+            "pc_idx": 0
+          },
+          {
+            "layer": 2,
+            "neuron_idx": 600,
+            "zscore": 0.28619208221324044,
+            "pc_idx": 0
+          },
+          {
+            "layer": 2,
+            "neuron_idx": 754,
+            "zscore": 0.3418774179596472,
+            "pc_idx": 0
+          },
+          {
+            "layer": 3,
+            "neuron_idx": 321,
+            "zscore": 0.4561412899701527,
+            "pc_idx": 3
+          },
+          {
+            "layer": 3,
+            "neuron_idx": 398,
+            "zscore": 0.7053783473026783,
+            "pc_idx": 0
+          },
+          {
+            "layer": 3,
+            "neuron_idx": 445,
+            "zscore": 0.7020342229567679,
+            "pc_idx": 0
+          },
+          {
+            "layer": 3,
+            "neuron_idx": 513,
+            "zscore": 0.6449271229142762,
+            "pc_idx": 0
+          },
+          {
+            "layer": 3,
+            "neuron_idx": 52,
+            "zscore": 0.48076272394450104,
+            "pc_idx": 0
+          },
+          {
+            "layer": 3,
+            "neuron_idx": 416,
+            "zscore": 0.6026057779342908,
+            "pc_idx": 0
+          },
+          {
+            "layer": 3,
+            "neuron_idx": 892,
+            "zscore": 0.16832611589852495,
+            "pc_idx": 7
+          }
+        ],
+        "Location": [
+          {
+            "layer": 0,
+            "neuron_idx": 860,
+            "zscore": 0.22767807670136794,
+            "pc_idx": 2
+          },
+          {
+            "layer": 0,
+            "neuron_idx": 303,
+            "zscore": 0.8002181391690047,
+            "pc_idx": 2
+          },
+          {
+            "layer": 0,
+            "neuron_idx": 911,
+            "zscore": 0.22472902006383394,
+            "pc_idx": 2
+          },
+          {
+            "layer": 0,
+            "neuron_idx": 292,
+            "zscore": 0.14669655668581635,
+            "pc_idx": 4
+          },
+          {
+            "layer": 1,
+            "neuron_idx": 198,
+            "zscore": 0.16189029198074575,
+            "pc_idx": 4
+          },
+          {
+            "layer": 1,
+            "neuron_idx": 639,
+            "zscore": 0.10039417730393393,
+            "pc_idx": 4
+          },
+          {
+            "layer": 1,
+            "neuron_idx": 945,
+            "zscore": 0.2591675562675781,
+            "pc_idx": 4
+          },
+          {
+            "layer": 1,
+            "neuron_idx": 210,
+            "zscore": 1.0042910320064224,
+            "pc_idx": 5
+          },
+          {
+            "layer": 2,
+            "neuron_idx": 959,
+            "zscore": 0.15169791209517272,
+            "pc_idx": 1
+          },
+          {
+            "layer": 2,
+            "neuron_idx": 963,
+            "zscore": 0.23688964290044606,
+            "pc_idx": 1
+          },
+          {
+            "layer": 2,
+            "neuron_idx": 793,
+            "zscore": 0.16220561302214254,
+            "pc_idx": 1
+          },
+          {
+            "layer": 3,
+            "neuron_idx": 815,
+            "zscore": 0.20058326618567776,
+            "pc_idx": 2
+          },
+          {
+            "layer": 3,
+            "neuron_idx": 737,
+            "zscore": 0.1634845040633452,
+            "pc_idx": 2
+          },
+          {
+            "layer": 3,
+            "neuron_idx": 288,
+            "zscore": 0.058164890078905136,
+            "pc_idx": 7
+          }
+        ],
+        "Time": [
+          {
+            "layer": 0,
+            "neuron_idx": 665,
+            "zscore": 1.7783050564347815,
+            "pc_idx": 2
+          },
+          {
+            "layer": 0,
+            "neuron_idx": 234,
+            "zscore": 1.315942279400635,
+            "pc_idx": 4
+          },
+          {
+            "layer": 1,
+            "neuron_idx": 188,
+            "zscore": 1.1756821873107735,
+            "pc_idx": 1
+          },
+          {
+            "layer": 1,
+            "neuron_idx": 895,
+            "zscore": 1.265605291574319,
+            "pc_idx": 1
+          },
+          {
+            "layer": 1,
+            "neuron_idx": 524,
+            "zscore": 0.947939700533578,
+            "pc_idx": 0
+          },
+          {
+            "layer": 1,
+            "neuron_idx": 461,
+            "zscore": 1.1521837300084041,
+            "pc_idx": 0
+          },
+          {
+            "layer": 1,
+            "neuron_idx": 903,
+            "zscore": 0.4296261131606543,
+            "pc_idx": 0
+          },
+          {
+            "layer": 1,
+            "neuron_idx": 638,
+            "zscore": 0.7101247534094359,
+            "pc_idx": 0
+          },
+          {
+            "layer": 1,
+            "neuron_idx": 817,
+            "zscore": 1.2813977253581241,
+            "pc_idx": 5
+          },
+          {
+            "layer": 1,
+            "neuron_idx": 826,
+            "zscore": 1.379608000927829,
+            "pc_idx": 5
+          },
+          {
+            "layer": 2,
+            "neuron_idx": 169,
+            "zscore": 1.2773374549916203,
+            "pc_idx": 2
+          },
+          {
+            "layer": 2,
+            "neuron_idx": 318,
+            "zscore": 1.7397278145391004,
+            "pc_idx": 2
+          },
+          {
+            "layer": 2,
+            "neuron_idx": 302,
+            "zscore": 1.573963011918326,
+            "pc_idx": 2
+          },
+          {
+            "layer": 2,
+            "neuron_idx": 161,
+            "zscore": 1.565776760978866,
+            "pc_idx": 2
+          },
+          {
+            "layer": 2,
+            "neuron_idx": 467,
+            "zscore": 1.1842936190074087,
+            "pc_idx": 2
+          },
+          {
+            "layer": 2,
+            "neuron_idx": 241,
+            "zscore": 0.5553604898604974,
+            "pc_idx": 0
+          },
+          {
+            "layer": 3,
+            "neuron_idx": 659,
+            "zscore": 1.446269015838721,
+            "pc_idx": 3
+          },
+          {
+            "layer": 3,
+            "neuron_idx": 721,
+            "zscore": 1.1019586416051428,
+            "pc_idx": 3
+          },
+          {
+            "layer": 3,
+            "neuron_idx": 449,
+            "zscore": 1.33623183031673,
+            "pc_idx": 3
+          },
+          {
+            "layer": 3,
+            "neuron_idx": 500,
+            "zscore": 0.5900430488559717,
+            "pc_idx": 7
+          },
+          {
+            "layer": 3,
+            "neuron_idx": 493,
+            "zscore": 0.42521737351222505,
+            "pc_idx": 7
+          }
+        ],
+        "Manner": [
+          {
+            "layer": 0,
+            "neuron_idx": 327,
+            "zscore": 1.7155338439546082,
+            "pc_idx": 6
+          },
+          {
+            "layer": 0,
+            "neuron_idx": 563,
+            "zscore": 0.9829549868999347,
+            "pc_idx": 6
+          },
+          {
+            "layer": 1,
+            "neuron_idx": 593,
+            "zscore": 1.8885541574148388,
+            "pc_idx": 4
+          },
+          {
+            "layer": 1,
+            "neuron_idx": 739,
+            "zscore": 2.2542186196835945,
+            "pc_idx": 5
+          },
+          {
+            "layer": 1,
+            "neuron_idx": 856,
+            "zscore": 1.1870719988772702,
+            "pc_idx": 5
+          },
+          {
+            "layer": 3,
+            "neuron_idx": 86,
+            "zscore": 0.46370782232010077,
+            "pc_idx": 2
+          },
+          {
+            "layer": 3,
+            "neuron_idx": 661,
+            "zscore": 0.8607821927517595,
+            "pc_idx": 7
+          }
+        ]
+      },
+      "arm": "retrain",
+      "persistent": true,
+      "lr": 2e-05,
+      "batch_size": 48,
+      "per_seed": [
+        {
+          "seed": 42,
+          "protocol": "paper_pca_p0001_top5_cap20_train_devsplit_persistent_lesion_context_mask",
+          "arm": "retrain",
+          "device": "cuda",
+          "precision": "bf16-autocast",
+          "lr": 2e-05,
+          "baseline_fit": {
+            "epochs_run": 17,
+            "best_epoch": 9,
+            "best_dev_loss": 1.816123047045299,
+            "seconds_per_epoch": 1.7680571219500374
+          },
+          "role_fits": {
+            "Agent": {
+              "epochs_run": 18,
+              "best_epoch": 10,
+              "best_dev_loss": 1.7940198991979872,
+              "seconds_per_epoch": 1.8178081115086873
+            },
+            "Location": {
+              "epochs_run": 18,
+              "best_epoch": 10,
+              "best_dev_loss": 1.8591510483196803,
+              "seconds_per_epoch": 1.8239555358886719
+            },
+            "Time": {
+              "epochs_run": 19,
+              "best_epoch": 11,
+              "best_dev_loss": 1.8162059017590113,
+              "seconds_per_epoch": 1.8117082369954962
+            },
+            "Manner": {
+              "epochs_run": 19,
+              "best_epoch": 11,
+              "best_dev_loss": 1.8191134163311549,
+              "seconds_per_epoch": 1.7715788013056706
+            }
+          },
+          "ablation": {
+            "Agent": {
+              "n_neurons": 33,
+              "baseline": 0.5118364995580889,
+              "ablated": 0.5046878288609814,
+              "delta": -0.007148670697107451,
+              "overall_baseline": 0.47147193108954716,
+              "overall_ablated": 0.48305356030230673,
+              "overall_delta": 0.01158162921275957
+            },
+            "Location": {
+              "n_neurons": 14,
+              "baseline": 0.5656436669682118,
+              "ablated": 0.5978776751590273,
+              "delta": 0.032234008190815566,
+              "overall_baseline": 0.47147193108954716,
+              "overall_ablated": 0.4710137852344044,
+              "overall_delta": -0.0004581458551427553
+            },
+            "Time": {
+              "n_neurons": 21,
+              "baseline": 0.5798646581776924,
+              "ablated": 0.5904828596601001,
+              "delta": 0.010618201482407663,
+              "overall_baseline": 0.47147193108954716,
+              "overall_ablated": 0.4873159181887233,
+              "overall_delta": 0.015843987099176116
+            },
+            "Manner": {
+              "n_neurons": 7,
+              "baseline": 0.46870436858606085,
+              "ablated": 0.46176469514836205,
+              "delta": -0.006939673437698801,
+              "overall_baseline": 0.47147193108954716,
+              "overall_ablated": 0.4744083321806717,
+              "overall_delta": 0.0029364010911245297
+            }
+          },
+          "random_control": {
+            "Agent": {
+              "n_neurons": 33,
+              "baseline": 0.5118364995580889,
+              "ablated": 0.5197637504546576,
+              "delta": 0.00792725089656876,
+              "overall_baseline": 0.47147193108954716,
+              "overall_ablated": 0.4770927502930375,
+              "overall_delta": 0.005620819203490335
+            },
+            "Location": {
+              "n_neurons": 14,
+              "baseline": 0.5656436669682118,
+              "ablated": 0.5541512157488543,
+              "delta": -0.011492451219357491,
+              "overall_baseline": 0.47147193108954716,
+              "overall_ablated": 0.465792189583351,
+              "overall_delta": -0.0056797415061961565
+            },
+            "Time": {
+              "n_neurons": 21,
+              "baseline": 0.5798646581776924,
+              "ablated": 0.5707815211075736,
+              "delta": -0.009083137070118763,
+              "overall_baseline": 0.47147193108954716,
+              "overall_ablated": 0.47057698699935524,
+              "overall_delta": -0.0008949440901919181
+            },
+            "Manner": {
+              "n_neurons": 7,
+              "baseline": 0.46870436858606085,
+              "ablated": 0.5140644692473312,
+              "delta": 0.04536010066127033,
+              "overall_baseline": 0.47147193108954716,
+              "overall_ablated": 0.47157846055223956,
+              "overall_delta": 0.00010652946269240626
+            }
+          },
+          "gpu": "NVIDIA A10"
+        },
+        {
+          "seed": 1042,
+          "protocol": "paper_pca_p0001_top5_cap20_train_devsplit_persistent_lesion_context_mask",
+          "arm": "retrain",
+          "device": "cuda",
+          "precision": "bf16-autocast",
+          "lr": 2e-05,
+          "baseline_fit": {
+            "epochs_run": 16,
+            "best_epoch": 8,
+            "best_dev_loss": 1.7828233071735926,
+            "seconds_per_epoch": 1.7096322774887085
+          },
+          "role_fits": {
+            "Agent": {
+              "epochs_run": 16,
+              "best_epoch": 8,
+              "best_dev_loss": 1.8176933526992798,
+              "seconds_per_epoch": 1.7249905169010162
+            },
+            "Location": {
+              "epochs_run": 18,
+              "best_epoch": 10,
+              "best_dev_loss": 1.7876709955079215,
+              "seconds_per_epoch": 1.728121452861362
+            },
+            "Time": {
+              "epochs_run": 18,
+              "best_epoch": 10,
+              "best_dev_loss": 1.8013860200132643,
+              "seconds_per_epoch": 1.7230242490768433
+            },
+            "Manner": {
+              "epochs_run": 19,
+              "best_epoch": 11,
+              "best_dev_loss": 1.7945456291948045,
+              "seconds_per_epoch": 1.7152974982010691
+            }
+          },
+          "ablation": {
+            "Agent": {
+              "n_neurons": 33,
+              "baseline": 0.5073172750233974,
+              "ablated": 0.5193791824211379,
+              "delta": 0.01206190739774049,
+              "overall_baseline": 0.4736178397498981,
+              "overall_ablated": 0.4779628296532958,
+              "overall_delta": 0.004344989903397711
+            },
+            "Location": {
+              "n_neurons": 14,
+              "baseline": 0.5713894505086082,
+              "ablated": 0.5456061451486307,
+              "delta": -0.025783305359977526,
+              "overall_baseline": 0.4736178397498981,
+              "overall_ablated": 0.48175369828256603,
+              "overall_delta": 0.008135858532667961
+            },
+            "Time": {
+              "n_neurons": 21,
+              "baseline": 0.6100860721340239,
+              "ablated": 0.5958671515662447,
+              "delta": -0.01421892056777918,
+              "overall_baseline": 0.4736178397498981,
+              "overall_ablated": 0.4900766696110371,
+              "overall_delta": 0.016458829861139
+            },
+            "Manner": {
+              "n_neurons": 7,
+              "baseline": 0.3700303053375193,
+              "ablated": 0.37971008364001124,
+              "delta": 0.009679778302491948,
+              "overall_baseline": 0.4736178397498981,
+              "overall_ablated": 0.47796930656931863,
+              "overall_delta": 0.0043514668194205575
+            }
+          },
+          "random_control": {
+            "Agent": {
+              "n_neurons": 33,
+              "baseline": 0.5073172750233974,
+              "ablated": 0.5062949115641422,
+              "delta": -0.0010223634592552155,
+              "overall_baseline": 0.4736178397498981,
+              "overall_ablated": 0.4720839251666373,
+              "overall_delta": -0.001533914583260798
+            },
+            "Location": {
+              "n_neurons": 14,
+              "baseline": 0.5713894505086082,
+              "ablated": 0.5556522465361102,
+              "delta": -0.015737203972498004,
+              "overall_baseline": 0.4736178397498981,
+              "overall_ablated": 0.4719301614920001,
+              "overall_delta": -0.001687678257897951
+            },
+            "Time": {
+              "n_neurons": 21,
+              "baseline": 0.6100860721340239,
+              "ablated": 0.5975123934694749,
+              "delta": -0.012573678664548948,
+              "overall_baseline": 0.4736178397498981,
+              "overall_ablated": 0.46847467474589816,
+              "overall_delta": -0.005143165003999917
+            },
+            "Manner": {
+              "n_neurons": 7,
+              "baseline": 0.3700303053375193,
+              "ablated": 0.3784276235563475,
+              "delta": 0.00839731821882822,
+              "overall_baseline": 0.4736178397498981,
+              "overall_ablated": 0.4721335655806647,
+              "overall_delta": -0.0014842741692333572
+            }
+          },
+          "gpu": "NVIDIA A10"
+        },
+        {
+          "seed": 2042,
+          "protocol": "paper_pca_p0001_top5_cap20_train_devsplit_persistent_lesion_context_mask",
+          "arm": "retrain",
+          "device": "cuda",
+          "precision": "bf16-autocast",
+          "lr": 2e-05,
+          "baseline_fit": {
+            "epochs_run": 18,
+            "best_epoch": 10,
+            "best_dev_loss": 1.8734606419290816,
+            "seconds_per_epoch": 1.676010741127862
+          },
+          "role_fits": {
+            "Agent": {
+              "epochs_run": 17,
+              "best_epoch": 9,
+              "best_dev_loss": 1.8865638971328735,
+              "seconds_per_epoch": 1.7231914155623491
+            },
+            "Location": {
+              "epochs_run": 18,
+              "best_epoch": 10,
+              "best_dev_loss": 1.8661509922572546,
+              "seconds_per_epoch": 1.7168384260601468
+            },
+            "Time": {
+              "epochs_run": 18,
+              "best_epoch": 10,
+              "best_dev_loss": 1.869773370879037,
+              "seconds_per_epoch": 1.7204809453752306
+            },
+            "Manner": {
+              "epochs_run": 18,
+              "best_epoch": 10,
+              "best_dev_loss": 1.8674406579562597,
+              "seconds_per_epoch": 1.725360631942749
+            }
+          },
+          "ablation": {
+            "Agent": {
+              "n_neurons": 33,
+              "baseline": 0.5357770222725156,
+              "ablated": 0.5184443454915015,
+              "delta": -0.017332676781014023,
+              "overall_baseline": 0.4913383686015313,
+              "overall_ablated": 0.4708528766117562,
+              "overall_delta": -0.020485491989775118
+            },
+            "Location": {
+              "n_neurons": 14,
+              "baseline": 0.5443429965014387,
+              "ablated": 0.5341234360451973,
+              "delta": -0.010219560456241394,
+              "overall_baseline": 0.4913383686015313,
+              "overall_ablated": 0.4930077171265466,
+              "overall_delta": 0.001669348525015324
+            },
+            "Time": {
+              "n_neurons": 21,
+              "baseline": 0.6155066471190233,
+              "ablated": 0.5996983419363907,
+              "delta": -0.015808305182632543,
+              "overall_baseline": 0.4913383686015313,
+              "overall_ablated": 0.48113798373482686,
+              "overall_delta": -0.010200384866704437
+            },
+            "Manner": {
+              "n_neurons": 7,
+              "baseline": 0.4594445766429169,
+              "ablated": 0.3868993623791814,
+              "delta": -0.0725452142637355,
+              "overall_baseline": 0.4913383686015313,
+              "overall_ablated": 0.48607844093839525,
+              "overall_delta": -0.005259927663136044
+            }
+          },
+          "random_control": {
+            "Agent": {
+              "n_neurons": 33,
+              "baseline": 0.5357770222725156,
+              "ablated": 0.5273395822802714,
+              "delta": -0.008437439992244111,
+              "overall_baseline": 0.4913383686015313,
+              "overall_ablated": 0.4856410509503165,
+              "overall_delta": -0.005697317651214784
+            },
+            "Location": {
+              "n_neurons": 14,
+              "baseline": 0.5443429965014387,
+              "ablated": 0.5541859083604795,
+              "delta": 0.009842911859040848,
+              "overall_baseline": 0.4913383686015313,
+              "overall_ablated": 0.48809699257199113,
+              "overall_delta": -0.003241376029540166
+            },
+            "Time": {
+              "n_neurons": 21,
+              "baseline": 0.6155066471190233,
+              "ablated": 0.6074009457273412,
+              "delta": -0.008105701391682096,
+              "overall_baseline": 0.4913383686015313,
+              "overall_ablated": 0.48564910226477465,
+              "overall_delta": -0.005689266336756649
+            },
+            "Manner": {
+              "n_neurons": 7,
+              "baseline": 0.4594445766429169,
+              "ablated": 0.46551733647514293,
+              "delta": 0.006072759832226049,
+              "overall_baseline": 0.4913383686015313,
+              "overall_ablated": 0.49339439666142887,
+              "overall_delta": 0.0020560280598975744
+            }
+          },
+          "gpu": "NVIDIA A10"
+        },
+        {
+          "seed": 3042,
+          "protocol": "paper_pca_p0001_top5_cap20_train_devsplit_persistent_lesion_context_mask",
+          "arm": "retrain",
+          "device": "cuda",
+          "precision": "bf16-autocast",
+          "lr": 2e-05,
+          "baseline_fit": {
+            "epochs_run": 18,
+            "best_epoch": 10,
+            "best_dev_loss": 1.8157554439135961,
+            "seconds_per_epoch": 1.6650869846343994
+          },
+          "role_fits": {
+            "Agent": {
+              "epochs_run": 18,
+              "best_epoch": 10,
+              "best_dev_loss": 1.8407355546951294,
+              "seconds_per_epoch": 1.740522517098321
+            },
+            "Location": {
+              "epochs_run": 19,
+              "best_epoch": 11,
+              "best_dev_loss": 1.8539529698235648,
+              "seconds_per_epoch": 1.753519986805163
+            },
+            "Time": {
+              "epochs_run": 18,
+              "best_epoch": 10,
+              "best_dev_loss": 1.8475810885429382,
+              "seconds_per_epoch": 1.728016972541809
+            },
+            "Manner": {
+              "epochs_run": 18,
+              "best_epoch": 10,
+              "best_dev_loss": 1.829765498638153,
+              "seconds_per_epoch": 1.7202809121873643
+            }
+          },
+          "ablation": {
+            "Agent": {
+              "n_neurons": 33,
+              "baseline": 0.5396827205582497,
+              "ablated": 0.5653852822611808,
+              "delta": 0.02570256170293106,
+              "overall_baseline": 0.4789557764364744,
+              "overall_ablated": 0.49318650128224656,
+              "overall_delta": 0.014230724845772147
+            },
+            "Location": {
+              "n_neurons": 14,
+              "baseline": 0.5502134121452618,
+              "ablated": 0.5619350567356223,
+              "delta": 0.011721644590360514,
+              "overall_baseline": 0.4789557764364744,
+              "overall_ablated": 0.4843437975361356,
+              "overall_delta": 0.005388021099661189
+            },
+            "Time": {
+              "n_neurons": 21,
+              "baseline": 0.601147940827596,
+              "ablated": 0.5921689276638451,
+              "delta": -0.008979013163750937,
+              "overall_baseline": 0.4789557764364744,
+              "overall_ablated": 0.4726069165975597,
+              "overall_delta": -0.0063488598389147
+            },
+            "Manner": {
+              "n_neurons": 7,
+              "baseline": 0.5465516121122799,
+              "ablated": 0.4668878386207001,
+              "delta": -0.07966377349157977,
+              "overall_baseline": 0.4789557764364744,
+              "overall_ablated": 0.4742744570118165,
+              "overall_delta": -0.004681319424657937
+            }
+          },
+          "random_control": {
+            "Agent": {
+              "n_neurons": 33,
+              "baseline": 0.5396827205582497,
+              "ablated": 0.5505254350402635,
+              "delta": 0.010842714482013793,
+              "overall_baseline": 0.4789557764364744,
+              "overall_ablated": 0.48002439692411336,
+              "overall_delta": 0.0010686204876389493
+            },
+            "Location": {
+              "n_neurons": 14,
+              "baseline": 0.5502134121452618,
+              "ablated": 0.5414542579266214,
+              "delta": -0.008759154218640375,
+              "overall_baseline": 0.4789557764364744,
+              "overall_ablated": 0.4821130427687775,
+              "overall_delta": 0.003157266332303066
+            },
+            "Time": {
+              "n_neurons": 21,
+              "baseline": 0.601147940827596,
+              "ablated": 0.6099317169596288,
+              "delta": 0.008783776132032739,
+              "overall_baseline": 0.4789557764364744,
+              "overall_ablated": 0.4866806477922333,
+              "overall_delta": 0.007724871355758889
+            },
+            "Manner": {
+              "n_neurons": 7,
+              "baseline": 0.5465516121122799,
+              "ablated": 0.5250826855586076,
+              "delta": -0.021468926553672274,
+              "overall_baseline": 0.4789557764364744,
+              "overall_ablated": 0.48123265533580306,
+              "overall_delta": 0.0022768788993286493
+            }
+          },
+          "gpu": "NVIDIA A10"
+        },
+        {
+          "seed": 4042,
+          "protocol": "paper_pca_p0001_top5_cap20_train_devsplit_persistent_lesion_context_mask",
+          "arm": "retrain",
+          "device": "cuda",
+          "precision": "bf16-autocast",
+          "lr": 2e-05,
+          "baseline_fit": {
+            "epochs_run": 18,
+            "best_epoch": 10,
+            "best_dev_loss": 1.8799269454819816,
+            "seconds_per_epoch": 1.745010879304674
+          },
+          "role_fits": {
+            "Agent": {
+              "epochs_run": 18,
+              "best_epoch": 10,
+              "best_dev_loss": 1.8574300067765372,
+              "seconds_per_epoch": 1.8396030134624906
+            },
+            "Location": {
+              "epochs_run": 18,
+              "best_epoch": 10,
+              "best_dev_loss": 1.843569508620671,
+              "seconds_per_epoch": 1.8231759203804865
+            },
+            "Time": {
+              "epochs_run": 18,
+              "best_epoch": 10,
+              "best_dev_loss": 1.878125182219914,
+              "seconds_per_epoch": 1.8322872983084784
+            },
+            "Manner": {
+              "epochs_run": 18,
+              "best_epoch": 10,
+              "best_dev_loss": 1.8648108839988708,
+              "seconds_per_epoch": 1.8191376129786174
+            }
+          },
+          "ablation": {
+            "Agent": {
+              "n_neurons": 33,
+              "baseline": 0.5266770987324729,
+              "ablated": 0.4965307223979528,
+              "delta": -0.03014637633452011,
+              "overall_baseline": 0.4570579815021173,
+              "overall_ablated": 0.4608194882191036,
+              "overall_delta": 0.003761506716986329
+            },
+            "Location": {
+              "n_neurons": 14,
+              "baseline": 0.4953039039538787,
+              "ablated": 0.5243231436515944,
+              "delta": 0.029019239697715693,
+              "overall_baseline": 0.4570579815021173,
+              "overall_ablated": 0.48477626580972777,
+              "overall_delta": 0.027718284307610475
+            },
+            "Time": {
+              "n_neurons": 21,
+              "baseline": 0.5872486240301046,
+              "ablated": 0.5816923376788106,
+              "delta": -0.005556286351294015,
+              "overall_baseline": 0.4570579815021173,
+              "overall_ablated": 0.46123129535309954,
+              "overall_delta": 0.004173313850982241
+            },
+            "Manner": {
+              "n_neurons": 7,
+              "baseline": 0.46694573820662183,
+              "ablated": 0.4030922979993164,
+              "delta": -0.06385344020730543,
+              "overall_baseline": 0.4570579815021173,
+              "overall_ablated": 0.4571693677179607,
+              "overall_delta": 0.00011138621584338981
+            }
+          },
+          "random_control": {
+            "Agent": {
+              "n_neurons": 33,
+              "baseline": 0.5266770987324729,
+              "ablated": 0.5217330540370655,
+              "delta": -0.004944044695407435,
+              "overall_baseline": 0.4570579815021173,
+              "overall_ablated": 0.45876088631374895,
+              "overall_delta": 0.0017029048116316559
+            },
+            "Location": {
+              "n_neurons": 14,
+              "baseline": 0.4953039039538787,
+              "ablated": 0.49160717732934456,
+              "delta": -0.00369672662453413,
+              "overall_baseline": 0.4570579815021173,
+              "overall_ablated": 0.4561925314992169,
+              "overall_delta": -0.000865450002900392
+            },
+            "Time": {
+              "n_neurons": 21,
+              "baseline": 0.5872486240301046,
+              "ablated": 0.5987937316953214,
+              "delta": 0.01154510766521677,
+              "overall_baseline": 0.4570579815021173,
+              "overall_ablated": 0.46075299527016017,
+              "overall_delta": 0.0036950137680428763
+            },
+            "Manner": {
+              "n_neurons": 7,
+              "baseline": 0.46694573820662183,
+              "ablated": 0.44004191713248914,
+              "delta": -0.026903821074132694,
+              "overall_baseline": 0.4570579815021173,
+              "overall_ablated": 0.4599659816405697,
+              "overall_delta": 0.0029080001384523824
+            }
+          },
+          "gpu": "NVIDIA A10"
+        }
+      ]
+    },
+    "Base": {
+      "label": "Base",
+      "name": "base",
+      "n_components": 10,
+      "dev_fraction": 0.1,
+      "n_train": 5563,
+      "n_dev": 634,
+      "n_val": 2108,
+      "n_neurons": {
+        "Agent": 62,
+        "Location": 7,
+        "Time": 27,
+        "Manner": 10
+      },
+      "neurons": {
+        "Agent": [
+          {
+            "layer": 0,
+            "neuron_idx": 1708,
+            "zscore": 0.24082596807512396,
+            "pc_idx": 4
+          },
+          {
+            "layer": 0,
+            "neuron_idx": 1153,
+            "zscore": 0.2330132750528307,
+            "pc_idx": 4
+          },
+          {
+            "layer": 0,
+            "neuron_idx": 1290,
+            "zscore": 0.0985417963645056,
+            "pc_idx": 4
+          },
+          {
+            "layer": 0,
+            "neuron_idx": 1509,
+            "zscore": 0.36164154310354446,
+            "pc_idx": 5
+          },
+          {
+            "layer": 0,
+            "neuron_idx": 213,
+            "zscore": 0.27675652469428935,
+            "pc_idx": 5
+          },
+          {
+            "layer": 0,
+            "neuron_idx": 1855,
+            "zscore": 0.2080729429083019,
+            "pc_idx": 5
+          },
+          {
+            "layer": 0,
+            "neuron_idx": 1658,
+            "zscore": 0.24776221261972584,
+            "pc_idx": 7
+          },
+          {
+            "layer": 0,
+            "neuron_idx": 2024,
+            "zscore": 0.1358160691175689,
+            "pc_idx": 7
+          },
+          {
+            "layer": 0,
+            "neuron_idx": 856,
+            "zscore": 0.24051914012872813,
+            "pc_idx": 7
+          },
+          {
+            "layer": 0,
+            "neuron_idx": 1442,
+            "zscore": 0.3487650416093555,
+            "pc_idx": 7
+          },
+          {
+            "layer": 1,
+            "neuron_idx": 973,
+            "zscore": 0.13943153900673472,
+            "pc_idx": 1
+          },
+          {
+            "layer": 1,
+            "neuron_idx": 978,
+            "zscore": 0.14222453530394885,
+            "pc_idx": 1
+          },
+          {
+            "layer": 1,
+            "neuron_idx": 259,
+            "zscore": 0.367047919194327,
+            "pc_idx": 1
+          },
+          {
+            "layer": 1,
+            "neuron_idx": 319,
+            "zscore": 0.09123149278668642,
+            "pc_idx": 1
+          },
+          {
+            "layer": 1,
+            "neuron_idx": 1890,
+            "zscore": 0.305977414540006,
+            "pc_idx": 5
+          },
+          {
+            "layer": 1,
+            "neuron_idx": 87,
+            "zscore": 0.6220065338144545,
+            "pc_idx": 5
+          },
+          {
+            "layer": 1,
+            "neuron_idx": 61,
+            "zscore": 0.1505495583668287,
+            "pc_idx": 6
+          },
+          {
+            "layer": 1,
+            "neuron_idx": 873,
+            "zscore": 0.16039241379044059,
+            "pc_idx": 6
+          },
+          {
+            "layer": 2,
+            "neuron_idx": 430,
+            "zscore": 0.15216413746793955,
+            "pc_idx": 1
+          },
+          {
+            "layer": 2,
+            "neuron_idx": 742,
+            "zscore": 0.4657976220105597,
+            "pc_idx": 4
+          },
+          {
+            "layer": 2,
+            "neuron_idx": 489,
+            "zscore": 0.38155437734642544,
+            "pc_idx": 4
+          },
+          {
+            "layer": 2,
+            "neuron_idx": 1822,
+            "zscore": 0.11965941600445526,
+            "pc_idx": 4
+          },
+          {
+            "layer": 2,
+            "neuron_idx": 74,
+            "zscore": 0.1701733147702183,
+            "pc_idx": 5
+          },
+          {
+            "layer": 2,
+            "neuron_idx": 61,
+            "zscore": 0.20901785233699158,
+            "pc_idx": 5
+          },
+          {
+            "layer": 3,
+            "neuron_idx": 1786,
+            "zscore": 0.6935391232517282,
+            "pc_idx": 2
+          },
+          {
+            "layer": 3,
+            "neuron_idx": 103,
+            "zscore": 0.4607488585712718,
+            "pc_idx": 3
+          },
+          {
+            "layer": 3,
+            "neuron_idx": 837,
+            "zscore": 0.5043032003718615,
+            "pc_idx": 3
+          },
+          {
+            "layer": 3,
+            "neuron_idx": 276,
+            "zscore": 0.26044054850691617,
+            "pc_idx": 3
+          },
+          {
+            "layer": 3,
+            "neuron_idx": 1968,
+            "zscore": 0.5009024763013975,
+            "pc_idx": 3
+          },
+          {
+            "layer": 3,
+            "neuron_idx": 1407,
+            "zscore": 0.3305958828286474,
+            "pc_idx": 0
+          },
+          {
+            "layer": 3,
+            "neuron_idx": 1261,
+            "zscore": 0.35430753190948855,
+            "pc_idx": 0
+          },
+          {
+            "layer": 3,
+            "neuron_idx": 933,
+            "zscore": 0.345229980113482,
+            "pc_idx": 0
+          },
+          {
+            "layer": 3,
+            "neuron_idx": 1647,
+            "zscore": 0.3006232549043547,
+            "pc_idx": 0
+          },
+          {
+            "layer": 3,
+            "neuron_idx": 904,
+            "zscore": 0.5674010750430276,
+            "pc_idx": 0
+          },
+          {
+            "layer": 3,
+            "neuron_idx": 710,
+            "zscore": 0.10321418542065623,
+            "pc_idx": 5
+          },
+          {
+            "layer": 3,
+            "neuron_idx": 861,
+            "zscore": 0.3040488187204329,
+            "pc_idx": 5
+          },
+          {
+            "layer": 3,
+            "neuron_idx": 691,
+            "zscore": 0.5199098791642772,
+            "pc_idx": 5
+          },
+          {
+            "layer": 4,
+            "neuron_idx": 1109,
+            "zscore": 0.11904489622746876,
+            "pc_idx": 3
+          },
+          {
+            "layer": 4,
+            "neuron_idx": 1542,
+            "zscore": 0.34721219535096026,
+            "pc_idx": 3
+          },
+          {
+            "layer": 4,
+            "neuron_idx": 171,
+            "zscore": 0.6618262875045108,
+            "pc_idx": 2
+          },
+          {
+            "layer": 4,
+            "neuron_idx": 689,
+            "zscore": 0.39594362521147364,
+            "pc_idx": 0
+          },
+          {
+            "layer": 4,
+            "neuron_idx": 436,
+            "zscore": 0.3058252428168658,
+            "pc_idx": 0
+          },
+          {
+            "layer": 4,
+            "neuron_idx": 1997,
+            "zscore": 0.5156232524182025,
+            "pc_idx": 0
+          },
+          {
+            "layer": 4,
+            "neuron_idx": 1531,
+            "zscore": 0.4878360300437295,
+            "pc_idx": 0
+          },
+          {
+            "layer": 4,
+            "neuron_idx": 1364,
+            "zscore": 0.2684665099959561,
+            "pc_idx": 0
+          },
+          {
+            "layer": 4,
+            "neuron_idx": 414,
+            "zscore": 0.6482892642385603,
+            "pc_idx": 1
+          },
+          {
+            "layer": 4,
+            "neuron_idx": 1388,
+            "zscore": 0.27471023192111377,
+            "pc_idx": 1
+          },
+          {
+            "layer": 4,
+            "neuron_idx": 669,
+            "zscore": 0.26257551283639224,
+            "pc_idx": 1
+          },
+          {
+            "layer": 4,
+            "neuron_idx": 699,
+            "zscore": 0.48077396805218076,
+            "pc_idx": 1
+          },
+          {
+            "layer": 4,
+            "neuron_idx": 1778,
+            "zscore": 0.5607803463635977,
+            "pc_idx": 1
+          },
+          {
+            "layer": 5,
+            "neuron_idx": 1634,
+            "zscore": 0.4666756432753309,
+            "pc_idx": 0
+          },
+          {
+            "layer": 5,
+            "neuron_idx": 404,
+            "zscore": 0.35220090947568955,
+            "pc_idx": 0
+          },
+          {
+            "layer": 5,
+            "neuron_idx": 315,
+            "zscore": 0.6497267510289944,
+            "pc_idx": 0
+          },
+          {
+            "layer": 5,
+            "neuron_idx": 1632,
+            "zscore": 0.6029310075965343,
+            "pc_idx": 0
+          },
+          {
+            "layer": 5,
+            "neuron_idx": 1998,
+            "zscore": 0.7336621410163041,
+            "pc_idx": 0
+          },
+          {
+            "layer": 5,
+            "neuron_idx": 1643,
+            "zscore": 0.47316934216807865,
+            "pc_idx": 2
+          },
+          {
+            "layer": 5,
+            "neuron_idx": 1160,
+            "zscore": 0.23225706006072838,
+            "pc_idx": 2
+          },
+          {
+            "layer": 5,
+            "neuron_idx": 913,
+            "zscore": 0.4076143874672516,
+            "pc_idx": 8
+          },
+          {
+            "layer": 5,
+            "neuron_idx": 2002,
+            "zscore": 0.20384636410508555,
+            "pc_idx": 4
+          },
+          {
+            "layer": 5,
+            "neuron_idx": 1342,
+            "zscore": 0.3919675899467569,
+            "pc_idx": 4
+          },
+          {
+            "layer": 5,
+            "neuron_idx": 759,
+            "zscore": 0.2525684901516146,
+            "pc_idx": 4
+          },
+          {
+            "layer": 5,
+            "neuron_idx": 1219,
+            "zscore": 0.4688188233954821,
+            "pc_idx": 4
+          }
+        ],
+        "Location": [
+          {
+            "layer": 0,
+            "neuron_idx": 444,
+            "zscore": 0.15138044822227714,
+            "pc_idx": 4
+          },
+          {
+            "layer": 0,
+            "neuron_idx": 1630,
+            "zscore": 0.9677193547950538,
+            "pc_idx": 6
+          },
+          {
+            "layer": 0,
+            "neuron_idx": 2002,
+            "zscore": 0.918861897807891,
+            "pc_idx": 5
+          },
+          {
+            "layer": 1,
+            "neuron_idx": 925,
+            "zscore": 0.10303202207212923,
+            "pc_idx": 2
+          },
+          {
+            "layer": 1,
+            "neuron_idx": 634,
+            "zscore": 0.9791691313652487,
+            "pc_idx": 2
+          },
+          {
+            "layer": 2,
+            "neuron_idx": 964,
+            "zscore": 0.9492868005553282,
+            "pc_idx": 1
+          },
+          {
+            "layer": 2,
+            "neuron_idx": 1481,
+            "zscore": 0.1354061115228949,
+            "pc_idx": 4
+          }
+        ],
+        "Time": [
+          {
+            "layer": 0,
+            "neuron_idx": 647,
+            "zscore": 1.3395039973895289,
+            "pc_idx": 6
+          },
+          {
+            "layer": 0,
+            "neuron_idx": 1353,
+            "zscore": 0.9955866891870626,
+            "pc_idx": 6
+          },
+          {
+            "layer": 1,
+            "neuron_idx": 1193,
+            "zscore": 1.3773432771064282,
+            "pc_idx": 2
+          },
+          {
+            "layer": 1,
+            "neuron_idx": 305,
+            "zscore": 1.5892448091430047,
+            "pc_idx": 2
+          },
+          {
+            "layer": 1,
+            "neuron_idx": 594,
+            "zscore": 1.3203639196962231,
+            "pc_idx": 2
+          },
+          {
+            "layer": 1,
+            "neuron_idx": 1326,
+            "zscore": 0.7449361375827708,
+            "pc_idx": 6
+          },
+          {
+            "layer": 2,
+            "neuron_idx": 2006,
+            "zscore": 1.6341702207794007,
+            "pc_idx": 1
+          },
+          {
+            "layer": 2,
+            "neuron_idx": 1514,
+            "zscore": 1.3268274070228048,
+            "pc_idx": 1
+          },
+          {
+            "layer": 2,
+            "neuron_idx": 1741,
+            "zscore": 1.3691651753930845,
+            "pc_idx": 1
+          },
+          {
+            "layer": 2,
+            "neuron_idx": 1547,
+            "zscore": 1.0340958724936347,
+            "pc_idx": 3
+          },
+          {
+            "layer": 2,
+            "neuron_idx": 2008,
+            "zscore": 0.5346998592441438,
+            "pc_idx": 3
+          },
+          {
+            "layer": 3,
+            "neuron_idx": 1596,
+            "zscore": 1.0729797665249037,
+            "pc_idx": 2
+          },
+          {
+            "layer": 3,
+            "neuron_idx": 1549,
+            "zscore": 0.9250691875446828,
+            "pc_idx": 2
+          },
+          {
+            "layer": 3,
+            "neuron_idx": 28,
+            "zscore": 1.0550002856491785,
+            "pc_idx": 2
+          },
+          {
+            "layer": 3,
+            "neuron_idx": 263,
+            "zscore": 1.526670166209793,
+            "pc_idx": 2
+          },
+          {
+            "layer": 3,
+            "neuron_idx": 1481,
+            "zscore": 0.2952061616591502,
+            "pc_idx": 5
+          },
+          {
+            "layer": 4,
+            "neuron_idx": 1175,
+            "zscore": 1.3111382324719354,
+            "pc_idx": 3
+          },
+          {
+            "layer": 4,
+            "neuron_idx": 1900,
+            "zscore": 1.2453055195430518,
+            "pc_idx": 3
+          },
+          {
+            "layer": 4,
+            "neuron_idx": 2004,
+            "zscore": 1.2052409283216274,
+            "pc_idx": 3
+          },
+          {
+            "layer": 4,
+            "neuron_idx": 840,
+            "zscore": 0.5173752824094221,
+            "pc_idx": 2
+          },
+          {
+            "layer": 4,
+            "neuron_idx": 1142,
+            "zscore": 0.7682492293453572,
+            "pc_idx": 2
+          },
+          {
+            "layer": 4,
+            "neuron_idx": 675,
+            "zscore": 0.35726196520389814,
+            "pc_idx": 2
+          },
+          {
+            "layer": 5,
+            "neuron_idx": 1016,
+            "zscore": 0.47482950529852447,
+            "pc_idx": 2
+          },
+          {
+            "layer": 5,
+            "neuron_idx": 677,
+            "zscore": 0.11088468010279653,
+            "pc_idx": 2
+          },
+          {
+            "layer": 5,
+            "neuron_idx": 344,
+            "zscore": 1.7159873085822193,
+            "pc_idx": 8
+          },
+          {
+            "layer": 5,
+            "neuron_idx": 1300,
+            "zscore": 0.9775825109014504,
+            "pc_idx": 8
+          },
+          {
+            "layer": 5,
+            "neuron_idx": 1896,
+            "zscore": 1.1691917937924095,
+            "pc_idx": 8
+          }
+        ],
+        "Manner": [
+          {
+            "layer": 0,
+            "neuron_idx": 450,
+            "zscore": 2.1836247613679745,
+            "pc_idx": 4
+          },
+          {
+            "layer": 0,
+            "neuron_idx": 536,
+            "zscore": 0.927820768207858,
+            "pc_idx": 6
+          },
+          {
+            "layer": 0,
+            "neuron_idx": 1799,
+            "zscore": 1.1441504099299329,
+            "pc_idx": 6
+          },
+          {
+            "layer": 1,
+            "neuron_idx": 125,
+            "zscore": 2.594190244094845,
+            "pc_idx": 6
+          },
+          {
+            "layer": 2,
+            "neuron_idx": 1010,
+            "zscore": 0.622257926741558,
+            "pc_idx": 3
+          },
+          {
+            "layer": 2,
+            "neuron_idx": 887,
+            "zscore": 2.089084383144501,
+            "pc_idx": 4
+          },
+          {
+            "layer": 2,
+            "neuron_idx": 471,
+            "zscore": 2.359376135029645,
+            "pc_idx": 5
+          },
+          {
+            "layer": 2,
+            "neuron_idx": 1195,
+            "zscore": 0.2730387947037713,
+            "pc_idx": 5
+          },
+          {
+            "layer": 2,
+            "neuron_idx": 135,
+            "zscore": 1.6054524822170435,
+            "pc_idx": 5
+          },
+          {
+            "layer": 4,
+            "neuron_idx": 97,
+            "zscore": 0.574646802517592,
+            "pc_idx": 2
+          }
+        ]
+      },
+      "arm": "retrain",
+      "persistent": true,
+      "lr": 1e-05,
+      "batch_size": 32,
+      "per_seed": [
+        {
+          "seed": 42,
+          "protocol": "paper_pca_p0001_top5_cap20_train_devsplit_persistent_lesion_context_mask",
+          "arm": "retrain",
+          "device": "cuda",
+          "precision": "bf16-autocast",
+          "lr": 1e-05,
+          "baseline_fit": {
+            "epochs_run": 18,
+            "best_epoch": 10,
+            "best_dev_loss": 1.6540254712104798,
+            "seconds_per_epoch": 4.174836039543152
+          },
+          "role_fits": {
+            "Agent": {
+              "epochs_run": 16,
+              "best_epoch": 8,
+              "best_dev_loss": 1.668312704563141,
+              "seconds_per_epoch": 4.325465306639671
+            },
+            "Location": {
+              "epochs_run": 19,
+              "best_epoch": 11,
+              "best_dev_loss": 1.6491715252399444,
+              "seconds_per_epoch": 4.208385404787566
+            },
+            "Time": {
+              "epochs_run": 18,
+              "best_epoch": 10,
+              "best_dev_loss": 1.651146763563156,
+              "seconds_per_epoch": 4.296260078748067
+            },
+            "Manner": {
+              "epochs_run": 18,
+              "best_epoch": 10,
+              "best_dev_loss": 1.6485487937927246,
+              "seconds_per_epoch": 4.247349129782783
+            }
+          },
+          "ablation": {
+            "Agent": {
+              "n_neurons": 62,
+              "baseline": 0.5784675168463607,
+              "ablated": 0.5784007074977386,
+              "delta": -6.680934862202115e-05,
+              "overall_baseline": 0.5600449241146511,
+              "overall_ablated": 0.5564690937403508,
+              "overall_delta": -0.003575830374300315
+            },
+            "Location": {
+              "n_neurons": 7,
+              "baseline": 0.5514262549851697,
+              "ablated": 0.5567103943785564,
+              "delta": 0.005284139393386678,
+              "overall_baseline": 0.5600449241146511,
+              "overall_ablated": 0.571112852198186,
+              "overall_delta": 0.01106792808353485
+            },
+            "Time": {
+              "n_neurons": 27,
+              "baseline": 0.6025851765452929,
+              "ablated": 0.5911992171408809,
+              "delta": -0.011385959404412005,
+              "overall_baseline": 0.5600449241146511,
+              "overall_ablated": 0.5597442526858633,
+              "overall_delta": -0.0003006714287878687
+            },
+            "Manner": {
+              "n_neurons": 10,
+              "baseline": 0.5638351309981746,
+              "ablated": 0.53918149710229,
+              "delta": -0.024653633895884597,
+              "overall_baseline": 0.5600449241146511,
+              "overall_ablated": 0.566762276841746,
+              "overall_delta": 0.0067173527270948385
+            }
+          },
+          "random_control": {
+            "Agent": {
+              "n_neurons": 62,
+              "baseline": 0.5784675168463607,
+              "ablated": 0.5754425147569651,
+              "delta": -0.003025002089395601,
+              "overall_baseline": 0.5600449241146511,
+              "overall_ablated": 0.5600998710133043,
+              "overall_delta": 5.4946898653152054e-05
+            },
+            "Location": {
+              "n_neurons": 7,
+              "baseline": 0.5514262549851697,
+              "ablated": 0.5476949117015876,
+              "delta": -0.003731343283582156,
+              "overall_baseline": 0.5600449241146511,
+              "overall_ablated": 0.5602266750671796,
+              "overall_delta": 0.00018175095252848106
+            },
+            "Time": {
+              "n_neurons": 27,
+              "baseline": 0.6025851765452929,
+              "ablated": 0.6134175540935758,
+              "delta": 0.010832377548282923,
+              "overall_baseline": 0.5600449241146511,
+              "overall_ablated": 0.5638376224247121,
+              "overall_delta": 0.0037926983100610157
+            },
+            "Manner": {
+              "n_neurons": 10,
+              "baseline": 0.5638351309981746,
+              "ablated": 0.5610971500730162,
+              "delta": -0.002737980925158423,
+              "overall_baseline": 0.5600449241146511,
+              "overall_ablated": 0.5604862128877548,
+              "overall_delta": 0.0004412887731036763
+            }
+          },
+          "gpu": "NVIDIA A10"
+        },
+        {
+          "seed": 1042,
+          "protocol": "paper_pca_p0001_top5_cap20_train_devsplit_persistent_lesion_context_mask",
+          "arm": "retrain",
+          "device": "cuda",
+          "precision": "bf16-autocast",
+          "lr": 1e-05,
+          "baseline_fit": {
+            "epochs_run": 20,
+            "best_epoch": 12,
+            "best_dev_loss": 1.7351749300956727,
+            "seconds_per_epoch": 4.087474989891052
+          },
+          "role_fits": {
+            "Agent": {
+              "epochs_run": 19,
+              "best_epoch": 11,
+              "best_dev_loss": 1.7391470819711685,
+              "seconds_per_epoch": 4.244986785085578
+            },
+            "Location": {
+              "epochs_run": 19,
+              "best_epoch": 11,
+              "best_dev_loss": 1.747658121585846,
+              "seconds_per_epoch": 4.182254000713951
+            },
+            "Time": {
+              "epochs_run": 19,
+              "best_epoch": 11,
+              "best_dev_loss": 1.7425825595855713,
+              "seconds_per_epoch": 4.245308098040129
+            },
+            "Manner": {
+              "epochs_run": 20,
+              "best_epoch": 12,
+              "best_dev_loss": 1.7007022559642793,
+              "seconds_per_epoch": 4.205116629600525
+            }
+          },
+          "ablation": {
+            "Agent": {
+              "n_neurons": 62,
+              "baseline": 0.5952185840176366,
+              "ablated": 0.5752108509289142,
+              "delta": -0.02000773308872239,
+              "overall_baseline": 0.5526364265214194,
+              "overall_ablated": 0.5515045430943711,
+              "overall_delta": -0.0011318834270482858
+            },
+            "Location": {
+              "n_neurons": 7,
+              "baseline": 0.5492639727124091,
+              "ablated": 0.553291349090394,
+              "delta": 0.0040273763779848926,
+              "overall_baseline": 0.5526364265214194,
+              "overall_ablated": 0.5559788061521013,
+              "overall_delta": 0.0033423796306818465
+            },
+            "Time": {
+              "n_neurons": 27,
+              "baseline": 0.5992116382373062,
+              "ablated": 0.63795225161806,
+              "delta": 0.03874061338075385,
+              "overall_baseline": 0.5526364265214194,
+              "overall_ablated": 0.5470043841912543,
+              "overall_delta": -0.005632042330165121
+            },
+            "Manner": {
+              "n_neurons": 10,
+              "baseline": 0.6261424242150184,
+              "ablated": 0.5716495201330889,
+              "delta": -0.05449290408192953,
+              "overall_baseline": 0.5526364265214194,
+              "overall_ablated": 0.5574444764197941,
+              "overall_delta": 0.004808049898374689
+            }
+          },
+          "random_control": {
+            "Agent": {
+              "n_neurons": 62,
+              "baseline": 0.5952185840176366,
+              "ablated": 0.598118982844264,
+              "delta": 0.002900398826627404,
+              "overall_baseline": 0.5526364265214194,
+              "overall_ablated": 0.5587345682877972,
+              "overall_delta": 0.006098141766377796
+            },
+            "Location": {
+              "n_neurons": 7,
+              "baseline": 0.5492639727124091,
+              "ablated": 0.5784438445646948,
+              "delta": 0.029179871852285655,
+              "overall_baseline": 0.5526364265214194,
+              "overall_ablated": 0.5555046905852719,
+              "overall_delta": 0.0028682640638524326
+            },
+            "Time": {
+              "n_neurons": 27,
+              "baseline": 0.5992116382373062,
+              "ablated": 0.6040055403358047,
+              "delta": 0.004793902098498504,
+              "overall_baseline": 0.5526364265214194,
+              "overall_ablated": 0.5567006754403595,
+              "overall_delta": 0.004064248918940083
+            },
+            "Manner": {
+              "n_neurons": 10,
+              "baseline": 0.6261424242150184,
+              "ablated": 0.6174044356386956,
+              "delta": -0.008737988576322797,
+              "overall_baseline": 0.5526364265214194,
+              "overall_ablated": 0.5559156492462477,
+              "overall_delta": 0.003279222724828279
+            }
+          },
+          "gpu": "NVIDIA A10"
+        },
+        {
+          "seed": 2042,
+          "protocol": "paper_pca_p0001_top5_cap20_train_devsplit_persistent_lesion_context_mask",
+          "arm": "retrain",
+          "device": "cuda",
+          "precision": "bf16-autocast",
+          "lr": 1e-05,
+          "baseline_fit": {
+            "epochs_run": 17,
+            "best_epoch": 9,
+            "best_dev_loss": 1.634692445397377,
+            "seconds_per_epoch": 4.10319312881021
+          },
+          "role_fits": {
+            "Agent": {
+              "epochs_run": 17,
+              "best_epoch": 9,
+              "best_dev_loss": 1.678606739640236,
+              "seconds_per_epoch": 4.263484996907851
+            },
+            "Location": {
+              "epochs_run": 17,
+              "best_epoch": 9,
+              "best_dev_loss": 1.6354003369808197,
+              "seconds_per_epoch": 4.167805377174826
+            },
+            "Time": {
+              "epochs_run": 17,
+              "best_epoch": 9,
+              "best_dev_loss": 1.6483743727207183,
+              "seconds_per_epoch": 4.26315798478968
+            },
+            "Manner": {
+              "epochs_run": 17,
+              "best_epoch": 9,
+              "best_dev_loss": 1.655291911959648,
+              "seconds_per_epoch": 4.202176542843089
+            }
+          },
+          "ablation": {
+            "Agent": {
+              "n_neurons": 62,
+              "baseline": 0.5689007101115491,
+              "ablated": 0.5892208783344445,
+              "delta": 0.020320168222895396,
+              "overall_baseline": 0.5614755145612794,
+              "overall_ablated": 0.5577015324289071,
+              "overall_delta": -0.0037739821323723444
+            },
+            "Location": {
+              "n_neurons": 7,
+              "baseline": 0.5548017177309147,
+              "ablated": 0.5313109230924133,
+              "delta": -0.023490794638501344,
+              "overall_baseline": 0.5614755145612794,
+              "overall_ablated": 0.5638063721955577,
+              "overall_delta": 0.002330857634278316
+            },
+            "Time": {
+              "n_neurons": 27,
+              "baseline": 0.6321663483475787,
+              "ablated": 0.6116102309344247,
+              "delta": -0.020556117413153996,
+              "overall_baseline": 0.5614755145612794,
+              "overall_ablated": 0.5624006090883984,
+              "overall_delta": 0.0009250945271189748
+            },
+            "Manner": {
+              "n_neurons": 10,
+              "baseline": 0.6109681982933225,
+              "ablated": 0.46462868051429845,
+              "delta": -0.14633951777902404,
+              "overall_baseline": 0.5614755145612794,
+              "overall_ablated": 0.5550294990638587,
+              "overall_delta": -0.006446015497420743
+            }
+          },
+          "random_control": {
+            "Agent": {
+              "n_neurons": 62,
+              "baseline": 0.5689007101115491,
+              "ablated": 0.571260050679467,
+              "delta": 0.002359340567917867,
+              "overall_baseline": 0.5614755145612794,
+              "overall_ablated": 0.5614542448354454,
+              "overall_delta": -2.1269725834049957e-05
+            },
+            "Location": {
+              "n_neurons": 7,
+              "baseline": 0.5548017177309147,
+              "ablated": 0.543699314387132,
+              "delta": -0.011102403343782652,
+              "overall_baseline": 0.5614755145612794,
+              "overall_ablated": 0.5642767164070824,
+              "overall_delta": 0.002801201845803014
+            },
+            "Time": {
+              "n_neurons": 27,
+              "baseline": 0.6321663483475787,
+              "ablated": 0.6314102631236715,
+              "delta": -0.0007560852239071325,
+              "overall_baseline": 0.5614755145612794,
+              "overall_ablated": 0.5638751753833513,
+              "overall_delta": 0.0023996608220718807
+            },
+            "Manner": {
+              "n_neurons": 10,
+              "baseline": 0.6109681982933225,
+              "ablated": 0.602618089323685,
+              "delta": -0.008350108969637504,
+              "overall_baseline": 0.5614755145612794,
+              "overall_ablated": 0.5570559130807029,
+              "overall_delta": -0.004419601480576518
+            }
+          },
+          "gpu": "NVIDIA A10"
+        },
+        {
+          "seed": 3042,
+          "protocol": "paper_pca_p0001_top5_cap20_train_devsplit_persistent_lesion_context_mask",
+          "arm": "retrain",
+          "device": "cuda",
+          "precision": "bf16-autocast",
+          "lr": 1e-05,
+          "baseline_fit": {
+            "epochs_run": 16,
+            "best_epoch": 8,
+            "best_dev_loss": 1.654458886384964,
+            "seconds_per_epoch": 4.246201157569885
+          },
+          "role_fits": {
+            "Agent": {
+              "epochs_run": 16,
+              "best_epoch": 8,
+              "best_dev_loss": 1.6581078588962554,
+              "seconds_per_epoch": 4.413600862026215
+            },
+            "Location": {
+              "epochs_run": 16,
+              "best_epoch": 8,
+              "best_dev_loss": 1.6616656839847566,
+              "seconds_per_epoch": 4.324391886591911
+            },
+            "Time": {
+              "epochs_run": 16,
+              "best_epoch": 8,
+              "best_dev_loss": 1.658757856488228,
+              "seconds_per_epoch": 4.417666509747505
+            },
+            "Manner": {
+              "epochs_run": 16,
+              "best_epoch": 8,
+              "best_dev_loss": 1.6555070668458938,
+              "seconds_per_epoch": 4.306632965803146
+            }
+          },
+          "ablation": {
+            "Agent": {
+              "n_neurons": 62,
+              "baseline": 0.5453024726876254,
+              "ablated": 0.5730547238260711,
+              "delta": 0.027752251138445705,
+              "overall_baseline": 0.560852660265776,
+              "overall_ablated": 0.5633312618039672,
+              "overall_delta": 0.0024786015381912385
+            },
+            "Location": {
+              "n_neurons": 7,
+              "baseline": 0.6268615933253344,
+              "ablated": 0.6133802563002893,
+              "delta": -0.01348133702504517,
+              "overall_baseline": 0.560852660265776,
+              "overall_ablated": 0.559209119185803,
+              "overall_delta": -0.0016435410799729988
+            },
+            "Time": {
+              "n_neurons": 27,
+              "baseline": 0.6289393575920191,
+              "ablated": 0.6272767345232501,
+              "delta": -0.0016626230687690757,
+              "overall_baseline": 0.560852660265776,
+              "overall_ablated": 0.5582604170013288,
+              "overall_delta": -0.0025922432644471805
+            },
+            "Manner": {
+              "n_neurons": 10,
+              "baseline": 0.619203196298518,
+              "ablated": 0.5926197770432354,
+              "delta": -0.026583419255282625,
+              "overall_baseline": 0.560852660265776,
+              "overall_ablated": 0.5576417496511734,
+              "overall_delta": -0.003210910614602547
+            }
+          },
+          "random_control": {
+            "Agent": {
+              "n_neurons": 62,
+              "baseline": 0.5453024726876254,
+              "ablated": 0.5443240785337637,
+              "delta": -0.0009783941538616947,
+              "overall_baseline": 0.560852660265776,
+              "overall_ablated": 0.553917081941906,
+              "overall_delta": -0.006935578323869929
+            },
+            "Location": {
+              "n_neurons": 7,
+              "baseline": 0.6268615933253344,
+              "ablated": 0.6277454317091727,
+              "delta": 0.0008838383838383201,
+              "overall_baseline": 0.560852660265776,
+              "overall_ablated": 0.5619028124410111,
+              "overall_delta": 0.0010501521752351861
+            },
+            "Time": {
+              "n_neurons": 27,
+              "baseline": 0.6289393575920191,
+              "ablated": 0.6239289052080633,
+              "delta": -0.00501045238395581,
+              "overall_baseline": 0.560852660265776,
+              "overall_ablated": 0.5575288437703619,
+              "overall_delta": -0.0033238164954140226
+            },
+            "Manner": {
+              "n_neurons": 10,
+              "baseline": 0.619203196298518,
+              "ablated": 0.575700371439761,
+              "delta": -0.043502824858757005,
+              "overall_baseline": 0.560852660265776,
+              "overall_ablated": 0.5586143403604021,
+              "overall_delta": -0.00223831990537382
+            }
+          },
+          "gpu": "NVIDIA A10"
+        },
+        {
+          "seed": 4042,
+          "protocol": "paper_pca_p0001_top5_cap20_train_devsplit_persistent_lesion_context_mask",
+          "arm": "retrain",
+          "device": "cuda",
+          "precision": "bf16-autocast",
+          "lr": 1e-05,
+          "baseline_fit": {
+            "epochs_run": 18,
+            "best_epoch": 10,
+            "best_dev_loss": 1.6369092255830764,
+            "seconds_per_epoch": 4.143565734227498
+          },
+          "role_fits": {
+            "Agent": {
+              "epochs_run": 15,
+              "best_epoch": 7,
+              "best_dev_loss": 1.6546629279851914,
+              "seconds_per_epoch": 4.304353713989258
+            },
+            "Location": {
+              "epochs_run": 16,
+              "best_epoch": 8,
+              "best_dev_loss": 1.6448009252548217,
+              "seconds_per_epoch": 4.215817749500275
+            },
+            "Time": {
+              "epochs_run": 16,
+              "best_epoch": 8,
+              "best_dev_loss": 1.6439329624176025,
+              "seconds_per_epoch": 4.312225043773651
+            },
+            "Manner": {
+              "epochs_run": 18,
+              "best_epoch": 10,
+              "best_dev_loss": 1.647958719730377,
+              "seconds_per_epoch": 4.26108992099762
+            }
+          },
+          "ablation": {
+            "Agent": {
+              "n_neurons": 62,
+              "baseline": 0.5800582946126907,
+              "ablated": 0.5470318612877569,
+              "delta": -0.03302643332493371,
+              "overall_baseline": 0.5710411623155208,
+              "overall_ablated": 0.5479730302770781,
+              "overall_delta": -0.023068132038442712
+            },
+            "Location": {
+              "n_neurons": 7,
+              "baseline": 0.6039406575195377,
+              "ablated": 0.6005099775125705,
+              "delta": -0.003430680006967224,
+              "overall_baseline": 0.5710411623155208,
+              "overall_ablated": 0.5642813594089221,
+              "overall_delta": -0.006759802906598722
+            },
+            "Time": {
+              "n_neurons": 27,
+              "baseline": 0.6307199029788289,
+              "ablated": 0.6193676957973713,
+              "delta": -0.011352207181457574,
+              "overall_baseline": 0.5710411623155208,
+              "overall_ablated": 0.558062033156181,
+              "overall_delta": -0.012979129159339853
+            },
+            "Manner": {
+              "n_neurons": 10,
+              "baseline": 0.6187635934006408,
+              "ablated": 0.5333241346386465,
+              "delta": -0.08543945876199432,
+              "overall_baseline": 0.5710411623155208,
+              "overall_ablated": 0.56885218576398,
+              "overall_delta": -0.002188976551540822
+            }
+          },
+          "random_control": {
+            "Agent": {
+              "n_neurons": 62,
+              "baseline": 0.5800582946126907,
+              "ablated": 0.5552933318312445,
+              "delta": -0.02476496278144613,
+              "overall_baseline": 0.5710411623155208,
+              "overall_ablated": 0.5586756280034825,
+              "overall_delta": -0.012365534312038351
+            },
+            "Location": {
+              "n_neurons": 7,
+              "baseline": 0.6039406575195377,
+              "ablated": 0.5982524838187598,
+              "delta": -0.005688173700777899,
+              "overall_baseline": 0.5710411623155208,
+              "overall_ablated": 0.5605077626784112,
+              "overall_delta": -0.010533399637109642
+            },
+            "Time": {
+              "n_neurons": 27,
+              "baseline": 0.6307199029788289,
+              "ablated": 0.6283752729227147,
+              "delta": -0.002344630056114183,
+              "overall_baseline": 0.5710411623155208,
+              "overall_ablated": 0.5583151691244457,
+              "overall_delta": -0.012725993191075147
+            },
+            "Manner": {
+              "n_neurons": 10,
+              "baseline": 0.6187635934006408,
+              "ablated": 0.5783301708402325,
+              "delta": -0.04043342256040827,
+              "overall_baseline": 0.5710411623155208,
+              "overall_ablated": 0.5594150698460433,
+              "overall_delta": -0.011626092469477545
+            }
+          },
+          "gpu": "NVIDIA A10"
+        }
+      ]
+    },
+    "Medium": {
+      "label": "Medium",
+      "name": "medium",
+      "n_components": 10,
+      "dev_fraction": 0.1,
+      "n_train": 5563,
+      "n_dev": 634,
+      "n_val": 2108,
+      "n_neurons": {
+        "Agent": 74,
+        "Location": 11,
+        "Time": 38,
+        "Manner": 25
+      },
+      "neurons": {
+        "Agent": [
+          {
+            "layer": 0,
+            "neuron_idx": 631,
+            "zscore": 0.15303773294544432,
+            "pc_idx": 1
+          },
+          {
+            "layer": 0,
+            "neuron_idx": 2988,
+            "zscore": 0.16445075802732254,
+            "pc_idx": 1
+          },
+          {
+            "layer": 0,
+            "neuron_idx": 1520,
+            "zscore": 0.11119680802538977,
+            "pc_idx": 1
+          },
+          {
+            "layer": 0,
+            "neuron_idx": 918,
+            "zscore": 0.2176256003305371,
+            "pc_idx": 1
+          },
+          {
+            "layer": 0,
+            "neuron_idx": 69,
+            "zscore": 0.24131767952462632,
+            "pc_idx": 1
+          },
+          {
+            "layer": 0,
+            "neuron_idx": 816,
+            "zscore": 0.2786967422582833,
+            "pc_idx": 2
+          },
+          {
+            "layer": 0,
+            "neuron_idx": 1559,
+            "zscore": 0.3724734357876188,
+            "pc_idx": 2
+          },
+          {
+            "layer": 0,
+            "neuron_idx": 2686,
+            "zscore": 0.2506015748270728,
+            "pc_idx": 2
+          },
+          {
+            "layer": 0,
+            "neuron_idx": 2078,
+            "zscore": 0.3599321260490868,
+            "pc_idx": 2
+          },
+          {
+            "layer": 1,
+            "neuron_idx": 332,
+            "zscore": 0.1338699575097864,
+            "pc_idx": 1
+          },
+          {
+            "layer": 1,
+            "neuron_idx": 1719,
+            "zscore": 0.20058714854663814,
+            "pc_idx": 3
+          },
+          {
+            "layer": 1,
+            "neuron_idx": 2306,
+            "zscore": 0.20784617284506227,
+            "pc_idx": 3
+          },
+          {
+            "layer": 1,
+            "neuron_idx": 414,
+            "zscore": 0.30984787707480854,
+            "pc_idx": 3
+          },
+          {
+            "layer": 1,
+            "neuron_idx": 9,
+            "zscore": 0.2685669519675899,
+            "pc_idx": 5
+          },
+          {
+            "layer": 1,
+            "neuron_idx": 172,
+            "zscore": 0.37667257429350515,
+            "pc_idx": 5
+          },
+          {
+            "layer": 2,
+            "neuron_idx": 654,
+            "zscore": 0.14269493764042002,
+            "pc_idx": 1
+          },
+          {
+            "layer": 2,
+            "neuron_idx": 259,
+            "zscore": 0.13056561572486675,
+            "pc_idx": 1
+          },
+          {
+            "layer": 2,
+            "neuron_idx": 1114,
+            "zscore": 0.1683657935833866,
+            "pc_idx": 1
+          },
+          {
+            "layer": 2,
+            "neuron_idx": 1883,
+            "zscore": 0.6907961730673106,
+            "pc_idx": 3
+          },
+          {
+            "layer": 2,
+            "neuron_idx": 782,
+            "zscore": 0.10260264242607388,
+            "pc_idx": 3
+          },
+          {
+            "layer": 2,
+            "neuron_idx": 1513,
+            "zscore": 0.325673888128438,
+            "pc_idx": 2
+          },
+          {
+            "layer": 2,
+            "neuron_idx": 2430,
+            "zscore": 0.3121647949061323,
+            "pc_idx": 2
+          },
+          {
+            "layer": 2,
+            "neuron_idx": 1440,
+            "zscore": 0.24341955810476362,
+            "pc_idx": 5
+          },
+          {
+            "layer": 3,
+            "neuron_idx": 3058,
+            "zscore": 0.3800371577568871,
+            "pc_idx": 3
+          },
+          {
+            "layer": 3,
+            "neuron_idx": 1370,
+            "zscore": 0.4215111165497945,
+            "pc_idx": 3
+          },
+          {
+            "layer": 3,
+            "neuron_idx": 1168,
+            "zscore": 0.629089758046652,
+            "pc_idx": 0
+          },
+          {
+            "layer": 3,
+            "neuron_idx": 913,
+            "zscore": 0.22517231659366932,
+            "pc_idx": 0
+          },
+          {
+            "layer": 3,
+            "neuron_idx": 2006,
+            "zscore": 0.350202227762514,
+            "pc_idx": 0
+          },
+          {
+            "layer": 3,
+            "neuron_idx": 2784,
+            "zscore": 0.3525895581624979,
+            "pc_idx": 0
+          },
+          {
+            "layer": 3,
+            "neuron_idx": 2056,
+            "zscore": 0.22542923994750402,
+            "pc_idx": 0
+          },
+          {
+            "layer": 3,
+            "neuron_idx": 1340,
+            "zscore": 0.10228356060207394,
+            "pc_idx": 4
+          },
+          {
+            "layer": 3,
+            "neuron_idx": 3066,
+            "zscore": 0.2897217671984493,
+            "pc_idx": 4
+          },
+          {
+            "layer": 3,
+            "neuron_idx": 1977,
+            "zscore": 0.11194445301791248,
+            "pc_idx": 4
+          },
+          {
+            "layer": 3,
+            "neuron_idx": 891,
+            "zscore": 0.12232371992392646,
+            "pc_idx": 4
+          },
+          {
+            "layer": 4,
+            "neuron_idx": 1764,
+            "zscore": 0.5086516446420837,
+            "pc_idx": 1
+          },
+          {
+            "layer": 4,
+            "neuron_idx": 1963,
+            "zscore": 0.4091897598610318,
+            "pc_idx": 1
+          },
+          {
+            "layer": 4,
+            "neuron_idx": 691,
+            "zscore": 0.320335062823205,
+            "pc_idx": 2
+          },
+          {
+            "layer": 4,
+            "neuron_idx": 14,
+            "zscore": 0.3898795641641147,
+            "pc_idx": 2
+          },
+          {
+            "layer": 4,
+            "neuron_idx": 3024,
+            "zscore": 0.5860239143625615,
+            "pc_idx": 2
+          },
+          {
+            "layer": 4,
+            "neuron_idx": 924,
+            "zscore": 0.5687847771879374,
+            "pc_idx": 2
+          },
+          {
+            "layer": 4,
+            "neuron_idx": 2818,
+            "zscore": 0.6884966466151369,
+            "pc_idx": 0
+          },
+          {
+            "layer": 4,
+            "neuron_idx": 1049,
+            "zscore": 0.22885033040871205,
+            "pc_idx": 0
+          },
+          {
+            "layer": 4,
+            "neuron_idx": 3022,
+            "zscore": 0.44774571912178185,
+            "pc_idx": 0
+          },
+          {
+            "layer": 4,
+            "neuron_idx": 2046,
+            "zscore": 0.22057090851929184,
+            "pc_idx": 0
+          },
+          {
+            "layer": 4,
+            "neuron_idx": 2030,
+            "zscore": 0.24017102419190894,
+            "pc_idx": 0
+          },
+          {
+            "layer": 4,
+            "neuron_idx": 1956,
+            "zscore": 0.4146367127382861,
+            "pc_idx": 7
+          },
+          {
+            "layer": 5,
+            "neuron_idx": 1248,
+            "zscore": 0.3227763639000472,
+            "pc_idx": 0
+          },
+          {
+            "layer": 5,
+            "neuron_idx": 660,
+            "zscore": 0.32756137841969907,
+            "pc_idx": 0
+          },
+          {
+            "layer": 5,
+            "neuron_idx": 2250,
+            "zscore": 0.43955830448793043,
+            "pc_idx": 0
+          },
+          {
+            "layer": 5,
+            "neuron_idx": 1639,
+            "zscore": 0.36029793691771617,
+            "pc_idx": 0
+          },
+          {
+            "layer": 5,
+            "neuron_idx": 1427,
+            "zscore": 0.08159078587258677,
+            "pc_idx": 0
+          },
+          {
+            "layer": 5,
+            "neuron_idx": 1718,
+            "zscore": 0.35252544135836694,
+            "pc_idx": 1
+          },
+          {
+            "layer": 5,
+            "neuron_idx": 2656,
+            "zscore": 0.3459377994435045,
+            "pc_idx": 1
+          },
+          {
+            "layer": 5,
+            "neuron_idx": 1681,
+            "zscore": 0.1530811642040504,
+            "pc_idx": 1
+          },
+          {
+            "layer": 5,
+            "neuron_idx": 1536,
+            "zscore": 0.3300857583402242,
+            "pc_idx": 9
+          },
+          {
+            "layer": 5,
+            "neuron_idx": 2981,
+            "zscore": 0.18793911179651643,
+            "pc_idx": 9
+          },
+          {
+            "layer": 5,
+            "neuron_idx": 1774,
+            "zscore": 0.2302096873477705,
+            "pc_idx": 9
+          },
+          {
+            "layer": 6,
+            "neuron_idx": 696,
+            "zscore": 0.4679285194841969,
+            "pc_idx": 0
+          },
+          {
+            "layer": 6,
+            "neuron_idx": 1498,
+            "zscore": 0.36277780883696154,
+            "pc_idx": 0
+          },
+          {
+            "layer": 6,
+            "neuron_idx": 2225,
+            "zscore": 0.5932479293037654,
+            "pc_idx": 0
+          },
+          {
+            "layer": 6,
+            "neuron_idx": 421,
+            "zscore": 0.5321687616267268,
+            "pc_idx": 0
+          },
+          {
+            "layer": 6,
+            "neuron_idx": 173,
+            "zscore": 0.3786346534411745,
+            "pc_idx": 0
+          },
+          {
+            "layer": 6,
+            "neuron_idx": 2245,
+            "zscore": 0.10669552356371534,
+            "pc_idx": 8
+          },
+          {
+            "layer": 6,
+            "neuron_idx": 727,
+            "zscore": 0.32228293179104484,
+            "pc_idx": 1
+          },
+          {
+            "layer": 6,
+            "neuron_idx": 426,
+            "zscore": 0.26115228262556367,
+            "pc_idx": 1
+          },
+          {
+            "layer": 6,
+            "neuron_idx": 1247,
+            "zscore": 0.3042428143543117,
+            "pc_idx": 2
+          },
+          {
+            "layer": 6,
+            "neuron_idx": 130,
+            "zscore": 0.7228000207857637,
+            "pc_idx": 2
+          },
+          {
+            "layer": 7,
+            "neuron_idx": 2746,
+            "zscore": 0.15946371102739287,
+            "pc_idx": 9
+          },
+          {
+            "layer": 7,
+            "neuron_idx": 853,
+            "zscore": 0.5911112689355789,
+            "pc_idx": 1
+          },
+          {
+            "layer": 7,
+            "neuron_idx": 1257,
+            "zscore": 0.4310866886872288,
+            "pc_idx": 0
+          },
+          {
+            "layer": 7,
+            "neuron_idx": 1561,
+            "zscore": 0.4596241584938954,
+            "pc_idx": 0
+          },
+          {
+            "layer": 7,
+            "neuron_idx": 2081,
+            "zscore": 0.325435594978237,
+            "pc_idx": 0
+          },
+          {
+            "layer": 7,
+            "neuron_idx": 239,
+            "zscore": 0.39331047841610056,
+            "pc_idx": 0
+          },
+          {
+            "layer": 7,
+            "neuron_idx": 1599,
+            "zscore": 0.5756359731682797,
+            "pc_idx": 0
+          }
+        ],
+        "Location": [
+          {
+            "layer": 0,
+            "neuron_idx": 1373,
+            "zscore": 0.13555377846730682,
+            "pc_idx": 3
+          },
+          {
+            "layer": 0,
+            "neuron_idx": 467,
+            "zscore": 0.9974115900938181,
+            "pc_idx": 3
+          },
+          {
+            "layer": 0,
+            "neuron_idx": 685,
+            "zscore": 0.1666084570343152,
+            "pc_idx": 5
+          },
+          {
+            "layer": 1,
+            "neuron_idx": 1021,
+            "zscore": 0.968395689704308,
+            "pc_idx": 1
+          },
+          {
+            "layer": 1,
+            "neuron_idx": 1914,
+            "zscore": 0.10299089196253587,
+            "pc_idx": 5
+          },
+          {
+            "layer": 1,
+            "neuron_idx": 533,
+            "zscore": 0.15539240991546568,
+            "pc_idx": 5
+          },
+          {
+            "layer": 3,
+            "neuron_idx": 267,
+            "zscore": 0.15708219960073977,
+            "pc_idx": 3
+          },
+          {
+            "layer": 4,
+            "neuron_idx": 1156,
+            "zscore": 0.12794969728496833,
+            "pc_idx": 2
+          },
+          {
+            "layer": 4,
+            "neuron_idx": 1708,
+            "zscore": 0.9956440384302814,
+            "pc_idx": 7
+          },
+          {
+            "layer": 4,
+            "neuron_idx": 75,
+            "zscore": 0.14721144245938717,
+            "pc_idx": 7
+          },
+          {
+            "layer": 7,
+            "neuron_idx": 673,
+            "zscore": 0.25514305106592483,
+            "pc_idx": 3
+          }
+        ],
+        "Time": [
+          {
+            "layer": 0,
+            "neuron_idx": 715,
+            "zscore": 1.2967880441910873,
+            "pc_idx": 3
+          },
+          {
+            "layer": 0,
+            "neuron_idx": 515,
+            "zscore": 1.7889657166933215,
+            "pc_idx": 3
+          },
+          {
+            "layer": 0,
+            "neuron_idx": 1879,
+            "zscore": 1.5247616066214602,
+            "pc_idx": 3
+          },
+          {
+            "layer": 1,
+            "neuron_idx": 2295,
+            "zscore": 1.3604967755949442,
+            "pc_idx": 1
+          },
+          {
+            "layer": 1,
+            "neuron_idx": 825,
+            "zscore": 1.5428551495590757,
+            "pc_idx": 1
+          },
+          {
+            "layer": 1,
+            "neuron_idx": 1249,
+            "zscore": 1.2010296706350287,
+            "pc_idx": 1
+          },
+          {
+            "layer": 1,
+            "neuron_idx": 2641,
+            "zscore": 0.775457364633761,
+            "pc_idx": 3
+          },
+          {
+            "layer": 2,
+            "neuron_idx": 1336,
+            "zscore": 1.7960398387741578,
+            "pc_idx": 1
+          },
+          {
+            "layer": 2,
+            "neuron_idx": 1693,
+            "zscore": 0.9798619368299855,
+            "pc_idx": 1
+          },
+          {
+            "layer": 2,
+            "neuron_idx": 1823,
+            "zscore": 1.2104685093229226,
+            "pc_idx": 2
+          },
+          {
+            "layer": 2,
+            "neuron_idx": 2224,
+            "zscore": 1.076004324054652,
+            "pc_idx": 2
+          },
+          {
+            "layer": 2,
+            "neuron_idx": 961,
+            "zscore": 0.6019784928543314,
+            "pc_idx": 2
+          },
+          {
+            "layer": 2,
+            "neuron_idx": 137,
+            "zscore": 0.1992323279458025,
+            "pc_idx": 5
+          },
+          {
+            "layer": 3,
+            "neuron_idx": 1117,
+            "zscore": 1.0818402641933742,
+            "pc_idx": 1
+          },
+          {
+            "layer": 3,
+            "neuron_idx": 1022,
+            "zscore": 1.1279330304872437,
+            "pc_idx": 1
+          },
+          {
+            "layer": 3,
+            "neuron_idx": 828,
+            "zscore": 1.2304696799229686,
+            "pc_idx": 1
+          },
+          {
+            "layer": 3,
+            "neuron_idx": 1979,
+            "zscore": 1.3735000772965433,
+            "pc_idx": 1
+          },
+          {
+            "layer": 3,
+            "neuron_idx": 524,
+            "zscore": 1.4500372694082713,
+            "pc_idx": 1
+          },
+          {
+            "layer": 4,
+            "neuron_idx": 1972,
+            "zscore": 1.300892990289286,
+            "pc_idx": 1
+          },
+          {
+            "layer": 4,
+            "neuron_idx": 481,
+            "zscore": 0.4984457641695763,
+            "pc_idx": 1
+          },
+          {
+            "layer": 4,
+            "neuron_idx": 1103,
+            "zscore": 0.8415229381022498,
+            "pc_idx": 1
+          },
+          {
+            "layer": 5,
+            "neuron_idx": 460,
+            "zscore": 1.7004251224795892,
+            "pc_idx": 3
+          },
+          {
+            "layer": 5,
+            "neuron_idx": 1521,
+            "zscore": 1.0164241201021016,
+            "pc_idx": 3
+          },
+          {
+            "layer": 5,
+            "neuron_idx": 2280,
+            "zscore": 1.703667151269248,
+            "pc_idx": 3
+          },
+          {
+            "layer": 5,
+            "neuron_idx": 2057,
+            "zscore": 0.6894389275177869,
+            "pc_idx": 3
+          },
+          {
+            "layer": 5,
+            "neuron_idx": 2946,
+            "zscore": 0.5916835411149381,
+            "pc_idx": 3
+          },
+          {
+            "layer": 6,
+            "neuron_idx": 1583,
+            "zscore": 0.5718342769491082,
+            "pc_idx": 8
+          },
+          {
+            "layer": 6,
+            "neuron_idx": 138,
+            "zscore": 1.7276739180304415,
+            "pc_idx": 8
+          },
+          {
+            "layer": 6,
+            "neuron_idx": 995,
+            "zscore": 0.8324860183915874,
+            "pc_idx": 2
+          },
+          {
+            "layer": 6,
+            "neuron_idx": 793,
+            "zscore": 0.5882896453841651,
+            "pc_idx": 2
+          },
+          {
+            "layer": 7,
+            "neuron_idx": 198,
+            "zscore": 1.4585807544657108,
+            "pc_idx": 9
+          },
+          {
+            "layer": 7,
+            "neuron_idx": 2238,
+            "zscore": 1.2598748345201614,
+            "pc_idx": 9
+          },
+          {
+            "layer": 7,
+            "neuron_idx": 1826,
+            "zscore": 0.47203204398746196,
+            "pc_idx": 9
+          },
+          {
+            "layer": 7,
+            "neuron_idx": 2035,
+            "zscore": 0.8469518299350677,
+            "pc_idx": 1
+          },
+          {
+            "layer": 7,
+            "neuron_idx": 608,
+            "zscore": 0.18882646461531616,
+            "pc_idx": 1
+          },
+          {
+            "layer": 7,
+            "neuron_idx": 432,
+            "zscore": 0.6501949573662813,
+            "pc_idx": 1
+          },
+          {
+            "layer": 7,
+            "neuron_idx": 230,
+            "zscore": 0.4845666385560506,
+            "pc_idx": 3
+          },
+          {
+            "layer": 7,
+            "neuron_idx": 2130,
+            "zscore": 1.04380369781906,
+            "pc_idx": 3
+          }
+        ],
+        "Manner": [
+          {
+            "layer": 0,
+            "neuron_idx": 748,
+            "zscore": 1.9928750451618071,
+            "pc_idx": 5
+          },
+          {
+            "layer": 0,
+            "neuron_idx": 1862,
+            "zscore": 0.6790577738712366,
+            "pc_idx": 5
+          },
+          {
+            "layer": 0,
+            "neuron_idx": 270,
+            "zscore": 1.4987132370911533,
+            "pc_idx": 5
+          },
+          {
+            "layer": 1,
+            "neuron_idx": 391,
+            "zscore": 1.8094793304361365,
+            "pc_idx": 3
+          },
+          {
+            "layer": 1,
+            "neuron_idx": 1219,
+            "zscore": 2.712146864186533,
+            "pc_idx": 4
+          },
+          {
+            "layer": 1,
+            "neuron_idx": 700,
+            "zscore": 1.98377033720683,
+            "pc_idx": 4
+          },
+          {
+            "layer": 1,
+            "neuron_idx": 1807,
+            "zscore": 1.1227027348202978,
+            "pc_idx": 4
+          },
+          {
+            "layer": 1,
+            "neuron_idx": 2283,
+            "zscore": 0.7953537342929247,
+            "pc_idx": 4
+          },
+          {
+            "layer": 1,
+            "neuron_idx": 1167,
+            "zscore": 1.7268309289938264,
+            "pc_idx": 4
+          },
+          {
+            "layer": 2,
+            "neuron_idx": 603,
+            "zscore": 2.107893387663368,
+            "pc_idx": 3
+          },
+          {
+            "layer": 2,
+            "neuron_idx": 1649,
+            "zscore": 2.5355612025787977,
+            "pc_idx": 3
+          },
+          {
+            "layer": 2,
+            "neuron_idx": 1662,
+            "zscore": 0.6563738974632202,
+            "pc_idx": 3
+          },
+          {
+            "layer": 3,
+            "neuron_idx": 722,
+            "zscore": 0.5740190352051305,
+            "pc_idx": 3
+          },
+          {
+            "layer": 4,
+            "neuron_idx": 1149,
+            "zscore": 1.2982898211790264,
+            "pc_idx": 7
+          },
+          {
+            "layer": 4,
+            "neuron_idx": 478,
+            "zscore": 0.677487488666525,
+            "pc_idx": 7
+          },
+          {
+            "layer": 5,
+            "neuron_idx": 31,
+            "zscore": 0.27387412162082186,
+            "pc_idx": 1
+          },
+          {
+            "layer": 5,
+            "neuron_idx": 1583,
+            "zscore": 0.6428446700640951,
+            "pc_idx": 1
+          },
+          {
+            "layer": 5,
+            "neuron_idx": 2294,
+            "zscore": 0.7081505241099704,
+            "pc_idx": 9
+          },
+          {
+            "layer": 6,
+            "neuron_idx": 2954,
+            "zscore": 0.20366380443322266,
+            "pc_idx": 8
+          },
+          {
+            "layer": 6,
+            "neuron_idx": 1794,
+            "zscore": 0.3804954427583025,
+            "pc_idx": 8
+          },
+          {
+            "layer": 6,
+            "neuron_idx": 679,
+            "zscore": 0.3693111513674584,
+            "pc_idx": 1
+          },
+          {
+            "layer": 6,
+            "neuron_idx": 1245,
+            "zscore": 0.5466524189822007,
+            "pc_idx": 1
+          },
+          {
+            "layer": 6,
+            "neuron_idx": 1963,
+            "zscore": 0.43591293852114704,
+            "pc_idx": 2
+          },
+          {
+            "layer": 7,
+            "neuron_idx": 68,
+            "zscore": 0.1847974938357204,
+            "pc_idx": 1
+          },
+          {
+            "layer": 7,
+            "neuron_idx": 2616,
+            "zscore": 0.4691158952439825,
+            "pc_idx": 3
+          }
+        ]
+      },
+      "arm": "retrain",
+      "persistent": true,
+      "lr": 1e-05,
+      "batch_size": 32,
+      "per_seed": [
+        {
+          "seed": 42,
+          "protocol": "paper_pca_p0001_top5_cap20_train_devsplit_persistent_lesion_context_mask",
+          "arm": "retrain",
+          "device": "cuda",
+          "precision": "bf16-autocast",
+          "lr": 1e-05,
+          "baseline_fit": {
+            "epochs_run": 14,
+            "best_epoch": 6,
+            "best_dev_loss": 1.6711535453796387,
+            "seconds_per_epoch": 8.072175962584359
+          },
+          "role_fits": {
+            "Agent": {
+              "epochs_run": 14,
+              "best_epoch": 6,
+              "best_dev_loss": 1.6677473783493042,
+              "seconds_per_epoch": 8.448716929980687
+            },
+            "Location": {
+              "epochs_run": 14,
+              "best_epoch": 6,
+              "best_dev_loss": 1.6847463101148605,
+              "seconds_per_epoch": 8.314929587500435
+            },
+            "Time": {
+              "epochs_run": 14,
+              "best_epoch": 6,
+              "best_dev_loss": 1.6790583431720734,
+              "seconds_per_epoch": 8.460582034928459
+            },
+            "Manner": {
+              "epochs_run": 14,
+              "best_epoch": 6,
+              "best_dev_loss": 1.6717289179563521,
+              "seconds_per_epoch": 8.509362663541522
+            }
+          },
+          "ablation": {
+            "Agent": {
+              "n_neurons": 74,
+              "baseline": 0.5799918846716334,
+              "ablated": 0.5775942093852527,
+              "delta": -0.002397675286380685,
+              "overall_baseline": 0.5564459813528172,
+              "overall_ablated": 0.5566484809720297,
+              "overall_delta": 0.00020249961921248172
+            },
+            "Location": {
+              "n_neurons": 11,
+              "baseline": 0.6220504709105281,
+              "ablated": 0.6123180541534082,
+              "delta": -0.009732416757119888,
+              "overall_baseline": 0.5564459813528172,
+              "overall_ablated": 0.5566175961379379,
+              "overall_delta": 0.0001716147851207328
+            },
+            "Time": {
+              "n_neurons": 38,
+              "baseline": 0.6611915126443496,
+              "ablated": 0.6489958165270339,
+              "delta": -0.012195696117315746,
+              "overall_baseline": 0.5564459813528172,
+              "overall_ablated": 0.5454992406001263,
+              "overall_delta": -0.010946740752690864
+            },
+            "Manner": {
+              "n_neurons": 25,
+              "baseline": 0.594046873545058,
+              "ablated": 0.5629811790813994,
+              "delta": -0.03106569446365859,
+              "overall_baseline": 0.5564459813528172,
+              "overall_ablated": 0.5546962800340762,
+              "overall_delta": -0.0017497013187409705
+            }
+          },
+          "random_control": {
+            "Agent": {
+              "n_neurons": 74,
+              "baseline": 0.5799918846716334,
+              "ablated": 0.5756839382752335,
+              "delta": -0.004307946396399975,
+              "overall_baseline": 0.5564459813528172,
+              "overall_ablated": 0.5575339059245892,
+              "overall_delta": 0.001087924571771981
+            },
+            "Location": {
+              "n_neurons": 11,
+              "baseline": 0.6220504709105281,
+              "ablated": 0.6217088953306827,
+              "delta": -0.0003415755798453768,
+              "overall_baseline": 0.5564459813528172,
+              "overall_ablated": 0.5564940033474888,
+              "overall_delta": 4.802199467157653e-05
+            },
+            "Time": {
+              "n_neurons": 38,
+              "baseline": 0.6611915126443496,
+              "ablated": 0.6530020261132791,
+              "delta": -0.008189486531070544,
+              "overall_baseline": 0.5564459813528172,
+              "overall_ablated": 0.5558529805344311,
+              "overall_delta": -0.0005930008183860913
+            },
+            "Manner": {
+              "n_neurons": 25,
+              "baseline": 0.594046873545058,
+              "ablated": 0.5854938641153682,
+              "delta": -0.00855300942968984,
+              "overall_baseline": 0.5564459813528172,
+              "overall_ablated": 0.5557346299137546,
+              "overall_delta": -0.0007113514390626463
+            }
+          },
+          "gpu": "NVIDIA A10"
+        },
+        {
+          "seed": 1042,
+          "protocol": "paper_pca_p0001_top5_cap20_train_devsplit_persistent_lesion_context_mask",
+          "arm": "retrain",
+          "device": "cuda",
+          "precision": "bf16-autocast",
+          "lr": 1e-05,
+          "baseline_fit": {
+            "epochs_run": 14,
+            "best_epoch": 6,
+            "best_dev_loss": 1.692565467953682,
+            "seconds_per_epoch": 7.913590908050537
+          },
+          "role_fits": {
+            "Agent": {
+              "epochs_run": 15,
+              "best_epoch": 7,
+              "best_dev_loss": 1.7031578123569489,
+              "seconds_per_epoch": 8.283999554316203
+            },
+            "Location": {
+              "epochs_run": 14,
+              "best_epoch": 6,
+              "best_dev_loss": 1.7020469635725022,
+              "seconds_per_epoch": 8.172159825052534
+            },
+            "Time": {
+              "epochs_run": 14,
+              "best_epoch": 6,
+              "best_dev_loss": 1.7044973850250245,
+              "seconds_per_epoch": 8.283506342342921
+            },
+            "Manner": {
+              "epochs_run": 14,
+              "best_epoch": 6,
+              "best_dev_loss": 1.7003271996974945,
+              "seconds_per_epoch": 8.283485003880092
+            }
+          },
+          "ablation": {
+            "Agent": {
+              "n_neurons": 74,
+              "baseline": 0.5396003682841177,
+              "ablated": 0.5530952916253152,
+              "delta": 0.013494923341197507,
+              "overall_baseline": 0.5587625636400985,
+              "overall_ablated": 0.5611352504592997,
+              "overall_delta": 0.0023726868192012196
+            },
+            "Location": {
+              "n_neurons": 11,
+              "baseline": 0.6288853281522647,
+              "ablated": 0.6077173828852728,
+              "delta": -0.02116794526699195,
+              "overall_baseline": 0.5587625636400985,
+              "overall_ablated": 0.5580079199967485,
+              "overall_delta": -0.0007546436433499837
+            },
+            "Time": {
+              "n_neurons": 38,
+              "baseline": 0.6618642934159521,
+              "ablated": 0.6487668635230153,
+              "delta": -0.01309742989293683,
+              "overall_baseline": 0.5587625636400985,
+              "overall_ablated": 0.5496625171209713,
+              "overall_delta": -0.009100046519127214
+            },
+            "Manner": {
+              "n_neurons": 25,
+              "baseline": 0.5450058087031479,
+              "ablated": 0.5390270429739517,
+              "delta": -0.0059787657291962,
+              "overall_baseline": 0.5587625636400985,
+              "overall_ablated": 0.5556515250944478,
+              "overall_delta": -0.003111038545650646
+            }
+          },
+          "random_control": {
+            "Agent": {
+              "n_neurons": 74,
+              "baseline": 0.5396003682841177,
+              "ablated": 0.5507270182478201,
+              "delta": 0.011126649963702384,
+              "overall_baseline": 0.5587625636400985,
+              "overall_ablated": 0.5573109221441412,
+              "overall_delta": -0.0014516414959572232
+            },
+            "Location": {
+              "n_neurons": 11,
+              "baseline": 0.6288853281522647,
+              "ablated": 0.6459307826977192,
+              "delta": 0.017045454545454475,
+              "overall_baseline": 0.5587625636400985,
+              "overall_ablated": 0.5592559441217521,
+              "overall_delta": 0.0004933804816535936
+            },
+            "Time": {
+              "n_neurons": 38,
+              "baseline": 0.6618642934159521,
+              "ablated": 0.6639607635671688,
+              "delta": 0.0020964701512167228,
+              "overall_baseline": 0.5587625636400985,
+              "overall_ablated": 0.5557121094919684,
+              "overall_delta": -0.0030504541481300995
+            },
+            "Manner": {
+              "n_neurons": 25,
+              "baseline": 0.5450058087031479,
+              "ablated": 0.5570657826275285,
+              "delta": 0.01205997392438063,
+              "overall_baseline": 0.5587625636400985,
+              "overall_ablated": 0.5604303147282031,
+              "overall_delta": 0.0016677510881046853
+            }
+          },
+          "gpu": "NVIDIA A10"
+        },
+        {
+          "seed": 2042,
+          "protocol": "paper_pca_p0001_top5_cap20_train_devsplit_persistent_lesion_context_mask",
+          "arm": "retrain",
+          "device": "cuda",
+          "precision": "bf16-autocast",
+          "lr": 1e-05,
+          "baseline_fit": {
+            "epochs_run": 14,
+            "best_epoch": 6,
+            "best_dev_loss": 1.6853147745132446,
+            "seconds_per_epoch": 8.027580721037728
+          },
+          "role_fits": {
+            "Agent": {
+              "epochs_run": 14,
+              "best_epoch": 6,
+              "best_dev_loss": 1.7002572059631347,
+              "seconds_per_epoch": 8.402438385146004
+            },
+            "Location": {
+              "epochs_run": 14,
+              "best_epoch": 6,
+              "best_dev_loss": 1.698368364572525,
+              "seconds_per_epoch": 8.264346820967537
+            },
+            "Time": {
+              "epochs_run": 14,
+              "best_epoch": 6,
+              "best_dev_loss": 1.6870765447616578,
+              "seconds_per_epoch": 8.405241898127965
+            },
+            "Manner": {
+              "epochs_run": 14,
+              "best_epoch": 6,
+              "best_dev_loss": 1.6750991821289063,
+              "seconds_per_epoch": 8.39843453679766
+            }
+          },
+          "ablation": {
+            "Agent": {
+              "n_neurons": 74,
+              "baseline": 0.5946150247817912,
+              "ablated": 0.6004482484458142,
+              "delta": 0.005833223664023057,
+              "overall_baseline": 0.5834432913755627,
+              "overall_ablated": 0.58451492308461,
+              "overall_delta": 0.0010716317090472272
+            },
+            "Location": {
+              "n_neurons": 11,
+              "baseline": 0.6183628565653523,
+              "ablated": 0.604205810423559,
+              "delta": -0.01415704614179325,
+              "overall_baseline": 0.5834432913755627,
+              "overall_ablated": 0.5783025488168474,
+              "overall_delta": -0.005140742558715328
+            },
+            "Time": {
+              "n_neurons": 38,
+              "baseline": 0.6739967585356864,
+              "ablated": 0.6691567376575935,
+              "delta": -0.004840020878092877,
+              "overall_baseline": 0.5834432913755627,
+              "overall_ablated": 0.5777099953135485,
+              "overall_delta": -0.005733296062014226
+            },
+            "Manner": {
+              "n_neurons": 25,
+              "baseline": 0.5296818019048696,
+              "ablated": 0.532787505679094,
+              "delta": 0.0031057037742244775,
+              "overall_baseline": 0.5834432913755627,
+              "overall_ablated": 0.5816568158836206,
+              "overall_delta": -0.0017864754919421078
+            }
+          },
+          "random_control": {
+            "Agent": {
+              "n_neurons": 74,
+              "baseline": 0.5946150247817912,
+              "ablated": 0.59709763618384,
+              "delta": 0.002482611402048862,
+              "overall_baseline": 0.5834432913755627,
+              "overall_ablated": 0.5829988401790286,
+              "overall_delta": -0.0004444511965341347
+            },
+            "Location": {
+              "n_neurons": 11,
+              "baseline": 0.6183628565653523,
+              "ablated": 0.6254570432136186,
+              "delta": 0.007094186648266332,
+              "overall_baseline": 0.5834432913755627,
+              "overall_ablated": 0.5828688467113853,
+              "overall_delta": -0.0005744446641774426
+            },
+            "Time": {
+              "n_neurons": 38,
+              "baseline": 0.6739967585356864,
+              "ablated": 0.6756684742902578,
+              "delta": 0.001671715754571368,
+              "overall_baseline": 0.5834432913755627,
+              "overall_ablated": 0.5851386858225611,
+              "overall_delta": 0.0016953944469983995
+            },
+            "Manner": {
+              "n_neurons": 25,
+              "baseline": 0.5296818019048696,
+              "ablated": 0.5274016071588465,
+              "delta": -0.0022801947460230343,
+              "overall_baseline": 0.5834432913755627,
+              "overall_ablated": 0.5860384954269657,
+              "overall_delta": 0.0025952040514030106
+            }
+          },
+          "gpu": "NVIDIA A10"
+        },
+        {
+          "seed": 3042,
+          "protocol": "paper_pca_p0001_top5_cap20_train_devsplit_persistent_lesion_context_mask",
+          "arm": "retrain",
+          "device": "cuda",
+          "precision": "bf16-autocast",
+          "lr": 1e-05,
+          "baseline_fit": {
+            "epochs_run": 13,
+            "best_epoch": 5,
+            "best_dev_loss": 1.6723249495029449,
+            "seconds_per_epoch": 8.10147606409513
+          },
+          "role_fits": {
+            "Agent": {
+              "epochs_run": 13,
+              "best_epoch": 5,
+              "best_dev_loss": 1.6940631866455078,
+              "seconds_per_epoch": 8.477860872562115
+            },
+            "Location": {
+              "epochs_run": 13,
+              "best_epoch": 5,
+              "best_dev_loss": 1.6578824877738954,
+              "seconds_per_epoch": 8.34490992472722
+            },
+            "Time": {
+              "epochs_run": 13,
+              "best_epoch": 5,
+              "best_dev_loss": 1.667307871580124,
+              "seconds_per_epoch": 8.480503907570473
+            },
+            "Manner": {
+              "epochs_run": 14,
+              "best_epoch": 6,
+              "best_dev_loss": 1.6673358887434007,
+              "seconds_per_epoch": 8.475357447351728
+            }
+          },
+          "ablation": {
+            "Agent": {
+              "n_neurons": 74,
+              "baseline": 0.5612370843783294,
+              "ablated": 0.5470657861478151,
+              "delta": -0.014171298230514329,
+              "overall_baseline": 0.5536022230079894,
+              "overall_ablated": 0.5577436315685111,
+              "overall_delta": 0.004141408560521698
+            },
+            "Location": {
+              "n_neurons": 11,
+              "baseline": 0.5753470183926173,
+              "ablated": 0.5686694174517088,
+              "delta": -0.0066776009409084125,
+              "overall_baseline": 0.5536022230079894,
+              "overall_ablated": 0.5601155831768518,
+              "overall_delta": 0.006513360168862392
+            },
+            "Time": {
+              "n_neurons": 38,
+              "baseline": 0.6561754163022765,
+              "ablated": 0.6259208934617365,
+              "delta": -0.030254522840539977,
+              "overall_baseline": 0.5536022230079894,
+              "overall_ablated": 0.5507796035165401,
+              "overall_delta": -0.002822619491449352
+            },
+            "Manner": {
+              "n_neurons": 25,
+              "baseline": 0.587911804600681,
+              "ablated": 0.6142459978743812,
+              "delta": 0.026334193273700124,
+              "overall_baseline": 0.5536022230079894,
+              "overall_ablated": 0.5642094115290642,
+              "overall_delta": 0.010607188521074784
+            }
+          },
+          "random_control": {
+            "Agent": {
+              "n_neurons": 74,
+              "baseline": 0.5612370843783294,
+              "ablated": 0.552517115819653,
+              "delta": -0.008719968558676405,
+              "overall_baseline": 0.5536022230079894,
+              "overall_ablated": 0.555896532591272,
+              "overall_delta": 0.0022943095832825833
+            },
+            "Location": {
+              "n_neurons": 11,
+              "baseline": 0.5753470183926173,
+              "ablated": 0.5941065002458091,
+              "delta": 0.018759481853191873,
+              "overall_baseline": 0.5536022230079894,
+              "overall_ablated": 0.552286693561905,
+              "overall_delta": -0.0013155294460844846
+            },
+            "Time": {
+              "n_neurons": 38,
+              "baseline": 0.6561754163022765,
+              "ablated": 0.6805689479861019,
+              "delta": 0.02439353168382541,
+              "overall_baseline": 0.5536022230079894,
+              "overall_ablated": 0.5675307769761262,
+              "overall_delta": 0.013928553968136748
+            },
+            "Manner": {
+              "n_neurons": 25,
+              "baseline": 0.587911804600681,
+              "ablated": 0.6053108325621688,
+              "delta": 0.017399027961487734,
+              "overall_baseline": 0.5536022230079894,
+              "overall_ablated": 0.5553299315082847,
+              "overall_delta": 0.0017277085002952441
+            }
+          },
+          "gpu": "NVIDIA A10"
+        },
+        {
+          "seed": 4042,
+          "protocol": "paper_pca_p0001_top5_cap20_train_devsplit_persistent_lesion_context_mask",
+          "arm": "retrain",
+          "device": "cuda",
+          "precision": "bf16-autocast",
+          "lr": 1e-05,
+          "baseline_fit": {
+            "epochs_run": 13,
+            "best_epoch": 5,
+            "best_dev_loss": 1.7199298650026322,
+            "seconds_per_epoch": 8.061101289895864
+          },
+          "role_fits": {
+            "Agent": {
+              "epochs_run": 13,
+              "best_epoch": 5,
+              "best_dev_loss": 1.7164986848831176,
+              "seconds_per_epoch": 8.438817427708553
+            },
+            "Location": {
+              "epochs_run": 13,
+              "best_epoch": 5,
+              "best_dev_loss": 1.7271606355905533,
+              "seconds_per_epoch": 8.311123041006235
+            },
+            "Time": {
+              "epochs_run": 13,
+              "best_epoch": 5,
+              "best_dev_loss": 1.725769692659378,
+              "seconds_per_epoch": 8.45148596396813
+            },
+            "Manner": {
+              "epochs_run": 15,
+              "best_epoch": 7,
+              "best_dev_loss": 1.7334685444831848,
+              "seconds_per_epoch": 8.445790243148803
+            }
+          },
+          "ablation": {
+            "Agent": {
+              "n_neurons": 74,
+              "baseline": 0.549528520171398,
+              "ablated": 0.5340349389952405,
+              "delta": -0.015493581176157512,
+              "overall_baseline": 0.5462304355067965,
+              "overall_ablated": 0.5414696677736804,
+              "overall_delta": -0.004760767733116067
+            },
+            "Location": {
+              "n_neurons": 11,
+              "baseline": 0.6393925331245758,
+              "ablated": 0.6255851599422027,
+              "delta": -0.013807373182373128,
+              "overall_baseline": 0.5462304355067965,
+              "overall_ablated": 0.5477225947451819,
+              "overall_delta": 0.0014921592383854154
+            },
+            "Time": {
+              "n_neurons": 38,
+              "baseline": 0.6121053395247783,
+              "ablated": 0.6158968141188838,
+              "delta": 0.0037914745941054484,
+              "overall_baseline": 0.5462304355067965,
+              "overall_ablated": 0.5417670944575026,
+              "overall_delta": -0.004463341049293912
+            },
+            "Manner": {
+              "n_neurons": 25,
+              "baseline": 0.5459625999991005,
+              "ablated": 0.5510230817067135,
+              "delta": 0.005060481707613085,
+              "overall_baseline": 0.5462304355067965,
+              "overall_ablated": 0.57104451465952,
+              "overall_delta": 0.02481407915272349
+            }
+          },
+          "random_control": {
+            "Agent": {
+              "n_neurons": 74,
+              "baseline": 0.549528520171398,
+              "ablated": 0.5445014340319208,
+              "delta": -0.0050270861394772215,
+              "overall_baseline": 0.5462304355067965,
+              "overall_ablated": 0.5445440444784523,
+              "overall_delta": -0.0016863910283442252
+            },
+            "Location": {
+              "n_neurons": 11,
+              "baseline": 0.6393925331245758,
+              "ablated": 0.6255779163687826,
+              "delta": -0.013814616755793208,
+              "overall_baseline": 0.5462304355067965,
+              "overall_ablated": 0.5434280795444878,
+              "overall_delta": -0.0028023559623087113
+            },
+            "Time": {
+              "n_neurons": 38,
+              "baseline": 0.6121053395247783,
+              "ablated": 0.6058509318426253,
+              "delta": -0.006254407682153018,
+              "overall_baseline": 0.5462304355067965,
+              "overall_ablated": 0.5455856355419088,
+              "overall_delta": -0.0006447999648877545
+            },
+            "Manner": {
+              "n_neurons": 25,
+              "baseline": 0.5459625999991005,
+              "ablated": 0.5288074189491868,
+              "delta": -0.017155181049913648,
+              "overall_baseline": 0.5462304355067965,
+              "overall_ablated": 0.5448639055804602,
+              "overall_delta": -0.0013665299263363462
+            }
+          },
+          "gpu": "NVIDIA A10"
+        }
+      ]
+    }
+  },
+  "incomplete": {},
+  "merged": "2026-11-01T17:44:34Z",
+  "failures": [],
+  "labels": "srl_labels_allennlp.json"
+}

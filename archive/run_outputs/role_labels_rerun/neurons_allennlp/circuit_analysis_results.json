@@ -1,0 +1,4064 @@
+{
+  "labels": "figures/circuit/srl_labels_allennlp.json",
+  "checkpoint": "pretrained",
+  "rows": "train (selection), validation (co-activation)",
+  "n_components": 10,
+  "n_train": 5563,
+  "n_val": 2108,
+  "tiny_pca_neurons": {
+    "all_selective_neurons": {
+      "0": [
+        {
+          "neuron_idx": 444,
+          "best_role": "Location",
+          "loading": 0.20570904010221583,
+          "pc_idx": 4,
+          "f_stat": 175.97236007428916,
+          "p_value": 4.429405967125267e-236,
+          "zscore": 0.12317288118844183,
+          "selectivity": 1.5536584854125977
+        },
+        {
+          "neuron_idx": 161,
+          "best_role": "Agent",
+          "loading": -0.2051313598173494,
+          "pc_idx": 4,
+          "f_stat": 175.97236007428916,
+          "p_value": 4.429405967125267e-236,
+          "zscore": 0.3776901402861671,
+          "selectivity": 3.5563273429870605
+        },
+        {
+          "neuron_idx": 128,
+          "best_role": "Time",
+          "loading": -0.17303984098148328,
+          "pc_idx": 4,
+          "f_stat": 175.97236007428916,
+          "p_value": 4.429405967125267e-236,
+          "zscore": 1.1357459730567312,
+          "selectivity": 5.881103515625
+        },
+        {
+          "neuron_idx": 414,
+          "best_role": "Time",
+          "loading": -0.16383372916780134,
+          "pc_idx": 4,
+          "f_stat": 175.97236007428916,
+          "p_value": 4.429405967125267e-236,
+          "zscore": 0.9287814546963129,
+          "selectivity": 12.074918746948242
+        },
+        {
+          "neuron_idx": 196,
+          "best_role": "Agent",
+          "loading": 0.15451203238355343,
+          "pc_idx": 4,
+          "f_stat": 175.97236007428916,
+          "p_value": 4.429405967125267e-236,
+          "zscore": 0.2137759380657591,
+          "selectivity": 1.6044033765792847
+        },
+        {
+          "neuron_idx": 221,
+          "best_role": "Agent",
+          "loading": 0.4593101153812756,
+          "pc_idx": 1,
+          "f_stat": 135.68574625474324,
+          "p_value": 4.019561645745422e-185,
+          "zscore": 0.4758799152613159,
+          "selectivity": 5.315103530883789
+        },
+        {
+          "neuron_idx": 454,
+          "best_role": "Agent",
+          "loading": 0.32779071903858065,
+          "pc_idx": 1,
+          "f_stat": 135.68574625474324,
+          "p_value": 4.019561645745422e-185,
+          "zscore": 0.47269411358540386,
+          "selectivity": 2.860917568206787
+        },
+        {
+          "neuron_idx": 384,
+          "best_role": "Agent",
+          "loading": 0.31344102181182604,
+          "pc_idx": 1,
+          "f_stat": 135.68574625474324,
+          "p_value": 4.019561645745422e-185,
+          "zscore": 0.6815788550723498,
+          "selectivity": 4.046473026275635
+        },
+        {
+          "neuron_idx": 19,
+          "best_role": "Agent",
+          "loading": 0.2123868320840865,
+          "pc_idx": 1,
+          "f_stat": 135.68574625474324,
+          "p_value": 4.019561645745422e-185,
+          "zscore": 0.43850604907694757,
+          "selectivity": -6.385103702545166
+        },
+        {
+          "neuron_idx": 213,
+          "best_role": "Agent",
+          "loading": 0.20138143947182707,
+          "pc_idx": 1,
+          "f_stat": 135.68574625474324,
+          "p_value": 4.019561645745422e-185,
+          "zscore": 0.5567409973914054,
+          "selectivity": 3.9278459548950195
+        },
+        {
+          "neuron_idx": 396,
+          "best_role": "Agent",
+          "loading": 0.158625441335233,
+          "pc_idx": 5,
+          "f_stat": 72.93904291999,
+          "p_value": 2.1820834550191624e-101,
+          "zscore": 0.537490317298434,
+          "selectivity": 2.917558431625366
+        },
+        {
+          "neuron_idx": 140,
+          "best_role": "Agent",
+          "loading": 0.14058523898398514,
+          "pc_idx": 5,
+          "f_stat": 72.93904291999,
+          "p_value": 2.1820834550191624e-101,
+          "zscore": 0.20514445240148435,
+          "selectivity": 3.052213668823242
+        },
+        {
+          "neuron_idx": 400,
+          "best_role": "Manner",
+          "loading": -0.13942738353849224,
+          "pc_idx": 5,
+          "f_stat": 72.93904291999,
+          "p_value": 2.1820834550191624e-101,
+          "zscore": 1.516714072607731,
+          "selectivity": -18.148103713989258
+        },
+        {
+          "neuron_idx": 21,
+          "best_role": "Agent",
+          "loading": 0.13111343534663197,
+          "pc_idx": 5,
+          "f_stat": 72.93904291999,
+          "p_value": 2.1820834550191624e-101,
+          "zscore": 0.08768297580230341,
+          "selectivity": 1.3770089149475098
+        },
+        {
+          "neuron_idx": 402,
+          "best_role": "Agent",
+          "loading": 0.12805267525197866,
+          "pc_idx": 5,
+          "f_stat": 72.93904291999,
+          "p_value": 2.1820834550191624e-101,
+          "zscore": 0.407200162674686,
+          "selectivity": 1.6966978311538696
+        },
+        {
+          "neuron_idx": 266,
+          "best_role": "Agent",
+          "loading": 0.11485343335597376,
+          "pc_idx": 0,
+          "f_stat": 45.337418165080045,
+          "p_value": 8.116002170173512e-63,
+          "zscore": 0.20787155764811036,
+          "selectivity": 1.4565348625183105
+        },
+        {
+          "neuron_idx": 496,
+          "best_role": "Agent",
+          "loading": 0.11278787229573478,
+          "pc_idx": 0,
+          "f_stat": 45.337418165080045,
+          "p_value": 8.116002170173512e-63,
+          "zscore": 0.2128386706440056,
+          "selectivity": 1.7031080722808838
+        },
+        {
+          "neuron_idx": 26,
+          "best_role": "Agent",
+          "loading": 0.1124382978771318,
+          "pc_idx": 0,
+          "f_stat": 45.337418165080045,
+          "p_value": 8.116002170173512e-63,
+          "zscore": 0.2869235265969899,
+          "selectivity": 8.28977108001709
+        },
+        {
+          "neuron_idx": 388,
+          "best_role": "Agent",
+          "loading": 0.1115841494297359,
+          "pc_idx": 0,
+          "f_stat": 45.337418165080045,
+          "p_value": 8.116002170173512e-63,
+          "zscore": 0.22548894747452186,
+          "selectivity": 1.742982268333435
+        },
+        {
+          "neuron_idx": 294,
+          "best_role": "Agent",
+          "loading": 0.10895692145909254,
+          "pc_idx": 0,
+          "f_stat": 45.337418165080045,
+          "p_value": 8.116002170173512e-63,
+          "zscore": 0.3396581220580961,
+          "selectivity": 3.463599443435669
+        }
+      ],
+      "1": [
+        {
+          "neuron_idx": 416,
+          "best_role": "Recipient",
+          "loading": 0.2371186983046303,
+          "pc_idx": 6,
+          "f_stat": 128.83697036966095,
+          "p_value": 3.0150906256782087e-176,
+          "zscore": 0.1964190444435274,
+          "selectivity": -1.2322508096694946
+        },
+        {
+          "neuron_idx": 152,
+          "best_role": "Time",
+          "loading": -0.23606015296538432,
+          "pc_idx": 6,
+          "f_stat": 128.83697036966095,
+          "p_value": 3.0150906256782087e-176,
+          "zscore": 1.0221253511343789,
+          "selectivity": 4.587362289428711
+        },
+        {
+          "neuron_idx": 137,
+          "best_role": "Time",
+          "loading": 0.1980820884160702,
+          "pc_idx": 6,
+          "f_stat": 128.83697036966095,
+          "p_value": 3.0150906256782087e-176,
+          "zscore": 0.6679094173714167,
+          "selectivity": 2.432004451751709
+        },
+        {
+          "neuron_idx": 58,
+          "best_role": "Theme",
+          "loading": 0.1966815624463708,
+          "pc_idx": 6,
+          "f_stat": 128.83697036966095,
+          "p_value": 3.0150906256782087e-176,
+          "zscore": 0.21893539974838278,
+          "selectivity": 1.5727035999298096
+        },
+        {
+          "neuron_idx": 341,
+          "best_role": "Theme",
+          "loading": 0.18470416191082853,
+          "pc_idx": 6,
+          "f_stat": 128.83697036966095,
+          "p_value": 3.0150906256782087e-176,
+          "zscore": 0.13778579102012947,
+          "selectivity": 1.2998734712600708
+        },
+        {
+          "neuron_idx": 429,
+          "best_role": "Agent",
+          "loading": 0.26170460231683895,
+          "pc_idx": 2,
+          "f_stat": 119.33637968269699,
+          "p_value": 7.872493803270366e-164,
+          "zscore": 0.3976386081653304,
+          "selectivity": 10.364485740661621
+        },
+        {
+          "neuron_idx": 339,
+          "best_role": "Agent",
+          "loading": 0.21014598305457544,
+          "pc_idx": 2,
+          "f_stat": 119.33637968269699,
+          "p_value": 7.872493803270366e-164,
+          "zscore": 0.3816347465841613,
+          "selectivity": 4.805716037750244
+        },
+        {
+          "neuron_idx": 201,
+          "best_role": "Agent",
+          "loading": 0.20136678174785935,
+          "pc_idx": 2,
+          "f_stat": 119.33637968269699,
+          "p_value": 7.872493803270366e-164,
+          "zscore": 0.4680395084322985,
+          "selectivity": 1.8519076108932495
+        },
+        {
+          "neuron_idx": 7,
+          "best_role": "Agent",
+          "loading": 0.16145317123798508,
+          "pc_idx": 2,
+          "f_stat": 119.33637968269699,
+          "p_value": 7.872493803270366e-164,
+          "zscore": 0.36690738958009883,
+          "selectivity": -0.11405966430902481
+        },
+        {
+          "neuron_idx": 384,
+          "best_role": "Time",
+          "loading": -0.15778983270285657,
+          "pc_idx": 2,
+          "f_stat": 119.33637968269699,
+          "p_value": 7.872493803270366e-164,
+          "zscore": 0.45331533609615116,
+          "selectivity": 1.8740898370742798
+        },
+        {
+          "neuron_idx": 186,
+          "best_role": "Agent",
+          "loading": 0.2809368461024518,
+          "pc_idx": 1,
+          "f_stat": 87.91549348015948,
+          "p_value": 7.111938580597873e-122,
+          "zscore": 0.49070055435051496,
+          "selectivity": 2.823080539703369
+        },
+        {
+          "neuron_idx": 440,
+          "best_role": "Time",
+          "loading": -0.2674753632217618,
+          "pc_idx": 1,
+          "f_stat": 87.91549348015948,
+          "p_value": 7.111938580597873e-122,
+          "zscore": 0.8809972264861508,
+          "selectivity": 2.9173099994659424
+        },
+        {
+          "neuron_idx": 158,
+          "best_role": "Time",
+          "loading": -0.21916973513586543,
+          "pc_idx": 1,
+          "f_stat": 87.91549348015948,
+          "p_value": 7.111938580597873e-122,
+          "zscore": 0.7369948380391783,
+          "selectivity": 2.5008773803710938
+        },
+        {
+          "neuron_idx": 41,
+          "best_role": "Theme",
+          "loading": 0.1979803870218315,
+          "pc_idx": 1,
+          "f_stat": 87.91549348015948,
+          "p_value": 7.111938580597873e-122,
+          "zscore": 0.11054430493294616,
+          "selectivity": 1.4105634689331055
+        },
+        {
+          "neuron_idx": 409,
+          "best_role": "Agent",
+          "loading": -0.15765560229198758,
+          "pc_idx": 1,
+          "f_stat": 87.91549348015948,
+          "p_value": 7.111938580597873e-122,
+          "zscore": 0.1802998175509897,
+          "selectivity": 1.1562409400939941
+        },
+        {
+          "neuron_idx": 200,
+          "best_role": "Agent",
+          "loading": 0.21978927708663584,
+          "pc_idx": 0,
+          "f_stat": 51.44748217916259,
+          "p_value": 1.9239689660397987e-71,
+          "zscore": 0.48493571932051466,
+          "selectivity": 2.0353760719299316
+        },
+        {
+          "neuron_idx": 378,
+          "best_role": "Time",
+          "loading": 0.19321997091975085,
+          "pc_idx": 0,
+          "f_stat": 51.44748217916259,
+          "p_value": 1.9239689660397987e-71,
+          "zscore": 0.5548126868167729,
+          "selectivity": 1.8593136072158813
+        },
+        {
+          "neuron_idx": 94,
+          "best_role": "Manner",
+          "loading": -0.16654858925156832,
+          "pc_idx": 0,
+          "f_stat": 51.44748217916259,
+          "p_value": 1.9239689660397987e-71,
+          "zscore": 0.4834353207582882,
+          "selectivity": 2.054734468460083
+        },
+        {
+          "neuron_idx": 335,
+          "best_role": "Agent",
+          "loading": 0.1165973126801135,
+          "pc_idx": 0,
+          "f_stat": 51.44748217916259,
+          "p_value": 1.9239689660397987e-71,
+          "zscore": 0.3367295631902708,
+          "selectivity": 1.7177180051803589
+        },
+        {
+          "neuron_idx": 40,
+          "best_role": "Manner",
+          "loading": -0.10911614131355314,
+          "pc_idx": 0,
+          "f_stat": 51.44748217916259,
+          "p_value": 1.9239689660397987e-71,
+          "zscore": 0.561310090003983,
+          "selectivity": 3.020822286605835
+        }
+      ]
+    }
+  },
+  "small_pca_neurons": {
+    "all_selective_neurons": {
+      "0": [
+        {
+          "neuron_idx": 45,
+          "best_role": "Agent",
+          "loading": 0.35222358441523294,
+          "pc_idx": 1,
+          "f_stat": 140.55576361489403,
+          "p_value": 2.1455132873360214e-191,
+          "zscore": 0.49735900310920733,
+          "selectivity": 2.431814193725586
+        },
+        {
+          "neuron_idx": 51,
+          "best_role": "Agent",
+          "loading": 0.29688316527445796,
+          "pc_idx": 1,
+          "f_stat": 140.55576361489403,
+          "p_value": 2.1455132873360214e-191,
+          "zscore": 0.42472969598639143,
+          "selectivity": 3.871976613998413
+        },
+        {
+          "neuron_idx": 575,
+          "best_role": "Agent",
+          "loading": 0.2663082233220917,
+          "pc_idx": 1,
+          "f_stat": 140.55576361489403,
+          "p_value": 2.1455132873360214e-191,
+          "zscore": 0.32200469808904136,
+          "selectivity": 2.210897445678711
+        },
+        {
+          "neuron_idx": 291,
+          "best_role": "Agent",
+          "loading": 0.21999892807402227,
+          "pc_idx": 1,
+          "f_stat": 140.55576361489403,
+          "p_value": 2.1455132873360214e-191,
+          "zscore": 0.46937625256105225,
+          "selectivity": 5.762847423553467
+        },
+        {
+          "neuron_idx": 41,
+          "best_role": "Agent",
+          "loading": 0.20934142377346934,
+          "pc_idx": 1,
+          "f_stat": 140.55576361489403,
+          "p_value": 2.1455132873360214e-191,
+          "zscore": 0.49726233290368543,
+          "selectivity": 5.941594123840332
+        },
+        {
+          "neuron_idx": 860,
+          "best_role": "Location",
+          "loading": 0.2512872358769137,
+          "pc_idx": 2,
+          "f_stat": 119.0572431691072,
+          "p_value": 1.831453323884234e-163,
+          "zscore": 0.22767802094206493,
+          "selectivity": 1.4199228286743164
+        },
+        {
+          "neuron_idx": 303,
+          "best_role": "Location",
+          "loading": -0.16440052091464544,
+          "pc_idx": 2,
+          "f_stat": 119.0572431691072,
+          "p_value": 1.831453323884234e-163,
+          "zscore": 0.8002181066683525,
+          "selectivity": 2.445531129837036
+        },
+        {
+          "neuron_idx": 633,
+          "best_role": "Agent",
+          "loading": 0.16005559327145633,
+          "pc_idx": 2,
+          "f_stat": 119.0572431691072,
+          "p_value": 1.831453323884234e-163,
+          "zscore": 0.16091472901436682,
+          "selectivity": 1.639065146446228
+        },
+        {
+          "neuron_idx": 665,
+          "best_role": "Time",
+          "loading": -0.14433182544976272,
+          "pc_idx": 2,
+          "f_stat": 119.0572431691072,
+          "p_value": 1.831453323884234e-163,
+          "zscore": 1.7783050706427437,
+          "selectivity": -31.353668212890625
+        },
+        {
+          "neuron_idx": 911,
+          "best_role": "Location",
+          "loading": 0.14321185774848796,
+          "pc_idx": 2,
+          "f_stat": 119.0572431691072,
+          "p_value": 1.831453323884234e-163,
+          "zscore": 0.22472892480865322,
+          "selectivity": 1.3952680826187134
+        },
+        {
+          "neuron_idx": 257,
+          "best_role": "Agent",
+          "loading": 0.18470093422403513,
+          "pc_idx": 4,
+          "f_stat": 90.83215094081355,
+          "p_value": 7.926312767803246e-126,
+          "zscore": 0.5202486649756103,
+          "selectivity": 3.3181357383728027
+        },
+        {
+          "neuron_idx": 969,
+          "best_role": "Agent",
+          "loading": -0.17311443117050362,
+          "pc_idx": 4,
+          "f_stat": 90.83215094081355,
+          "p_value": 7.926312767803246e-126,
+          "zscore": 0.26276941506878615,
+          "selectivity": 3.14174222946167
+        },
+        {
+          "neuron_idx": 747,
+          "best_role": "Agent",
+          "loading": 0.17199133399949362,
+          "pc_idx": 4,
+          "f_stat": 90.83215094081355,
+          "p_value": 7.926312767803246e-126,
+          "zscore": 0.5549706711546246,
+          "selectivity": 1.7802451848983765
+        },
+        {
+          "neuron_idx": 234,
+          "best_role": "Time",
+          "loading": 0.12567441792461562,
+          "pc_idx": 4,
+          "f_stat": 90.83215094081355,
+          "p_value": 7.926312767803246e-126,
+          "zscore": 1.315942240702411,
+          "selectivity": -27.957738876342773
+        },
+        {
+          "neuron_idx": 292,
+          "best_role": "Location",
+          "loading": 0.12421108925293832,
+          "pc_idx": 4,
+          "f_stat": 90.83215094081355,
+          "p_value": 7.926312767803246e-126,
+          "zscore": 0.146696561488256,
+          "selectivity": 1.5970568656921387
+        },
+        {
+          "neuron_idx": 327,
+          "best_role": "Manner",
+          "loading": -0.22615339259223163,
+          "pc_idx": 6,
+          "f_stat": 74.55194183890706,
+          "p_value": 1.310111327396759e-103,
+          "zscore": 1.7155338204869799,
+          "selectivity": -23.036653518676758
+        },
+        {
+          "neuron_idx": 650,
+          "best_role": "Agent",
+          "loading": -0.1324144307076715,
+          "pc_idx": 6,
+          "f_stat": 74.55194183890706,
+          "p_value": 1.310111327396759e-103,
+          "zscore": 0.37191681875937893,
+          "selectivity": 1.911022424697876
+        },
+        {
+          "neuron_idx": 563,
+          "best_role": "Manner",
+          "loading": -0.13060722646983872,
+          "pc_idx": 6,
+          "f_stat": 74.55194183890706,
+          "p_value": 1.310111327396759e-103,
+          "zscore": 0.9829550461574476,
+          "selectivity": -9.944470405578613
+        },
+        {
+          "neuron_idx": 349,
+          "best_role": "Agent",
+          "loading": 0.11478630234271436,
+          "pc_idx": 6,
+          "f_stat": 74.55194183890706,
+          "p_value": 1.310111327396759e-103,
+          "zscore": 0.4148817569253362,
+          "selectivity": 5.140444755554199
+        },
+        {
+          "neuron_idx": 888,
+          "best_role": "Agent",
+          "loading": -0.1113262674836644,
+          "pc_idx": 6,
+          "f_stat": 74.55194183890706,
+          "p_value": 1.310111327396759e-103,
+          "zscore": 0.4511014860800689,
+          "selectivity": 3.9420082569122314
+        }
+      ],
+      "1": [
+        {
+          "neuron_idx": 452,
+          "best_role": "Agent",
+          "loading": 0.3964462844605499,
+          "pc_idx": 1,
+          "f_stat": 174.05304930611484,
+          "p_value": 1.0638407839205866e-233,
+          "zscore": 0.32361032700375814,
+          "selectivity": 3.871222496032715
+        },
+        {
+          "neuron_idx": 363,
+          "best_role": "Agent",
+          "loading": 0.3097273932830506,
+          "pc_idx": 1,
+          "f_stat": 174.05304930611484,
+          "p_value": 1.0638407839205866e-233,
+          "zscore": 0.2715433086914853,
+          "selectivity": 4.684507369995117
+        },
+        {
+          "neuron_idx": 188,
+          "best_role": "Time",
+          "loading": -0.247651955151573,
+          "pc_idx": 1,
+          "f_stat": 174.05304930611484,
+          "p_value": 1.0638407839205866e-233,
+          "zscore": 1.175682058908227,
+          "selectivity": 4.510941028594971
+        },
+        {
+          "neuron_idx": 895,
+          "best_role": "Time",
+          "loading": -0.24084244715260422,
+          "pc_idx": 1,
+          "f_stat": 174.05304930611484,
+          "p_value": 1.0638407839205866e-233,
+          "zscore": 1.2656052208221003,
+          "selectivity": 7.671967506408691
+        },
+        {
+          "neuron_idx": 343,
+          "best_role": "Agent",
+          "loading": 0.22937184906737612,
+          "pc_idx": 1,
+          "f_stat": 174.05304930611484,
+          "p_value": 1.0638407839205866e-233,
+          "zscore": 0.4271342246927469,
+          "selectivity": -74.69451904296875
+        },
+        {
+          "neuron_idx": 198,
+          "best_role": "Location",
+          "loading": 0.534519385949458,
+          "pc_idx": 4,
+          "f_stat": 133.75978484688238,
+          "p_value": 1.2404940331217349e-182,
+          "zscore": 0.16189028479919482,
+          "selectivity": 1.4061018228530884
+        },
+        {
+          "neuron_idx": 639,
+          "best_role": "Location",
+          "loading": 0.26723468712991705,
+          "pc_idx": 4,
+          "f_stat": 133.75978484688238,
+          "p_value": 1.2404940331217349e-182,
+          "zscore": 0.10039416279184192,
+          "selectivity": 1.5561505556106567
+        },
+        {
+          "neuron_idx": 593,
+          "best_role": "Manner",
+          "loading": -0.20534626371196138,
+          "pc_idx": 4,
+          "f_stat": 133.75978484688238,
+          "p_value": 1.2404940331217349e-182,
+          "zscore": 1.8885540470650066,
+          "selectivity": -421.30279541015625
+        },
+        {
+          "neuron_idx": 264,
+          "best_role": "Agent",
+          "loading": 0.19171805926321495,
+          "pc_idx": 4,
+          "f_stat": 133.75978484688238,
+          "p_value": 1.2404940331217349e-182,
+          "zscore": 0.6834390266320604,
+          "selectivity": 3.6329238414764404
+        },
+        {
+          "neuron_idx": 945,
+          "best_role": "Location",
+          "loading": 0.15589880835792175,
+          "pc_idx": 4,
+          "f_stat": 133.75978484688238,
+          "p_value": 1.2404940331217349e-182,
+          "zscore": 0.25916758061821343,
+          "selectivity": 3.0594236850738525
+        },
+        {
+          "neuron_idx": 524,
+          "best_role": "Time",
+          "loading": 0.28869553784245167,
+          "pc_idx": 0,
+          "f_stat": 79.01333166308518,
+          "p_value": 9.804095017936155e-110,
+          "zscore": 0.9479396280948442,
+          "selectivity": 5.3049750328063965
+        },
+        {
+          "neuron_idx": 461,
+          "best_role": "Time",
+          "loading": 0.13440082153676045,
+          "pc_idx": 0,
+          "f_stat": 79.01333166308518,
+          "p_value": 9.804095017936155e-110,
+          "zscore": 1.1521836510552839,
+          "selectivity": -34.110008239746094
+        },
+        {
+          "neuron_idx": 903,
+          "best_role": "Time",
+          "loading": 0.1317382136647114,
+          "pc_idx": 0,
+          "f_stat": 79.01333166308518,
+          "p_value": 9.804095017936155e-110,
+          "zscore": 0.4296261162950388,
+          "selectivity": 2.6258633136749268
+        },
+        {
+          "neuron_idx": 638,
+          "best_role": "Time",
+          "loading": 0.12002430821089075,
+          "pc_idx": 0,
+          "f_stat": 79.01333166308518,
+          "p_value": 9.804095017936155e-110,
+          "zscore": 0.7101247189777928,
+          "selectivity": 4.289868354797363
+        },
+        {
+          "neuron_idx": 417,
+          "best_role": "Agent",
+          "loading": 0.11798050690785417,
+          "pc_idx": 0,
+          "f_stat": 79.01333166308518,
+          "p_value": 9.804095017936155e-110,
+          "zscore": 0.36298729204142854,
+          "selectivity": -16.43331527709961
+        },
+        {
+          "neuron_idx": 739,
+          "best_role": "Manner",
+          "loading": 0.3118058582651439,
+          "pc_idx": 5,
+          "f_stat": 77.84268029546745,
+          "p_value": 3.94549636683705e-108,
+          "zscore": 2.254218686811922,
+          "selectivity": -47.38481903076172
+        },
+        {
+          "neuron_idx": 817,
+          "best_role": "Time",
+          "loading": -0.1601857615961172,
+          "pc_idx": 5,
+          "f_stat": 77.84268029546745,
+          "p_value": 3.94549636683705e-108,
+          "zscore": 1.2813976575014752,
+          "selectivity": -69.58889770507812
+        },
+        {
+          "neuron_idx": 210,
+          "best_role": "Location",
+          "loading": -0.15674938169300603,
+          "pc_idx": 5,
+          "f_stat": 77.84268029546745,
+          "p_value": 3.94549636683705e-108,
+          "zscore": 1.0042910044778803,
+          "selectivity": 216.9412384033203
+        },
+        {
+          "neuron_idx": 856,
+          "best_role": "Manner",
+          "loading": 0.15056308144305122,
+          "pc_idx": 5,
+          "f_stat": 77.84268029546745,
+          "p_value": 3.94549636683705e-108,
+          "zscore": 1.1870720267119468,
+          "selectivity": -2.7428839206695557
+        },
+        {
+          "neuron_idx": 826,
+          "best_role": "Time",
+          "loading": -0.12259709694455007,
+          "pc_idx": 5,
+          "f_stat": 77.84268029546745,
+          "p_value": 3.94549636683705e-108,
+          "zscore": 1.3796079298921375,
+          "selectivity": -28.10736656188965
+        }
+      ],
+      "2": [
+        {
+          "neuron_idx": 169,
+          "best_role": "Time",
+          "loading": 0.2831116631987435,
+          "pc_idx": 2,
+          "f_stat": 456.4239509631086,
+          "p_value": 0.0,
+          "zscore": 1.2773372636808293,
+          "selectivity": 6.573002815246582
+        },
+        {
+          "neuron_idx": 318,
+          "best_role": "Time",
+          "loading": 0.24526994804590962,
+          "pc_idx": 2,
+          "f_stat": 456.4239509631086,
+          "p_value": 0.0,
+          "zscore": 1.7397278034333599,
+          "selectivity": -49.12431716918945
+        },
+        {
+          "neuron_idx": 302,
+          "best_role": "Time",
+          "loading": 0.2267692527722817,
+          "pc_idx": 2,
+          "f_stat": 456.4239509631086,
+          "p_value": 0.0,
+          "zscore": 1.573963011736195,
+          "selectivity": 22.60028076171875
+        },
+        {
+          "neuron_idx": 161,
+          "best_role": "Time",
+          "loading": 0.17196912795607522,
+          "pc_idx": 2,
+          "f_stat": 456.4239509631086,
+          "p_value": 0.0,
+          "zscore": 1.565776541706091,
+          "selectivity": -11.855963706970215
+        },
+        {
+          "neuron_idx": 467,
+          "best_role": "Time",
+          "loading": 0.1717733785476872,
+          "pc_idx": 2,
+          "f_stat": 456.4239509631086,
+          "p_value": 0.0,
+          "zscore": 1.1842934887342842,
+          "selectivity": -33.70587921142578
+        },
+        {
+          "neuron_idx": 858,
+          "best_role": "Agent",
+          "loading": 0.23424865970694606,
+          "pc_idx": 3,
+          "f_stat": 85.64953910796447,
+          "p_value": 8.537225588697601e-119,
+          "zscore": 0.6463173887062138,
+          "selectivity": 3.58447003364563
+        },
+        {
+          "neuron_idx": 551,
+          "best_role": "Agent",
+          "loading": 0.2214644938594601,
+          "pc_idx": 3,
+          "f_stat": 85.64953910796447,
+          "p_value": 8.537225588697601e-119,
+          "zscore": 0.556608693586844,
+          "selectivity": 4.4620747566223145
+        },
+        {
+          "neuron_idx": 847,
+          "best_role": "Agent",
+          "loading": 0.20105581453269233,
+          "pc_idx": 3,
+          "f_stat": 85.64953910796447,
+          "p_value": 8.537225588697601e-119,
+          "zscore": 0.4502712581134936,
+          "selectivity": 2.5955841541290283
+        },
+        {
+          "neuron_idx": 349,
+          "best_role": "Agent",
+          "loading": -0.1887939866182763,
+          "pc_idx": 3,
+          "f_stat": 85.64953910796447,
+          "p_value": 8.537225588697601e-119,
+          "zscore": 0.16570183333946398,
+          "selectivity": 3.2003719806671143
+        },
+        {
+          "neuron_idx": 1,
+          "best_role": "Agent",
+          "loading": -0.174640438601278,
+          "pc_idx": 3,
+          "f_stat": 85.64953910796447,
+          "p_value": 8.537225588697601e-119,
+          "zscore": 0.3881434814425635,
+          "selectivity": 7.184042453765869
+        },
+        {
+          "neuron_idx": 959,
+          "best_role": "Location",
+          "loading": 0.3596988188506793,
+          "pc_idx": 1,
+          "f_stat": 68.22788767757523,
+          "p_value": 7.05981514506192e-95,
+          "zscore": 0.15169786920690662,
+          "selectivity": 1.4181678295135498
+        },
+        {
+          "neuron_idx": 963,
+          "best_role": "Location",
+          "loading": 0.3282882680729066,
+          "pc_idx": 1,
+          "f_stat": 68.22788767757523,
+          "p_value": 7.05981514506192e-95,
+          "zscore": 0.23688967265869773,
+          "selectivity": 1.6502617597579956
+        },
+        {
+          "neuron_idx": 496,
+          "best_role": "Theme",
+          "loading": 0.32224845878005165,
+          "pc_idx": 1,
+          "f_stat": 68.22788767757523,
+          "p_value": 7.05981514506192e-95,
+          "zscore": 0.11208795515424914,
+          "selectivity": 1.2100536823272705
+        },
+        {
+          "neuron_idx": 793,
+          "best_role": "Location",
+          "loading": 0.26465061719394745,
+          "pc_idx": 1,
+          "f_stat": 68.22788767757523,
+          "p_value": 7.05981514506192e-95,
+          "zscore": 0.16220554464386505,
+          "selectivity": 1.2941402196884155
+        },
+        {
+          "neuron_idx": 672,
+          "best_role": "Theme",
+          "loading": 0.1940724576071348,
+          "pc_idx": 1,
+          "f_stat": 68.22788767757523,
+          "p_value": 7.05981514506192e-95,
+          "zscore": 0.11351967559009093,
+          "selectivity": 1.3375388383865356
+        },
+        {
+          "neuron_idx": 1011,
+          "best_role": "Agent",
+          "loading": 0.318886794247074,
+          "pc_idx": 0,
+          "f_stat": 68.16388487146962,
+          "p_value": 8.658581622933837e-95,
+          "zscore": 0.4978457048464327,
+          "selectivity": 5.484461307525635
+        },
+        {
+          "neuron_idx": 357,
+          "best_role": "Agent",
+          "loading": 0.19898884410216405,
+          "pc_idx": 0,
+          "f_stat": 68.16388487146962,
+          "p_value": 8.658581622933837e-95,
+          "zscore": 0.2575004977275861,
+          "selectivity": 8.703914642333984
+        },
+        {
+          "neuron_idx": 241,
+          "best_role": "Time",
+          "loading": 0.1907601908938738,
+          "pc_idx": 0,
+          "f_stat": 68.16388487146962,
+          "p_value": 8.658581622933837e-95,
+          "zscore": 0.5553604409439724,
+          "selectivity": 19.983997344970703
+        },
+        {
+          "neuron_idx": 600,
+          "best_role": "Agent",
+          "loading": 0.15759413737448102,
+          "pc_idx": 0,
+          "f_stat": 68.16388487146962,
+          "p_value": 8.658581622933837e-95,
+          "zscore": 0.2861921122619993,
+          "selectivity": 4.540971755981445
+        },
+        {
+          "neuron_idx": 754,
+          "best_role": "Agent",
+          "loading": 0.15017793286735218,
+          "pc_idx": 0,
+          "f_stat": 68.16388487146962,
+          "p_value": 8.658581622933837e-95,
+          "zscore": 0.34187749440171356,
+          "selectivity": -1.168184757232666
+        }
+      ],
+      "3": [
+        {
+          "neuron_idx": 659,
+          "best_role": "Time",
+          "loading": 0.26610919735353933,
+          "pc_idx": 3,
+          "f_stat": 246.72764083265807,
+          "p_value": 0.0,
+          "zscore": 1.446268743995579,
+          "selectivity": 23.633888244628906
+        },
+        {
+          "neuron_idx": 721,
+          "best_role": "Time",
+          "loading": 0.22984524972597944,
+          "pc_idx": 3,
+          "f_stat": 246.72764083265807,
+          "p_value": 0.0,
+          "zscore": 1.1019586833858743,
+          "selectivity": 3.902998208999634
+        },
+        {
+          "neuron_idx": 321,
+          "best_role": "Agent",
+          "loading": -0.21215715863928455,
+          "pc_idx": 3,
+          "f_stat": 246.72764083265807,
+          "p_value": 0.0,
+          "zscore": 0.45614128704226287,
+          "selectivity": 1.7729817628860474
+        },
+        {
+          "neuron_idx": 449,
+          "best_role": "Time",
+          "loading": 0.19170059300019085,
+          "pc_idx": 3,
+          "f_stat": 246.72764083265807,
+          "p_value": 0.0,
+          "zscore": 1.3362316264415766,
+          "selectivity": -20.130680084228516
+        },
+        {
+          "neuron_idx": 27,
+          "best_role": "Theme",
+          "loading": -0.16109792350243612,
+          "pc_idx": 3,
+          "f_stat": 246.72764083265807,
+          "p_value": 0.0,
+          "zscore": 0.10952850497253405,
+          "selectivity": 1.9292490482330322
+        },
+        {
+          "neuron_idx": 398,
+          "best_role": "Agent",
+          "loading": 0.3223603686680898,
+          "pc_idx": 0,
+          "f_stat": 124.18370429063955,
+          "p_value": 3.511696263669983e-170,
+          "zscore": 0.7053783236292026,
+          "selectivity": 2.9864346981048584
+        },
+        {
+          "neuron_idx": 445,
+          "best_role": "Agent",
+          "loading": 0.29173873859440325,
+          "pc_idx": 0,
+          "f_stat": 124.18370429063955,
+          "p_value": 3.511696263669983e-170,
+          "zscore": 0.7020341985457269,
+          "selectivity": 3.627821445465088
+        },
+        {
+          "neuron_idx": 513,
+          "best_role": "Agent",
+          "loading": 0.24863858296967792,
+          "pc_idx": 0,
+          "f_stat": 124.18370429063955,
+          "p_value": 3.511696263669983e-170,
+          "zscore": 0.64492711683416,
+          "selectivity": 3.382138252258301
+        },
+        {
+          "neuron_idx": 52,
+          "best_role": "Agent",
+          "loading": 0.24031754097816468,
+          "pc_idx": 0,
+          "f_stat": 124.18370429063955,
+          "p_value": 3.511696263669983e-170,
+          "zscore": 0.48076266849624766,
+          "selectivity": 3.234130620956421
+        },
+        {
+          "neuron_idx": 416,
+          "best_role": "Agent",
+          "loading": 0.21746586632657647,
+          "pc_idx": 0,
+          "f_stat": 124.18370429063955,
+          "p_value": 3.511696263669983e-170,
+          "zscore": 0.6026057467418997,
+          "selectivity": 3.1096532344818115
+        },
+        {
+          "neuron_idx": 815,
+          "best_role": "Location",
+          "loading": 0.3075670834608461,
+          "pc_idx": 2,
+          "f_stat": 68.56165876991008,
+          "p_value": 2.435360159524396e-95,
+          "zscore": 0.20058324106566386,
+          "selectivity": 1.7485878467559814
+        },
+        {
+          "neuron_idx": 86,
+          "best_role": "Manner",
+          "loading": -0.2936668130559286,
+          "pc_idx": 2,
+          "f_stat": 68.56165876991008,
+          "p_value": 2.435360159524396e-95,
+          "zscore": 0.46370784334343074,
+          "selectivity": 1.3773475885391235
+        },
+        {
+          "neuron_idx": 580,
+          "best_role": "Theme",
+          "loading": 0.2786663581083851,
+          "pc_idx": 2,
+          "f_stat": 68.56165876991008,
+          "p_value": 2.435360159524396e-95,
+          "zscore": 0.13515245033521123,
+          "selectivity": 1.248083472251892
+        },
+        {
+          "neuron_idx": 546,
+          "best_role": "Recipient",
+          "loading": -0.21007198530007748,
+          "pc_idx": 2,
+          "f_stat": 68.56165876991008,
+          "p_value": 2.435360159524396e-95,
+          "zscore": 0.35248198924886853,
+          "selectivity": 1.559117078781128
+        },
+        {
+          "neuron_idx": 737,
+          "best_role": "Location",
+          "loading": 0.1345413242263402,
+          "pc_idx": 2,
+          "f_stat": 68.56165876991008,
+          "p_value": 2.435360159524396e-95,
+          "zscore": 0.16348451094980637,
+          "selectivity": 1.3890725374221802
+        },
+        {
+          "neuron_idx": 661,
+          "best_role": "Manner",
+          "loading": -0.11638825749958484,
+          "pc_idx": 7,
+          "f_stat": 52.20196250070788,
+          "p_value": 1.668855358175693e-72,
+          "zscore": 0.8607822568796949,
+          "selectivity": 2.234213352203369
+        },
+        {
+          "neuron_idx": 288,
+          "best_role": "Location",
+          "loading": -0.11361327370148731,
+          "pc_idx": 7,
+          "f_stat": 52.20196250070788,
+          "p_value": 1.668855358175693e-72,
+          "zscore": 0.058164915771587514,
+          "selectivity": 0.24456416070461273
+        },
+        {
+          "neuron_idx": 892,
+          "best_role": "Agent",
+          "loading": 0.10156493386470448,
+          "pc_idx": 7,
+          "f_stat": 52.20196250070788,
+          "p_value": 1.668855358175693e-72,
+          "zscore": 0.16832613243654365,
+          "selectivity": 1.5036723613739014
+        },
+        {
+          "neuron_idx": 500,
+          "best_role": "Time",
+          "loading": 0.09830040310626205,
+          "pc_idx": 7,
+          "f_stat": 52.20196250070788,
+          "p_value": 1.668855358175693e-72,
+          "zscore": 0.5900429980911628,
+          "selectivity": 2.306504249572754
+        },
+        {
+          "neuron_idx": 493,
+          "best_role": "Time",
+          "loading": -0.09298492309356345,
+          "pc_idx": 7,
+          "f_stat": 52.20196250070788,
+          "p_value": 1.668855358175693e-72,
+          "zscore": 0.42521729881577947,
+          "selectivity": -0.5380215644836426
+        }
+      ]
+    }
+  },
+  "base_pca_neurons": {
+    "all_selective_neurons": {
+      "0": [
+        {
+          "neuron_idx": 1708,
+          "best_role": "Agent",
+          "loading": 0.4670021114300454,
+          "pc_idx": 4,
+          "f_stat": 135.4981871862286,
+          "p_value": 7.020870728905533e-185,
+          "zscore": 0.24082594064180216,
+          "selectivity": 1.6381175518035889
+        },
+        {
+          "neuron_idx": 1153,
+          "best_role": "Agent",
+          "loading": 0.3060913898061602,
+          "pc_idx": 4,
+          "f_stat": 135.4981871862286,
+          "p_value": 7.020870728905533e-185,
+          "zscore": 0.23301325456974767,
+          "selectivity": 1.5467748641967773
+        },
+        {
+          "neuron_idx": 1290,
+          "best_role": "Agent",
+          "loading": -0.22531239971762881,
+          "pc_idx": 4,
+          "f_stat": 135.4981871862286,
+          "p_value": 7.020870728905533e-185,
+          "zscore": 0.0985418092201196,
+          "selectivity": 4.334811687469482
+        },
+        {
+          "neuron_idx": 444,
+          "best_role": "Location",
+          "loading": 0.2024076305055693,
+          "pc_idx": 4,
+          "f_stat": 135.4981871862286,
+          "p_value": 7.020870728905533e-185,
+          "zscore": 0.1513804369179182,
+          "selectivity": 1.4219130277633667
+        },
+        {
+          "neuron_idx": 450,
+          "best_role": "Manner",
+          "loading": -0.18373762317763143,
+          "pc_idx": 4,
+          "f_stat": 135.4981871862286,
+          "p_value": 7.020870728905533e-185,
+          "zscore": 2.1836248085163987,
+          "selectivity": 129.58216857910156
+        },
+        {
+          "neuron_idx": 647,
+          "best_role": "Time",
+          "loading": -0.21175240379663748,
+          "pc_idx": 6,
+          "f_stat": 84.33505768412465,
+          "p_value": 5.259764478534352e-117,
+          "zscore": 1.3395040291278217,
+          "selectivity": 31.02821159362793
+        },
+        {
+          "neuron_idx": 536,
+          "best_role": "Manner",
+          "loading": 0.20540334181142392,
+          "pc_idx": 6,
+          "f_stat": 84.33505768412465,
+          "p_value": 5.259764478534352e-117,
+          "zscore": 0.9278207386834788,
+          "selectivity": -6.705244064331055
+        },
+        {
+          "neuron_idx": 1353,
+          "best_role": "Time",
+          "loading": -0.19105671364140653,
+          "pc_idx": 6,
+          "f_stat": 84.33505768412465,
+          "p_value": 5.259764478534352e-117,
+          "zscore": 0.9955866792919433,
+          "selectivity": 8.164706230163574
+        },
+        {
+          "neuron_idx": 1630,
+          "best_role": "Location",
+          "loading": -0.17692180350255265,
+          "pc_idx": 6,
+          "f_stat": 84.33505768412465,
+          "p_value": 5.259764478534352e-117,
+          "zscore": 0.9677193746190926,
+          "selectivity": 13.667154312133789
+        },
+        {
+          "neuron_idx": 1799,
+          "best_role": "Manner",
+          "loading": 0.1551944674118869,
+          "pc_idx": 6,
+          "f_stat": 84.33505768412465,
+          "p_value": 5.259764478534352e-117,
+          "zscore": 1.1441505614359988,
+          "selectivity": -4.492252826690674
+        },
+        {
+          "neuron_idx": 717,
+          "best_role": "Theme",
+          "loading": 0.3769791383833398,
+          "pc_idx": 5,
+          "f_stat": 80.3753793375351,
+          "p_value": 1.339029885166372e-111,
+          "zscore": 0.0960956600484915,
+          "selectivity": -1.3102288246154785
+        },
+        {
+          "neuron_idx": 1509,
+          "best_role": "Agent",
+          "loading": -0.22874287001468688,
+          "pc_idx": 5,
+          "f_stat": 80.3753793375351,
+          "p_value": 1.339029885166372e-111,
+          "zscore": 0.36164153382583236,
+          "selectivity": 5.306425094604492
+        },
+        {
+          "neuron_idx": 213,
+          "best_role": "Agent",
+          "loading": -0.21671422984846114,
+          "pc_idx": 5,
+          "f_stat": 80.3753793375351,
+          "p_value": 1.339029885166372e-111,
+          "zscore": 0.2767565134112538,
+          "selectivity": 3.4111506938934326
+        },
+        {
+          "neuron_idx": 1855,
+          "best_role": "Agent",
+          "loading": 0.16060700267812514,
+          "pc_idx": 5,
+          "f_stat": 80.3753793375351,
+          "p_value": 1.339029885166372e-111,
+          "zscore": 0.2080729462340832,
+          "selectivity": -31.33375358581543
+        },
+        {
+          "neuron_idx": 2002,
+          "best_role": "Location",
+          "loading": -0.1389161066657954,
+          "pc_idx": 5,
+          "f_stat": 80.3753793375351,
+          "p_value": 1.339029885166372e-111,
+          "zscore": 0.9188618264748376,
+          "selectivity": -14.020486831665039
+        },
+        {
+          "neuron_idx": 1658,
+          "best_role": "Agent",
+          "loading": 0.3109917702165625,
+          "pc_idx": 7,
+          "f_stat": 66.78606633150375,
+          "p_value": 7.035811906023408e-93,
+          "zscore": 0.24776220169750543,
+          "selectivity": 6.385985374450684
+        },
+        {
+          "neuron_idx": 2024,
+          "best_role": "Agent",
+          "loading": -0.20123801272512837,
+          "pc_idx": 7,
+          "f_stat": 66.78606633150375,
+          "p_value": 7.035811906023408e-93,
+          "zscore": 0.13581608574822726,
+          "selectivity": 1.3986996412277222
+        },
+        {
+          "neuron_idx": 649,
+          "best_role": "Reason",
+          "loading": 0.16522934324616978,
+          "pc_idx": 7,
+          "f_stat": 66.78606633150375,
+          "p_value": 7.035811906023408e-93,
+          "zscore": 0.19469416359718913,
+          "selectivity": -7.658774375915527
+        },
+        {
+          "neuron_idx": 856,
+          "best_role": "Agent",
+          "loading": 0.13727904233875748,
+          "pc_idx": 7,
+          "f_stat": 66.78606633150375,
+          "p_value": 7.035811906023408e-93,
+          "zscore": 0.2405191018334335,
+          "selectivity": 9.118892669677734
+        },
+        {
+          "neuron_idx": 1442,
+          "best_role": "Agent",
+          "loading": 0.12426729755227355,
+          "pc_idx": 7,
+          "f_stat": 66.78606633150375,
+          "p_value": 7.035811906023408e-93,
+          "zscore": 0.3487650623825945,
+          "selectivity": 267.4503479003906
+        }
+      ],
+      "1": [
+        {
+          "neuron_idx": 1193,
+          "best_role": "Time",
+          "loading": 0.37078889156498346,
+          "pc_idx": 2,
+          "f_stat": 263.9407884801878,
+          "p_value": 0.0,
+          "zscore": 1.377343333633183,
+          "selectivity": 29.50354766845703
+        },
+        {
+          "neuron_idx": 925,
+          "best_role": "Location",
+          "loading": -0.3153462119760953,
+          "pc_idx": 2,
+          "f_stat": 263.9407884801878,
+          "p_value": 0.0,
+          "zscore": 0.10303201811846577,
+          "selectivity": 1.3469057083129883
+        },
+        {
+          "neuron_idx": 305,
+          "best_role": "Time",
+          "loading": 0.251854039940696,
+          "pc_idx": 2,
+          "f_stat": 263.9407884801878,
+          "p_value": 0.0,
+          "zscore": 1.5892447690396587,
+          "selectivity": 28.817392349243164
+        },
+        {
+          "neuron_idx": 594,
+          "best_role": "Time",
+          "loading": 0.24950237540183234,
+          "pc_idx": 2,
+          "f_stat": 263.9407884801878,
+          "p_value": 0.0,
+          "zscore": 1.3203639300769454,
+          "selectivity": 19.833749771118164
+        },
+        {
+          "neuron_idx": 634,
+          "best_role": "Location",
+          "loading": 0.21205767893276578,
+          "pc_idx": 2,
+          "f_stat": 263.9407884801878,
+          "p_value": 0.0,
+          "zscore": 0.9791691696208866,
+          "selectivity": 38.29568099975586
+        },
+        {
+          "neuron_idx": 973,
+          "best_role": "Agent",
+          "loading": 0.6513438510844467,
+          "pc_idx": 1,
+          "f_stat": 68.95097243301782,
+          "p_value": 7.040607486474396e-96,
+          "zscore": 0.13943151735677595,
+          "selectivity": 1.397524118423462
+        },
+        {
+          "neuron_idx": 978,
+          "best_role": "Agent",
+          "loading": 0.36727772584182944,
+          "pc_idx": 1,
+          "f_stat": 68.95097243301782,
+          "p_value": 7.040607486474396e-96,
+          "zscore": 0.14222450446793947,
+          "selectivity": 1.4045937061309814
+        },
+        {
+          "neuron_idx": 1179,
+          "best_role": "Theme",
+          "loading": 0.2366447952296062,
+          "pc_idx": 1,
+          "f_stat": 68.95097243301782,
+          "p_value": 7.040607486474396e-96,
+          "zscore": 0.10526153704511035,
+          "selectivity": 1.6140732765197754
+        },
+        {
+          "neuron_idx": 259,
+          "best_role": "Agent",
+          "loading": 0.16287897546731067,
+          "pc_idx": 1,
+          "f_stat": 68.95097243301782,
+          "p_value": 7.040607486474396e-96,
+          "zscore": 0.3670479295732238,
+          "selectivity": 3.9854817390441895
+        },
+        {
+          "neuron_idx": 319,
+          "best_role": "Agent",
+          "loading": 0.16131430463823052,
+          "pc_idx": 1,
+          "f_stat": 68.95097243301782,
+          "p_value": 7.040607486474396e-96,
+          "zscore": 0.09123151100219212,
+          "selectivity": 0.1909763216972351
+        },
+        {
+          "neuron_idx": 1416,
+          "best_role": "Theme",
+          "loading": 0.27771964850018066,
+          "pc_idx": 5,
+          "f_stat": 68.45196318657982,
+          "p_value": 3.4550979224550675e-95,
+          "zscore": 0.07550908698384547,
+          "selectivity": -0.3463391065597534
+        },
+        {
+          "neuron_idx": 982,
+          "best_role": "Theme",
+          "loading": 0.26178538902719095,
+          "pc_idx": 5,
+          "f_stat": 68.45196318657982,
+          "p_value": 3.4550979224550675e-95,
+          "zscore": 0.09162645396599418,
+          "selectivity": -3.2964630126953125
+        },
+        {
+          "neuron_idx": 1129,
+          "best_role": "Theme",
+          "loading": 0.22627443574122233,
+          "pc_idx": 5,
+          "f_stat": 68.45196318657982,
+          "p_value": 3.4550979224550675e-95,
+          "zscore": 0.07537116089311291,
+          "selectivity": 0.4952370226383209
+        },
+        {
+          "neuron_idx": 1890,
+          "best_role": "Agent",
+          "loading": -0.19118918635386642,
+          "pc_idx": 5,
+          "f_stat": 68.45196318657982,
+          "p_value": 3.4550979224550675e-95,
+          "zscore": 0.3059774210638071,
+          "selectivity": 8.546243667602539
+        },
+        {
+          "neuron_idx": 87,
+          "best_role": "Agent",
+          "loading": 0.17628955180443023,
+          "pc_idx": 5,
+          "f_stat": 68.45196318657982,
+          "p_value": 3.4550979224550675e-95,
+          "zscore": 0.6220064603675008,
+          "selectivity": 5.872314929962158
+        },
+        {
+          "neuron_idx": 61,
+          "best_role": "Agent",
+          "loading": 0.4054225917549928,
+          "pc_idx": 6,
+          "f_stat": 60.40236390473108,
+          "p_value": 5.374869246492686e-84,
+          "zscore": 0.15054953411075161,
+          "selectivity": -14.776276588439941
+        },
+        {
+          "neuron_idx": 873,
+          "best_role": "Agent",
+          "loading": 0.22834861247803517,
+          "pc_idx": 6,
+          "f_stat": 60.40236390473108,
+          "p_value": 5.374869246492686e-84,
+          "zscore": 0.16039236739572743,
+          "selectivity": 2.882439613342285
+        },
+        {
+          "neuron_idx": 163,
+          "best_role": "Reason",
+          "loading": -0.22398749117162273,
+          "pc_idx": 6,
+          "f_stat": 60.40236390473108,
+          "p_value": 5.374869246492686e-84,
+          "zscore": 0.773504228474143,
+          "selectivity": 2.5484230518341064
+        },
+        {
+          "neuron_idx": 125,
+          "best_role": "Manner",
+          "loading": 0.2025752425992964,
+          "pc_idx": 6,
+          "f_stat": 60.40236390473108,
+          "p_value": 5.374869246492686e-84,
+          "zscore": 2.594190175241969,
+          "selectivity": 95.11714935302734
+        },
+        {
+          "neuron_idx": 1326,
+          "best_role": "Time",
+          "loading": 0.1831601080971096,
+          "pc_idx": 6,
+          "f_stat": 60.40236390473108,
+          "p_value": 5.374869246492686e-84,
+          "zscore": 0.7449362650237308,
+          "selectivity": 1.725602149963379
+        }
+      ],
+      "2": [
+        {
+          "neuron_idx": 430,
+          "best_role": "Agent",
+          "loading": 0.3224299829958449,
+          "pc_idx": 1,
+          "f_stat": 396.0822725081845,
+          "p_value": 0.0,
+          "zscore": 0.15216410019833201,
+          "selectivity": 1.5604441165924072
+        },
+        {
+          "neuron_idx": 964,
+          "best_role": "Location",
+          "loading": -0.2067802267222635,
+          "pc_idx": 1,
+          "f_stat": 396.0822725081845,
+          "p_value": 0.0,
+          "zscore": 0.9492867885803878,
+          "selectivity": 57.183197021484375
+        },
+        {
+          "neuron_idx": 2006,
+          "best_role": "Time",
+          "loading": -0.17794006092859263,
+          "pc_idx": 1,
+          "f_stat": 396.0822725081845,
+          "p_value": 0.0,
+          "zscore": 1.6341702302324983,
+          "selectivity": -8.153904914855957
+        },
+        {
+          "neuron_idx": 1514,
+          "best_role": "Time",
+          "loading": -0.15828006765109376,
+          "pc_idx": 1,
+          "f_stat": 396.0822725081845,
+          "p_value": 0.0,
+          "zscore": 1.326827408534357,
+          "selectivity": -41.329227447509766
+        },
+        {
+          "neuron_idx": 1741,
+          "best_role": "Time",
+          "loading": -0.1431733305675687,
+          "pc_idx": 1,
+          "f_stat": 396.0822725081845,
+          "p_value": 0.0,
+          "zscore": 1.369165040495106,
+          "selectivity": -5.586792469024658
+        },
+        {
+          "neuron_idx": 1010,
+          "best_role": "Manner",
+          "loading": 0.20927100538487303,
+          "pc_idx": 3,
+          "f_stat": 97.03672312139184,
+          "p_value": 3.388672094509527e-134,
+          "zscore": 0.6222578208042185,
+          "selectivity": 2.428347110748291
+        },
+        {
+          "neuron_idx": 1547,
+          "best_role": "Time",
+          "loading": 0.14987108974632096,
+          "pc_idx": 3,
+          "f_stat": 97.03672312139184,
+          "p_value": 3.388672094509527e-134,
+          "zscore": 1.0340959560807177,
+          "selectivity": 3.8401553630828857
+        },
+        {
+          "neuron_idx": 1927,
+          "best_role": "Reason",
+          "loading": 0.1382425994971298,
+          "pc_idx": 3,
+          "f_stat": 97.03672312139184,
+          "p_value": 3.388672094509527e-134,
+          "zscore": 0.9913729456317176,
+          "selectivity": -14.803398132324219
+        },
+        {
+          "neuron_idx": 552,
+          "best_role": "Recipient",
+          "loading": 0.13687296099669127,
+          "pc_idx": 3,
+          "f_stat": 97.03672312139184,
+          "p_value": 3.388672094509527e-134,
+          "zscore": 0.10533529081160507,
+          "selectivity": -13.203173637390137
+        },
+        {
+          "neuron_idx": 2008,
+          "best_role": "Time",
+          "loading": 0.11932232356821347,
+          "pc_idx": 3,
+          "f_stat": 97.03672312139184,
+          "p_value": 3.388672094509527e-134,
+          "zscore": 0.534699662889899,
+          "selectivity": 1.5414756536483765
+        },
+        {
+          "neuron_idx": 887,
+          "best_role": "Manner",
+          "loading": -0.16914709305891948,
+          "pc_idx": 4,
+          "f_stat": 95.97104777059413,
+          "p_value": 9.196150738618153e-133,
+          "zscore": 2.089084433325163,
+          "selectivity": -123.30594635009766
+        },
+        {
+          "neuron_idx": 1481,
+          "best_role": "Location",
+          "loading": -0.1587057419529208,
+          "pc_idx": 4,
+          "f_stat": 95.97104777059413,
+          "p_value": 9.196150738618153e-133,
+          "zscore": 0.13540611096789734,
+          "selectivity": 1.5757806301116943
+        },
+        {
+          "neuron_idx": 742,
+          "best_role": "Agent",
+          "loading": 0.12248105663446657,
+          "pc_idx": 4,
+          "f_stat": 95.97104777059413,
+          "p_value": 9.196150738618153e-133,
+          "zscore": 0.46579765063722467,
+          "selectivity": 88.62251281738281
+        },
+        {
+          "neuron_idx": 489,
+          "best_role": "Agent",
+          "loading": 0.12123626448729775,
+          "pc_idx": 4,
+          "f_stat": 95.97104777059413,
+          "p_value": 9.196150738618153e-133,
+          "zscore": 0.3815543952756834,
+          "selectivity": 3.2435240745544434
+        },
+        {
+          "neuron_idx": 1822,
+          "best_role": "Agent",
+          "loading": 0.11981866612020738,
+          "pc_idx": 4,
+          "f_stat": 95.97104777059413,
+          "p_value": 9.196150738618153e-133,
+          "zscore": 0.1196593804563954,
+          "selectivity": 1.339371681213379
+        },
+        {
+          "neuron_idx": 471,
+          "best_role": "Manner",
+          "loading": 0.2392861096541259,
+          "pc_idx": 5,
+          "f_stat": 80.8995794173039,
+          "p_value": 2.5696222973497842e-112,
+          "zscore": 2.359375908392165,
+          "selectivity": -30.64996337890625
+        },
+        {
+          "neuron_idx": 74,
+          "best_role": "Agent",
+          "loading": -0.16241943134820858,
+          "pc_idx": 5,
+          "f_stat": 80.8995794173039,
+          "p_value": 2.5696222973497842e-112,
+          "zscore": 0.1701733090093429,
+          "selectivity": 3.2992281913757324
+        },
+        {
+          "neuron_idx": 1195,
+          "best_role": "Manner",
+          "loading": 0.11278125887119772,
+          "pc_idx": 5,
+          "f_stat": 80.8995794173039,
+          "p_value": 2.5696222973497842e-112,
+          "zscore": 0.27303874914139636,
+          "selectivity": 2.5042858123779297
+        },
+        {
+          "neuron_idx": 135,
+          "best_role": "Manner",
+          "loading": 0.10236363524580634,
+          "pc_idx": 5,
+          "f_stat": 80.8995794173039,
+          "p_value": 2.5696222973497842e-112,
+          "zscore": 1.6054526218837497,
+          "selectivity": -3.858621597290039
+        },
+        {
+          "neuron_idx": 61,
+          "best_role": "Agent",
+          "loading": -0.09430852454263909,
+          "pc_idx": 5,
+          "f_stat": 80.8995794173039,
+          "p_value": 2.5696222973497842e-112,
+          "zscore": 0.209017830432234,
+          "selectivity": -1.5372223854064941
+        }
+      ],
+      "3": [
+        {
+          "neuron_idx": 1786,
+          "best_role": "Agent",
+          "loading": 0.2628796470665673,
+          "pc_idx": 2,
+          "f_stat": 412.20857234444355,
+          "p_value": 0.0,
+          "zscore": 0.6935392454563476,
+          "selectivity": 3.3093385696411133
+        },
+        {
+          "neuron_idx": 1596,
+          "best_role": "Time",
+          "loading": -0.21932349372923146,
+          "pc_idx": 2,
+          "f_stat": 412.20857234444355,
+          "p_value": 0.0,
+          "zscore": 1.0729797284321594,
+          "selectivity": 6.446013927459717
+        },
+        {
+          "neuron_idx": 1549,
+          "best_role": "Time",
+          "loading": -0.21491381331833317,
+          "pc_idx": 2,
+          "f_stat": 412.20857234444355,
+          "p_value": 0.0,
+          "zscore": 0.9250691215788054,
+          "selectivity": 39.64763259887695
+        },
+        {
+          "neuron_idx": 28,
+          "best_role": "Time",
+          "loading": -0.1666763536829343,
+          "pc_idx": 2,
+          "f_stat": 412.20857234444355,
+          "p_value": 0.0,
+          "zscore": 1.0550002200869746,
+          "selectivity": 2.891258716583252
+        },
+        {
+          "neuron_idx": 263,
+          "best_role": "Time",
+          "loading": -0.1650873689224738,
+          "pc_idx": 2,
+          "f_stat": 412.20857234444355,
+          "p_value": 0.0,
+          "zscore": 1.5266702440438749,
+          "selectivity": -10.526581764221191
+        },
+        {
+          "neuron_idx": 103,
+          "best_role": "Agent",
+          "loading": 0.22408153543437895,
+          "pc_idx": 3,
+          "f_stat": 91.78444464467238,
+          "p_value": 4.083573353724751e-127,
+          "zscore": 0.46074881100350046,
+          "selectivity": 5.209468364715576
+        },
+        {
+          "neuron_idx": 837,
+          "best_role": "Agent",
+          "loading": 0.18086473577287426,
+          "pc_idx": 3,
+          "f_stat": 91.78444464467238,
+          "p_value": 4.083573353724751e-127,
+          "zscore": 0.5043030883274904,
+          "selectivity": -3.6654388904571533
+        },
+        {
+          "neuron_idx": 276,
+          "best_role": "Agent",
+          "loading": 0.15563906659570337,
+          "pc_idx": 3,
+          "f_stat": 91.78444464467238,
+          "p_value": 4.083573353724751e-127,
+          "zscore": 0.26044055044230024,
+          "selectivity": -3.0975615978240967
+        },
+        {
+          "neuron_idx": 1968,
+          "best_role": "Agent",
+          "loading": 0.14994373871435743,
+          "pc_idx": 3,
+          "f_stat": 91.78444464467238,
+          "p_value": 4.083573353724751e-127,
+          "zscore": 0.500902473891626,
+          "selectivity": 1.6601898670196533
+        },
+        {
+          "neuron_idx": 855,
+          "best_role": "Recipient",
+          "loading": -0.11816202114191483,
+          "pc_idx": 3,
+          "f_stat": 91.78444464467238,
+          "p_value": 4.083573353724751e-127,
+          "zscore": 0.14141422583186536,
+          "selectivity": 10.50985050201416
+        },
+        {
+          "neuron_idx": 1407,
+          "best_role": "Agent",
+          "loading": 0.3571655853507929,
+          "pc_idx": 0,
+          "f_stat": 75.59031947553557,
+          "p_value": 4.886669608043073e-105,
+          "zscore": 0.3305959147045632,
+          "selectivity": 4.20325231552124
+        },
+        {
+          "neuron_idx": 1261,
+          "best_role": "Agent",
+          "loading": 0.2966892910105446,
+          "pc_idx": 0,
+          "f_stat": 75.59031947553557,
+          "p_value": 4.886669608043073e-105,
+          "zscore": 0.35430756754686077,
+          "selectivity": 4.145153999328613
+        },
+        {
+          "neuron_idx": 933,
+          "best_role": "Agent",
+          "loading": 0.22073411198874143,
+          "pc_idx": 0,
+          "f_stat": 75.59031947553557,
+          "p_value": 4.886669608043073e-105,
+          "zscore": 0.3452299465920195,
+          "selectivity": 12.140178680419922
+        },
+        {
+          "neuron_idx": 1647,
+          "best_role": "Agent",
+          "loading": 0.198511442527905,
+          "pc_idx": 0,
+          "f_stat": 75.59031947553557,
+          "p_value": 4.886669608043073e-105,
+          "zscore": 0.30062317219159546,
+          "selectivity": 46.980892181396484
+        },
+        {
+          "neuron_idx": 904,
+          "best_role": "Agent",
+          "loading": 0.17863011484275773,
+          "pc_idx": 0,
+          "f_stat": 75.59031947553557,
+          "p_value": 4.886669608043073e-105,
+          "zscore": 0.5674010398209616,
+          "selectivity": 4.349584102630615
+        },
+        {
+          "neuron_idx": 710,
+          "best_role": "Agent",
+          "loading": 0.29666806742477364,
+          "pc_idx": 5,
+          "f_stat": 46.54944072729457,
+          "p_value": 1.5658533839436188e-64,
+          "zscore": 0.1032141904068731,
+          "selectivity": 1.677659034729004
+        },
+        {
+          "neuron_idx": 861,
+          "best_role": "Agent",
+          "loading": 0.197630004490784,
+          "pc_idx": 5,
+          "f_stat": 46.54944072729457,
+          "p_value": 1.5658533839436188e-64,
+          "zscore": 0.3040488185347261,
+          "selectivity": 15.388182640075684
+        },
+        {
+          "neuron_idx": 691,
+          "best_role": "Agent",
+          "loading": 0.18333465098938806,
+          "pc_idx": 5,
+          "f_stat": 46.54944072729457,
+          "p_value": 1.5658533839436188e-64,
+          "zscore": 0.5199099349879597,
+          "selectivity": 6.0986223220825195
+        },
+        {
+          "neuron_idx": 1481,
+          "best_role": "Time",
+          "loading": 0.1640220087419222,
+          "pc_idx": 5,
+          "f_stat": 46.54944072729457,
+          "p_value": 1.5658533839436188e-64,
+          "zscore": 0.2952062504166141,
+          "selectivity": 10.231000900268555
+        },
+        {
+          "neuron_idx": 1440,
+          "best_role": "Theme",
+          "loading": -0.1571480638538789,
+          "pc_idx": 5,
+          "f_stat": 46.54944072729457,
+          "p_value": 1.5658533839436188e-64,
+          "zscore": 0.07612008132518018,
+          "selectivity": 0.4900256395339966
+        }
+      ],
+      "4": [
+        {
+          "neuron_idx": 1175,
+          "best_role": "Time",
+          "loading": 0.1442622158730602,
+          "pc_idx": 3,
+          "f_stat": 261.13412015150914,
+          "p_value": 0.0,
+          "zscore": 1.311138080599409,
+          "selectivity": -16.808074951171875
+        },
+        {
+          "neuron_idx": 1109,
+          "best_role": "Agent",
+          "loading": -0.14334647829603236,
+          "pc_idx": 3,
+          "f_stat": 261.13412015150914,
+          "p_value": 0.0,
+          "zscore": 0.11904488775070407,
+          "selectivity": 1.502065658569336
+        },
+        {
+          "neuron_idx": 1900,
+          "best_role": "Time",
+          "loading": 0.14143436502875945,
+          "pc_idx": 3,
+          "f_stat": 261.13412015150914,
+          "p_value": 0.0,
+          "zscore": 1.2453052822134338,
+          "selectivity": -16.112991333007812
+        },
+        {
+          "neuron_idx": 1542,
+          "best_role": "Agent",
+          "loading": -0.1408033947464286,
+          "pc_idx": 3,
+          "f_stat": 261.13412015150914,
+          "p_value": 0.0,
+          "zscore": 0.34721216720280773,
+          "selectivity": 5.425032138824463
+        },
+        {
+          "neuron_idx": 2004,
+          "best_role": "Time",
+          "loading": 0.1404159362864349,
+          "pc_idx": 3,
+          "f_stat": 261.13412015150914,
+          "p_value": 0.0,
+          "zscore": 1.205240888869505,
+          "selectivity": 254.2904510498047
+        },
+        {
+          "neuron_idx": 171,
+          "best_role": "Agent",
+          "loading": 0.30110241347765615,
+          "pc_idx": 2,
+          "f_stat": 85.08642666211045,
+          "p_value": 4.985259680462262e-118,
+          "zscore": 0.66182641155025,
+          "selectivity": 2.655183792114258
+        },
+        {
+          "neuron_idx": 840,
+          "best_role": "Time",
+          "loading": -0.16984182463941294,
+          "pc_idx": 2,
+          "f_stat": 85.08642666211045,
+          "p_value": 4.985259680462262e-118,
+          "zscore": 0.5173753312293357,
+          "selectivity": 1.3041255474090576
+        },
+        {
+          "neuron_idx": 1142,
+          "best_role": "Time",
+          "loading": -0.1549186487660959,
+          "pc_idx": 2,
+          "f_stat": 85.08642666211045,
+          "p_value": 4.985259680462262e-118,
+          "zscore": 0.7682493540571461,
+          "selectivity": 1.340116024017334
+        },
+        {
+          "neuron_idx": 97,
+          "best_role": "Manner",
+          "loading": -0.12748224706038122,
+          "pc_idx": 2,
+          "f_stat": 85.08642666211045,
+          "p_value": 4.985259680462262e-118,
+          "zscore": 0.5746465771667233,
+          "selectivity": 2.770807981491089
+        },
+        {
+          "neuron_idx": 675,
+          "best_role": "Time",
+          "loading": -0.11775086263955459,
+          "pc_idx": 2,
+          "f_stat": 85.08642666211045,
+          "p_value": 4.985259680462262e-118,
+          "zscore": 0.3572619003050374,
+          "selectivity": 1.243498682975769
+        },
+        {
+          "neuron_idx": 689,
+          "best_role": "Agent",
+          "loading": 0.4671232556589898,
+          "pc_idx": 0,
+          "f_stat": 70.19721608652523,
+          "p_value": 1.3297660432748865e-97,
+          "zscore": 0.39594364538892857,
+          "selectivity": 1.6208412647247314
+        },
+        {
+          "neuron_idx": 436,
+          "best_role": "Agent",
+          "loading": 0.2734145072897379,
+          "pc_idx": 0,
+          "f_stat": 70.19721608652523,
+          "p_value": 1.3297660432748865e-97,
+          "zscore": 0.3058252043912563,
+          "selectivity": 3.068800687789917
+        },
+        {
+          "neuron_idx": 1997,
+          "best_role": "Agent",
+          "loading": 0.25008043397524354,
+          "pc_idx": 0,
+          "f_stat": 70.19721608652523,
+          "p_value": 1.3297660432748865e-97,
+          "zscore": 0.5156233171004905,
+          "selectivity": 1.8570016622543335
+        },
+        {
+          "neuron_idx": 1531,
+          "best_role": "Agent",
+          "loading": 0.2091229588407884,
+          "pc_idx": 0,
+          "f_stat": 70.19721608652523,
+          "p_value": 1.3297660432748865e-97,
+          "zscore": 0.4878360279174821,
+          "selectivity": 5.150371551513672
+        },
+        {
+          "neuron_idx": 1364,
+          "best_role": "Agent",
+          "loading": 0.1925988606082972,
+          "pc_idx": 0,
+          "f_stat": 70.19721608652523,
+          "p_value": 1.3297660432748865e-97,
+          "zscore": 0.26846647348200464,
+          "selectivity": 1.733049988746643
+        },
+        {
+          "neuron_idx": 414,
+          "best_role": "Agent",
+          "loading": -0.13533190484616373,
+          "pc_idx": 1,
+          "f_stat": 55.36037460725078,
+          "p_value": 6.1042773451243726e-77,
+          "zscore": 0.6482892310977286,
+          "selectivity": 6.178003787994385
+        },
+        {
+          "neuron_idx": 1388,
+          "best_role": "Agent",
+          "loading": -0.12912184189414078,
+          "pc_idx": 1,
+          "f_stat": 55.36037460725078,
+          "p_value": 6.1042773451243726e-77,
+          "zscore": 0.2747102060853617,
+          "selectivity": 3.3301656246185303
+        },
+        {
+          "neuron_idx": 669,
+          "best_role": "Agent",
+          "loading": -0.11922067829291595,
+          "pc_idx": 1,
+          "f_stat": 55.36037460725078,
+          "p_value": 6.1042773451243726e-77,
+          "zscore": 0.26257544561618096,
+          "selectivity": 4.584292411804199
+        },
+        {
+          "neuron_idx": 699,
+          "best_role": "Agent",
+          "loading": -0.1175612376695116,
+          "pc_idx": 1,
+          "f_stat": 55.36037460725078,
+          "p_value": 6.1042773451243726e-77,
+          "zscore": 0.480773967875457,
+          "selectivity": 2.6151394844055176
+        },
+        {
+          "neuron_idx": 1778,
+          "best_role": "Agent",
+          "loading": -0.11033633610839892,
+          "pc_idx": 1,
+          "f_stat": 55.36037460725078,
+          "p_value": 6.1042773451243726e-77,
+          "zscore": 0.5607802683130194,
+          "selectivity": 4.594553470611572
+        }
+      ],
+      "5": [
+        {
+          "neuron_idx": 1634,
+          "best_role": "Agent",
+          "loading": 0.32313094189708425,
+          "pc_idx": 0,
+          "f_stat": 107.8411301266703,
+          "p_value": 1.2179808083736064e-148,
+          "zscore": 0.4666756851799005,
+          "selectivity": 2.4624383449554443
+        },
+        {
+          "neuron_idx": 404,
+          "best_role": "Agent",
+          "loading": 0.2928742227822185,
+          "pc_idx": 0,
+          "f_stat": 107.8411301266703,
+          "p_value": 1.2179808083736064e-148,
+          "zscore": 0.35220092738086867,
+          "selectivity": 3.626620292663574
+        },
+        {
+          "neuron_idx": 315,
+          "best_role": "Agent",
+          "loading": 0.24829563779554273,
+          "pc_idx": 0,
+          "f_stat": 107.8411301266703,
+          "p_value": 1.2179808083736064e-148,
+          "zscore": 0.6497269002506865,
+          "selectivity": 3.0961294174194336
+        },
+        {
+          "neuron_idx": 1632,
+          "best_role": "Agent",
+          "loading": 0.22624751359371723,
+          "pc_idx": 0,
+          "f_stat": 107.8411301266703,
+          "p_value": 1.2179808083736064e-148,
+          "zscore": 0.6029309820526587,
+          "selectivity": 3.8167827129364014
+        },
+        {
+          "neuron_idx": 1998,
+          "best_role": "Agent",
+          "loading": 0.20464033825054095,
+          "pc_idx": 0,
+          "f_stat": 107.8411301266703,
+          "p_value": 1.2179808083736064e-148,
+          "zscore": 0.7336621609559114,
+          "selectivity": 4.53191614151001
+        },
+        {
+          "neuron_idx": 1016,
+          "best_role": "Time",
+          "loading": 0.21787157183217978,
+          "pc_idx": 2,
+          "f_stat": 89.13227806436434,
+          "p_value": 1.5901203513999217e-123,
+          "zscore": 0.47482947425949823,
+          "selectivity": 1.854732632637024
+        },
+        {
+          "neuron_idx": 1643,
+          "best_role": "Agent",
+          "loading": -0.21552069507735916,
+          "pc_idx": 2,
+          "f_stat": 89.13227806436434,
+          "p_value": 1.5901203513999217e-123,
+          "zscore": 0.47316931997056194,
+          "selectivity": 1.5703507661819458
+        },
+        {
+          "neuron_idx": 677,
+          "best_role": "Time",
+          "loading": 0.19361507176053874,
+          "pc_idx": 2,
+          "f_stat": 89.13227806436434,
+          "p_value": 1.5901203513999217e-123,
+          "zscore": 0.1108846182317275,
+          "selectivity": 1.111354947090149
+        },
+        {
+          "neuron_idx": 406,
+          "best_role": "Recipient",
+          "loading": 0.1761296088202768,
+          "pc_idx": 2,
+          "f_stat": 89.13227806436434,
+          "p_value": 1.5901203513999217e-123,
+          "zscore": 0.2333304376206188,
+          "selectivity": 1.2382662296295166
+        },
+        {
+          "neuron_idx": 1160,
+          "best_role": "Agent",
+          "loading": 0.17382345970082352,
+          "pc_idx": 2,
+          "f_stat": 89.13227806436434,
+          "p_value": 1.5901203513999217e-123,
+          "zscore": 0.23225708262569023,
+          "selectivity": 1.4082093238830566
+        },
+        {
+          "neuron_idx": 344,
+          "best_role": "Time",
+          "loading": 0.19593018303949844,
+          "pc_idx": 8,
+          "f_stat": 75.55832348735122,
+          "p_value": 5.407555440061616e-105,
+          "zscore": 1.71598744625984,
+          "selectivity": 29.631778717041016
+        },
+        {
+          "neuron_idx": 1879,
+          "best_role": "Reason",
+          "loading": 0.1493925261671946,
+          "pc_idx": 8,
+          "f_stat": 75.55832348735122,
+          "p_value": 5.407555440061616e-105,
+          "zscore": 0.38095786698991924,
+          "selectivity": 3.629055976867676
+        },
+        {
+          "neuron_idx": 1300,
+          "best_role": "Time",
+          "loading": 0.1463961809161708,
+          "pc_idx": 8,
+          "f_stat": 75.55832348735122,
+          "p_value": 5.407555440061616e-105,
+          "zscore": 0.9775824380067932,
+          "selectivity": 3.723604679107666
+        },
+        {
+          "neuron_idx": 1896,
+          "best_role": "Time",
+          "loading": 0.13308873055995715,
+          "pc_idx": 8,
+          "f_stat": 75.55832348735122,
+          "p_value": 5.407555440061616e-105,
+          "zscore": 1.16919181616888,
+          "selectivity": 3.8303585052490234
+        },
+        {
+          "neuron_idx": 913,
+          "best_role": "Agent",
+          "loading": -0.11635025493272788,
+          "pc_idx": 8,
+          "f_stat": 75.55832348735122,
+          "p_value": 5.407555440061616e-105,
+          "zscore": 0.4076143575142321,
+          "selectivity": 3.419912576675415
+        },
+        {
+          "neuron_idx": 2002,
+          "best_role": "Agent",
+          "loading": 0.1605056610010615,
+          "pc_idx": 4,
+          "f_stat": 58.14585913637195,
+          "p_value": 7.65021092114355e-81,
+          "zscore": 0.203846396577894,
+          "selectivity": 10.980588912963867
+        },
+        {
+          "neuron_idx": 1342,
+          "best_role": "Agent",
+          "loading": -0.15439463976476617,
+          "pc_idx": 4,
+          "f_stat": 58.14585913637195,
+          "p_value": 7.65021092114355e-81,
+          "zscore": 0.3919675658347556,
+          "selectivity": 6.446379661560059
+        },
+        {
+          "neuron_idx": 759,
+          "best_role": "Agent",
+          "loading": -0.13647340226104554,
+          "pc_idx": 4,
+          "f_stat": 58.14585913637195,
+          "p_value": 7.65021092114355e-81,
+          "zscore": 0.25256839107910917,
+          "selectivity": 1.2189056873321533
+        },
+        {
+          "neuron_idx": 1219,
+          "best_role": "Agent",
+          "loading": 0.12354839406076301,
+          "pc_idx": 4,
+          "f_stat": 58.14585913637195,
+          "p_value": 7.65021092114355e-81,
+          "zscore": 0.46881887528549876,
+          "selectivity": 2.624119758605957
+        },
+        {
+          "neuron_idx": 128,
+          "best_role": "Theme",
+          "loading": 0.12296121111414092,
+          "pc_idx": 4,
+          "f_stat": 58.14585913637195,
+          "p_value": 7.65021092114355e-81,
+          "zscore": 0.04762759052827013,
+          "selectivity": 3.867945671081543
+        }
+      ]
+    }
+  },
+  "medium_pca_neurons": {
+    "all_selective_neurons": {
+      "0": [
+        {
+          "neuron_idx": 715,
+          "best_role": "Time",
+          "loading": 0.28356483651983877,
+          "pc_idx": 3,
+          "f_stat": 204.13010201257865,
+          "p_value": 1.7495837311373772e-270,
+          "zscore": 1.2967880556093005,
+          "selectivity": 26.559173583984375
+        },
+        {
+          "neuron_idx": 515,
+          "best_role": "Time",
+          "loading": 0.24661234158080658,
+          "pc_idx": 3,
+          "f_stat": 204.13010201257865,
+          "p_value": 1.7495837311373772e-270,
+          "zscore": 1.7889656623442916,
+          "selectivity": 17.812320709228516
+        },
+        {
+          "neuron_idx": 1373,
+          "best_role": "Location",
+          "loading": -0.23030119340596372,
+          "pc_idx": 3,
+          "f_stat": 204.13010201257865,
+          "p_value": 1.7495837311373772e-270,
+          "zscore": 0.13555375805323286,
+          "selectivity": 1.3135672807693481
+        },
+        {
+          "neuron_idx": 467,
+          "best_role": "Location",
+          "loading": 0.2161703981935094,
+          "pc_idx": 3,
+          "f_stat": 204.13010201257865,
+          "p_value": 1.7495837311373772e-270,
+          "zscore": 0.9974115520021327,
+          "selectivity": 7.319467067718506
+        },
+        {
+          "neuron_idx": 1879,
+          "best_role": "Time",
+          "loading": 0.20662410930167555,
+          "pc_idx": 3,
+          "f_stat": 204.13010201257865,
+          "p_value": 1.7495837311373772e-270,
+          "zscore": 1.524761642362994,
+          "selectivity": 13.51257610321045
+        },
+        {
+          "neuron_idx": 631,
+          "best_role": "Agent",
+          "loading": 0.4803624385992829,
+          "pc_idx": 1,
+          "f_stat": 87.93308722738816,
+          "p_value": 6.731429638100697e-122,
+          "zscore": 0.15303771875521788,
+          "selectivity": 1.4360918998718262
+        },
+        {
+          "neuron_idx": 2988,
+          "best_role": "Agent",
+          "loading": 0.3091872915717163,
+          "pc_idx": 1,
+          "f_stat": 87.93308722738816,
+          "p_value": 6.731429638100697e-122,
+          "zscore": 0.1644507270241499,
+          "selectivity": 1.4115591049194336
+        },
+        {
+          "neuron_idx": 1520,
+          "best_role": "Agent",
+          "loading": 0.29439571269960707,
+          "pc_idx": 1,
+          "f_stat": 87.93308722738816,
+          "p_value": 6.731429638100697e-122,
+          "zscore": 0.11119678122971818,
+          "selectivity": 1.509705901145935
+        },
+        {
+          "neuron_idx": 918,
+          "best_role": "Agent",
+          "loading": 0.23570193811947213,
+          "pc_idx": 1,
+          "f_stat": 87.93308722738816,
+          "p_value": 6.731429638100697e-122,
+          "zscore": 0.2176255702733993,
+          "selectivity": 6.522988319396973
+        },
+        {
+          "neuron_idx": 69,
+          "best_role": "Agent",
+          "loading": -0.09176062003873837,
+          "pc_idx": 1,
+          "f_stat": 87.93308722738816,
+          "p_value": 6.731429638100697e-122,
+          "zscore": 0.24131768322696281,
+          "selectivity": 1.741538405418396
+        },
+        {
+          "neuron_idx": 748,
+          "best_role": "Manner",
+          "loading": -0.32051968270168074,
+          "pc_idx": 5,
+          "f_stat": 77.54597223429438,
+          "p_value": 1.0072277797934938e-107,
+          "zscore": 1.9928750735251861,
+          "selectivity": 79.98795318603516
+        },
+        {
+          "neuron_idx": 685,
+          "best_role": "Location",
+          "loading": 0.19595840929333525,
+          "pc_idx": 5,
+          "f_stat": 77.54597223429438,
+          "p_value": 1.0072277797934938e-107,
+          "zscore": 0.16660846288957745,
+          "selectivity": 2.4607954025268555
+        },
+        {
+          "neuron_idx": 1862,
+          "best_role": "Manner",
+          "loading": -0.15457095944669266,
+          "pc_idx": 5,
+          "f_stat": 77.54597223429438,
+          "p_value": 1.0072277797934938e-107,
+          "zscore": 0.6790576372543514,
+          "selectivity": -9.165414810180664
+        },
+        {
+          "neuron_idx": 2194,
+          "best_role": "Theme",
+          "loading": -0.13783904282149653,
+          "pc_idx": 5,
+          "f_stat": 77.54597223429438,
+          "p_value": 1.0072277797934938e-107,
+          "zscore": 0.06750292883978921,
+          "selectivity": 2.5455429553985596
+        },
+        {
+          "neuron_idx": 270,
+          "best_role": "Manner",
+          "loading": -0.11384722217641231,
+          "pc_idx": 5,
+          "f_stat": 77.54597223429438,
+          "p_value": 1.0072277797934938e-107,
+          "zscore": 1.4987131503552207,
+          "selectivity": -6.328245639801025
+        },
+        {
+          "neuron_idx": 816,
+          "best_role": "Agent",
+          "loading": -0.19839524227259878,
+          "pc_idx": 2,
+          "f_stat": 64.97398829150062,
+          "p_value": 2.3075270051525583e-90,
+          "zscore": 0.27869672597405337,
+          "selectivity": 2.8359744548797607
+        },
+        {
+          "neuron_idx": 1559,
+          "best_role": "Agent",
+          "loading": -0.17150755276267343,
+          "pc_idx": 2,
+          "f_stat": 64.97398829150062,
+          "p_value": 2.3075270051525583e-90,
+          "zscore": 0.3724734392168787,
+          "selectivity": 5.993503570556641
+        },
+        {
+          "neuron_idx": 2686,
+          "best_role": "Agent",
+          "loading": -0.14793891554027697,
+          "pc_idx": 2,
+          "f_stat": 64.97398829150062,
+          "p_value": 2.3075270051525583e-90,
+          "zscore": 0.25060157632932106,
+          "selectivity": 7.262726306915283
+        },
+        {
+          "neuron_idx": 1270,
+          "best_role": "Theme",
+          "loading": 0.1410212736804128,
+          "pc_idx": 2,
+          "f_stat": 64.97398829150062,
+          "p_value": 2.3075270051525583e-90,
+          "zscore": 0.09311126056876505,
+          "selectivity": -0.8596744537353516
+        },
+        {
+          "neuron_idx": 2078,
+          "best_role": "Agent",
+          "loading": -0.13066218925289805,
+          "pc_idx": 2,
+          "f_stat": 64.97398829150062,
+          "p_value": 2.3075270051525583e-90,
+          "zscore": 0.35993212484635617,
+          "selectivity": 4.252602577209473
+        }
+      ],
+      "1": [
+        {
+          "neuron_idx": 2295,
+          "best_role": "Time",
+          "loading": 0.33329422548684634,
+          "pc_idx": 1,
+          "f_stat": 404.19593557591344,
+          "p_value": 0.0,
+          "zscore": 1.3604966792692033,
+          "selectivity": 16.10144805908203
+        },
+        {
+          "neuron_idx": 825,
+          "best_role": "Time",
+          "loading": 0.27110421566556486,
+          "pc_idx": 1,
+          "f_stat": 404.19593557591344,
+          "p_value": 0.0,
+          "zscore": 1.5428551710392542,
+          "selectivity": 10.490585327148438
+        },
+        {
+          "neuron_idx": 332,
+          "best_role": "Agent",
+          "loading": -0.21584921751969033,
+          "pc_idx": 1,
+          "f_stat": 404.19593557591344,
+          "p_value": 0.0,
+          "zscore": 0.1338699269034704,
+          "selectivity": 1.388339877128601
+        },
+        {
+          "neuron_idx": 1021,
+          "best_role": "Location",
+          "loading": 0.17455534952106067,
+          "pc_idx": 1,
+          "f_stat": 404.19593557591344,
+          "p_value": 0.0,
+          "zscore": 0.9683956770114146,
+          "selectivity": 9.952448844909668
+        },
+        {
+          "neuron_idx": 1249,
+          "best_role": "Time",
+          "loading": 0.16702771262897978,
+          "pc_idx": 1,
+          "f_stat": 404.19593557591344,
+          "p_value": 0.0,
+          "zscore": 1.2010296605060116,
+          "selectivity": 16.069246292114258
+        },
+        {
+          "neuron_idx": 1719,
+          "best_role": "Agent",
+          "loading": -0.27979032143630894,
+          "pc_idx": 3,
+          "f_stat": 66.36780782010517,
+          "p_value": 2.6767447321615255e-92,
+          "zscore": 0.20058711706975396,
+          "selectivity": 5.0345540046691895
+        },
+        {
+          "neuron_idx": 391,
+          "best_role": "Manner",
+          "loading": 0.1681320496115373,
+          "pc_idx": 3,
+          "f_stat": 66.36780782010517,
+          "p_value": 2.6767447321615255e-92,
+          "zscore": 1.8094789823394213,
+          "selectivity": 28.078813552856445
+        },
+        {
+          "neuron_idx": 2306,
+          "best_role": "Agent",
+          "loading": -0.15253932016059038,
+          "pc_idx": 3,
+          "f_stat": 66.36780782010517,
+          "p_value": 2.6767447321615255e-92,
+          "zscore": 0.2078461682218113,
+          "selectivity": -4.9135260581970215
+        },
+        {
+          "neuron_idx": 414,
+          "best_role": "Agent",
+          "loading": -0.14777955762822947,
+          "pc_idx": 3,
+          "f_stat": 66.36780782010517,
+          "p_value": 2.6767447321615255e-92,
+          "zscore": 0.3098479005478019,
+          "selectivity": 3.7093427181243896
+        },
+        {
+          "neuron_idx": 2641,
+          "best_role": "Time",
+          "loading": 0.10960933556830413,
+          "pc_idx": 3,
+          "f_stat": 66.36780782010517,
+          "p_value": 2.6767447321615255e-92,
+          "zscore": 0.7754571917177691,
+          "selectivity": 2.28066086769104
+        },
+        {
+          "neuron_idx": 1219,
+          "best_role": "Manner",
+          "loading": 0.2781207815226703,
+          "pc_idx": 4,
+          "f_stat": 64.73242568762059,
+          "p_value": 4.998829442471947e-90,
+          "zscore": 2.71214678226615,
+          "selectivity": 260.69488525390625
+        },
+        {
+          "neuron_idx": 700,
+          "best_role": "Manner",
+          "loading": 0.13398260668554235,
+          "pc_idx": 4,
+          "f_stat": 64.73242568762059,
+          "p_value": 4.998829442471947e-90,
+          "zscore": 1.9837706222789335,
+          "selectivity": 338.7916564941406
+        },
+        {
+          "neuron_idx": 1807,
+          "best_role": "Manner",
+          "loading": 0.12390943737887944,
+          "pc_idx": 4,
+          "f_stat": 64.73242568762059,
+          "p_value": 4.998829442471947e-90,
+          "zscore": 1.122702537949837,
+          "selectivity": 52.091609954833984
+        },
+        {
+          "neuron_idx": 2283,
+          "best_role": "Manner",
+          "loading": 0.12062940498420242,
+          "pc_idx": 4,
+          "f_stat": 64.73242568762059,
+          "p_value": 4.998829442471947e-90,
+          "zscore": 0.7953539459194922,
+          "selectivity": -8.892093658447266
+        },
+        {
+          "neuron_idx": 1167,
+          "best_role": "Manner",
+          "loading": 0.11592584768665277,
+          "pc_idx": 4,
+          "f_stat": 64.73242568762059,
+          "p_value": 4.998829442471947e-90,
+          "zscore": 1.7268309648449123,
+          "selectivity": -41.36640930175781
+        },
+        {
+          "neuron_idx": 1914,
+          "best_role": "Location",
+          "loading": -0.2355869177586179,
+          "pc_idx": 5,
+          "f_stat": 51.29499515405231,
+          "p_value": 3.1541469558704953e-71,
+          "zscore": 0.10299090307118086,
+          "selectivity": 1.2785916328430176
+        },
+        {
+          "neuron_idx": 327,
+          "best_role": "Reason",
+          "loading": -0.21036271029847742,
+          "pc_idx": 5,
+          "f_stat": 51.29499515405231,
+          "p_value": 3.1541469558704953e-71,
+          "zscore": 0.09608018148384764,
+          "selectivity": 8.82582950592041
+        },
+        {
+          "neuron_idx": 9,
+          "best_role": "Agent",
+          "loading": 0.15058882304839644,
+          "pc_idx": 5,
+          "f_stat": 51.29499515405231,
+          "p_value": 3.1541469558704953e-71,
+          "zscore": 0.2685669703240422,
+          "selectivity": 3.8724989891052246
+        },
+        {
+          "neuron_idx": 172,
+          "best_role": "Agent",
+          "loading": 0.1331884605738318,
+          "pc_idx": 5,
+          "f_stat": 51.29499515405231,
+          "p_value": 3.1541469558704953e-71,
+          "zscore": 0.37667256598233895,
+          "selectivity": 4.264843940734863
+        },
+        {
+          "neuron_idx": 533,
+          "best_role": "Location",
+          "loading": -0.12552217876697394,
+          "pc_idx": 5,
+          "f_stat": 51.29499515405231,
+          "p_value": 3.1541469558704953e-71,
+          "zscore": 0.15539241968211626,
+          "selectivity": 1.6756740808486938
+        }
+      ],
+      "2": [
+        {
+          "neuron_idx": 654,
+          "best_role": "Agent",
+          "loading": 0.5538278299181046,
+          "pc_idx": 1,
+          "f_stat": 214.69892733344028,
+          "p_value": 3.7617116044262083e-283,
+          "zscore": 0.14269494541400224,
+          "selectivity": 1.427842140197754
+        },
+        {
+          "neuron_idx": 1336,
+          "best_role": "Time",
+          "loading": -0.17711119350424662,
+          "pc_idx": 1,
+          "f_stat": 214.69892733344028,
+          "p_value": 3.7617116044262083e-283,
+          "zscore": 1.7960397799694077,
+          "selectivity": 12.144996643066406
+        },
+        {
+          "neuron_idx": 259,
+          "best_role": "Agent",
+          "loading": 0.17688506459032777,
+          "pc_idx": 1,
+          "f_stat": 214.69892733344028,
+          "p_value": 3.7617116044262083e-283,
+          "zscore": 0.1305655725521215,
+          "selectivity": 1.6482341289520264
+        },
+        {
+          "neuron_idx": 1114,
+          "best_role": "Agent",
+          "loading": 0.13469289002809204,
+          "pc_idx": 1,
+          "f_stat": 214.69892733344028,
+          "p_value": 3.7617116044262083e-283,
+          "zscore": 0.1683657956085373,
+          "selectivity": 6.2342329025268555
+        },
+        {
+          "neuron_idx": 1693,
+          "best_role": "Time",
+          "loading": -0.11859500863292351,
+          "pc_idx": 1,
+          "f_stat": 214.69892733344028,
+          "p_value": 3.7617116044262083e-283,
+          "zscore": 0.9798618830879295,
+          "selectivity": 15.496747970581055
+        },
+        {
+          "neuron_idx": 603,
+          "best_role": "Manner",
+          "loading": 0.31871593165186907,
+          "pc_idx": 3,
+          "f_stat": 180.7042198069237,
+          "p_value": 6.266475479723173e-242,
+          "zscore": 2.1078933383175706,
+          "selectivity": 50.23370361328125
+        },
+        {
+          "neuron_idx": 1883,
+          "best_role": "Agent",
+          "loading": -0.20886871707841623,
+          "pc_idx": 3,
+          "f_stat": 180.7042198069237,
+          "p_value": 6.266475479723173e-242,
+          "zscore": 0.6907961286085414,
+          "selectivity": 3.220120668411255
+        },
+        {
+          "neuron_idx": 782,
+          "best_role": "Agent",
+          "loading": -0.1448625817049077,
+          "pc_idx": 3,
+          "f_stat": 180.7042198069237,
+          "p_value": 6.266475479723173e-242,
+          "zscore": 0.10260267311864893,
+          "selectivity": 1.3919531106948853
+        },
+        {
+          "neuron_idx": 1649,
+          "best_role": "Manner",
+          "loading": 0.13176660489561814,
+          "pc_idx": 3,
+          "f_stat": 180.7042198069237,
+          "p_value": 6.266475479723173e-242,
+          "zscore": 2.5355611658122137,
+          "selectivity": -25.08311653137207
+        },
+        {
+          "neuron_idx": 1662,
+          "best_role": "Manner",
+          "loading": 0.12009844861650205,
+          "pc_idx": 3,
+          "f_stat": 180.7042198069237,
+          "p_value": 6.266475479723173e-242,
+          "zscore": 0.65637367950448,
+          "selectivity": 5.350855350494385
+        },
+        {
+          "neuron_idx": 1513,
+          "best_role": "Agent",
+          "loading": 0.1200257497195279,
+          "pc_idx": 2,
+          "f_stat": 175.35710702886357,
+          "p_value": 2.5641596104521294e-235,
+          "zscore": 0.32567393098322517,
+          "selectivity": 8.334920883178711
+        },
+        {
+          "neuron_idx": 1823,
+          "best_role": "Time",
+          "loading": 0.11739720811644443,
+          "pc_idx": 2,
+          "f_stat": 175.35710702886357,
+          "p_value": 2.5641596104521294e-235,
+          "zscore": 1.2104684791872509,
+          "selectivity": -9.059906005859375
+        },
+        {
+          "neuron_idx": 2430,
+          "best_role": "Agent",
+          "loading": 0.10245530996160675,
+          "pc_idx": 2,
+          "f_stat": 175.35710702886357,
+          "p_value": 2.5641596104521294e-235,
+          "zscore": 0.3121648558131967,
+          "selectivity": 3.4869747161865234
+        },
+        {
+          "neuron_idx": 2224,
+          "best_role": "Time",
+          "loading": 0.09907509782519106,
+          "pc_idx": 2,
+          "f_stat": 175.35710702886357,
+          "p_value": 2.5641596104521294e-235,
+          "zscore": 1.0760043375389232,
+          "selectivity": 6.39647912979126
+        },
+        {
+          "neuron_idx": 961,
+          "best_role": "Time",
+          "loading": 0.0968962091659189,
+          "pc_idx": 2,
+          "f_stat": 175.35710702886357,
+          "p_value": 2.5641596104521294e-235,
+          "zscore": 0.6019785516697781,
+          "selectivity": 73.04383850097656
+        },
+        {
+          "neuron_idx": 879,
+          "best_role": "Reason",
+          "loading": -0.3093765547149359,
+          "pc_idx": 5,
+          "f_stat": 87.58252499545259,
+          "p_value": 2.0138252960089323e-121,
+          "zscore": 0.09905363871999988,
+          "selectivity": 3.824617862701416
+        },
+        {
+          "neuron_idx": 137,
+          "best_role": "Time",
+          "loading": -0.12155161931694503,
+          "pc_idx": 5,
+          "f_stat": 87.58252499545259,
+          "p_value": 2.0138252960089323e-121,
+          "zscore": 0.19923235190723146,
+          "selectivity": -4.525407791137695
+        },
+        {
+          "neuron_idx": 628,
+          "best_role": "Theme",
+          "loading": -0.11382672682983673,
+          "pc_idx": 5,
+          "f_stat": 87.58252499545259,
+          "p_value": 2.0138252960089323e-121,
+          "zscore": 0.0604955735368431,
+          "selectivity": 0.750968337059021
+        },
+        {
+          "neuron_idx": 2984,
+          "best_role": "Theme",
+          "loading": -0.10579695966057787,
+          "pc_idx": 5,
+          "f_stat": 87.58252499545259,
+          "p_value": 2.0138252960089323e-121,
+          "zscore": 0.05522803583718162,
+          "selectivity": -0.051323045045137405
+        },
+        {
+          "neuron_idx": 1440,
+          "best_role": "Agent",
+          "loading": -0.1052422672456956,
+          "pc_idx": 5,
+          "f_stat": 87.58252499545259,
+          "p_value": 2.0138252960089323e-121,
+          "zscore": 0.24341964012444597,
+          "selectivity": 78.41531372070312
+        }
+      ],
+      "3": [
+        {
+          "neuron_idx": 1117,
+          "best_role": "Time",
+          "loading": 0.20276115084207486,
+          "pc_idx": 1,
+          "f_stat": 506.8867949086254,
+          "p_value": 0.0,
+          "zscore": 1.0818402236343199,
+          "selectivity": 8.97270679473877
+        },
+        {
+          "neuron_idx": 1022,
+          "best_role": "Time",
+          "loading": 0.1456357873163819,
+          "pc_idx": 1,
+          "f_stat": 506.8867949086254,
+          "p_value": 0.0,
+          "zscore": 1.127933002141475,
+          "selectivity": 35.73868179321289
+        },
+        {
+          "neuron_idx": 828,
+          "best_role": "Time",
+          "loading": 0.12826429027371972,
+          "pc_idx": 1,
+          "f_stat": 506.8867949086254,
+          "p_value": 0.0,
+          "zscore": 1.2304698316469334,
+          "selectivity": 19.309091567993164
+        },
+        {
+          "neuron_idx": 1979,
+          "best_role": "Time",
+          "loading": 0.12100937654421136,
+          "pc_idx": 1,
+          "f_stat": 506.8867949086254,
+          "p_value": 0.0,
+          "zscore": 1.3735001038194514,
+          "selectivity": -17.0913143157959
+        },
+        {
+          "neuron_idx": 524,
+          "best_role": "Time",
+          "loading": 0.11147937920995425,
+          "pc_idx": 1,
+          "f_stat": 506.8867949086254,
+          "p_value": 0.0,
+          "zscore": 1.4500373294056212,
+          "selectivity": -7.990198612213135
+        },
+        {
+          "neuron_idx": 3058,
+          "best_role": "Agent",
+          "loading": 0.19548939300047322,
+          "pc_idx": 3,
+          "f_stat": 84.72228192044277,
+          "p_value": 1.5613902878053827e-117,
+          "zscore": 0.38003719136762815,
+          "selectivity": 6.922365665435791
+        },
+        {
+          "neuron_idx": 267,
+          "best_role": "Location",
+          "loading": -0.127730237200629,
+          "pc_idx": 3,
+          "f_stat": 84.72228192044277,
+          "p_value": 1.5613902878053827e-117,
+          "zscore": 0.15708226407035306,
+          "selectivity": 1.6817690134048462
+        },
+        {
+          "neuron_idx": 1370,
+          "best_role": "Agent",
+          "loading": -0.12143276470643913,
+          "pc_idx": 3,
+          "f_stat": 84.72228192044277,
+          "p_value": 1.5613902878053827e-117,
+          "zscore": 0.4215110831731079,
+          "selectivity": 3.01533842086792
+        },
+        {
+          "neuron_idx": 722,
+          "best_role": "Manner",
+          "loading": 0.11707573532776211,
+          "pc_idx": 3,
+          "f_stat": 84.72228192044277,
+          "p_value": 1.5613902878053827e-117,
+          "zscore": 0.5740189064796194,
+          "selectivity": 2.554856538772583
+        },
+        {
+          "neuron_idx": 895,
+          "best_role": "Recipient",
+          "loading": 0.11087047821204521,
+          "pc_idx": 3,
+          "f_stat": 84.72228192044277,
+          "p_value": 1.5613902878053827e-117,
+          "zscore": 0.11392952909281763,
+          "selectivity": 1.9272929430007935
+        },
+        {
+          "neuron_idx": 1168,
+          "best_role": "Agent",
+          "loading": 0.19068599548580056,
+          "pc_idx": 0,
+          "f_stat": 71.13753907872106,
+          "p_value": 6.6763018531441025e-99,
+          "zscore": 0.629089703741523,
+          "selectivity": 4.046168327331543
+        },
+        {
+          "neuron_idx": 913,
+          "best_role": "Agent",
+          "loading": 0.15656015426189326,
+          "pc_idx": 0,
+          "f_stat": 71.13753907872106,
+          "p_value": 6.6763018531441025e-99,
+          "zscore": 0.22517229207820738,
+          "selectivity": 15.053853988647461
+        },
+        {
+          "neuron_idx": 2006,
+          "best_role": "Agent",
+          "loading": 0.1510098307633802,
+          "pc_idx": 0,
+          "f_stat": 71.13753907872106,
+          "p_value": 6.6763018531441025e-99,
+          "zscore": 0.35020228164118966,
+          "selectivity": 3.5398197174072266
+        },
+        {
+          "neuron_idx": 2784,
+          "best_role": "Agent",
+          "loading": 0.1379874751184309,
+          "pc_idx": 0,
+          "f_stat": 71.13753907872106,
+          "p_value": 6.6763018531441025e-99,
+          "zscore": 0.3525895643230489,
+          "selectivity": -19.316898345947266
+        },
+        {
+          "neuron_idx": 2056,
+          "best_role": "Agent",
+          "loading": 0.12884576563461042,
+          "pc_idx": 0,
+          "f_stat": 71.13753907872106,
+          "p_value": 6.6763018531441025e-99,
+          "zscore": 0.22542920650436674,
+          "selectivity": 11.574960708618164
+        },
+        {
+          "neuron_idx": 1340,
+          "best_role": "Agent",
+          "loading": 0.2229498208144615,
+          "pc_idx": 4,
+          "f_stat": 49.98081799226988,
+          "p_value": 2.240379963050248e-69,
+          "zscore": 0.10228357988675786,
+          "selectivity": 1.674294114112854
+        },
+        {
+          "neuron_idx": 3066,
+          "best_role": "Agent",
+          "loading": 0.1439194984907288,
+          "pc_idx": 4,
+          "f_stat": 49.98081799226988,
+          "p_value": 2.240379963050248e-69,
+          "zscore": 0.2897217396895163,
+          "selectivity": 44.45909118652344
+        },
+        {
+          "neuron_idx": 1977,
+          "best_role": "Agent",
+          "loading": 0.1325431164611589,
+          "pc_idx": 4,
+          "f_stat": 49.98081799226988,
+          "p_value": 2.240379963050248e-69,
+          "zscore": 0.11194447592282958,
+          "selectivity": 7.659975051879883
+        },
+        {
+          "neuron_idx": 1105,
+          "best_role": "Theme",
+          "loading": 0.12454569475981954,
+          "pc_idx": 4,
+          "f_stat": 49.98081799226988,
+          "p_value": 2.240379963050248e-69,
+          "zscore": 0.06146069384752818,
+          "selectivity": 0.31866392493247986
+        },
+        {
+          "neuron_idx": 891,
+          "best_role": "Agent",
+          "loading": 0.12403867458844242,
+          "pc_idx": 4,
+          "f_stat": 49.98081799226988,
+          "p_value": 2.240379963050248e-69,
+          "zscore": 0.12232371540523619,
+          "selectivity": 6.349131107330322
+        }
+      ],
+      "4": [
+        {
+          "neuron_idx": 1764,
+          "best_role": "Agent",
+          "loading": 0.2328460293295725,
+          "pc_idx": 1,
+          "f_stat": 206.32415858383783,
+          "p_value": 4.002850275284661e-273,
+          "zscore": 0.5086517118290331,
+          "selectivity": 2.6280603408813477
+        },
+        {
+          "neuron_idx": 1972,
+          "best_role": "Time",
+          "loading": 0.22169877980441471,
+          "pc_idx": 1,
+          "f_stat": 206.32415858383783,
+          "p_value": 4.002850275284661e-273,
+          "zscore": 1.3008930454167664,
+          "selectivity": 10.417977333068848
+        },
+        {
+          "neuron_idx": 1963,
+          "best_role": "Agent",
+          "loading": 0.18557508393065475,
+          "pc_idx": 1,
+          "f_stat": 206.32415858383783,
+          "p_value": 4.002850275284661e-273,
+          "zscore": 0.40918979652069115,
+          "selectivity": 2.6314139366149902
+        },
+        {
+          "neuron_idx": 481,
+          "best_role": "Time",
+          "loading": 0.17144585619393138,
+          "pc_idx": 1,
+          "f_stat": 206.32415858383783,
+          "p_value": 4.002850275284661e-273,
+          "zscore": 0.4984457489687566,
+          "selectivity": 3.67434024810791
+        },
+        {
+          "neuron_idx": 1103,
+          "best_role": "Time",
+          "loading": 0.14947963668847628,
+          "pc_idx": 1,
+          "f_stat": 206.32415858383783,
+          "p_value": 4.002850275284661e-273,
+          "zscore": 0.8415228537321121,
+          "selectivity": -31.090660095214844
+        },
+        {
+          "neuron_idx": 1156,
+          "best_role": "Location",
+          "loading": 0.21122809126289852,
+          "pc_idx": 2,
+          "f_stat": 176.23012092812812,
+          "p_value": 2.1232164717620786e-236,
+          "zscore": 0.12794963613571894,
+          "selectivity": 1.3637402057647705
+        },
+        {
+          "neuron_idx": 691,
+          "best_role": "Agent",
+          "loading": -0.1865230381433839,
+          "pc_idx": 2,
+          "f_stat": 176.23012092812812,
+          "p_value": 2.1232164717620786e-236,
+          "zscore": 0.3203350703145566,
+          "selectivity": 5.883218765258789
+        },
+        {
+          "neuron_idx": 14,
+          "best_role": "Agent",
+          "loading": 0.13087892630735476,
+          "pc_idx": 2,
+          "f_stat": 176.23012092812812,
+          "p_value": 2.1232164717620786e-236,
+          "zscore": 0.38987940202755544,
+          "selectivity": 2.3322865962982178
+        },
+        {
+          "neuron_idx": 3024,
+          "best_role": "Agent",
+          "loading": 0.1024514880341313,
+          "pc_idx": 2,
+          "f_stat": 176.23012092812812,
+          "p_value": 2.1232164717620786e-236,
+          "zscore": 0.5860239372863759,
+          "selectivity": 4.02665901184082
+        },
+        {
+          "neuron_idx": 924,
+          "best_role": "Agent",
+          "loading": -0.09734821308132323,
+          "pc_idx": 2,
+          "f_stat": 176.23012092812812,
+          "p_value": 2.1232164717620786e-236,
+          "zscore": 0.5687847298329172,
+          "selectivity": 3.3501155376434326
+        },
+        {
+          "neuron_idx": 2818,
+          "best_role": "Agent",
+          "loading": 0.24940539849210924,
+          "pc_idx": 0,
+          "f_stat": 108.12696265182433,
+          "p_value": 5.078408033198241e-149,
+          "zscore": 0.6884966130892096,
+          "selectivity": 3.3120551109313965
+        },
+        {
+          "neuron_idx": 1049,
+          "best_role": "Agent",
+          "loading": 0.213488348612802,
+          "pc_idx": 0,
+          "f_stat": 108.12696265182433,
+          "p_value": 5.078408033198241e-149,
+          "zscore": 0.22885031015626808,
+          "selectivity": 3.3581392765045166
+        },
+        {
+          "neuron_idx": 3022,
+          "best_role": "Agent",
+          "loading": 0.18699640450890498,
+          "pc_idx": 0,
+          "f_stat": 108.12696265182433,
+          "p_value": 5.078408033198241e-149,
+          "zscore": 0.44774569073990966,
+          "selectivity": 3.6065027713775635
+        },
+        {
+          "neuron_idx": 2046,
+          "best_role": "Agent",
+          "loading": 0.12152466739054116,
+          "pc_idx": 0,
+          "f_stat": 108.12696265182433,
+          "p_value": 5.078408033198241e-149,
+          "zscore": 0.22057090731830564,
+          "selectivity": 4.885671138763428
+        },
+        {
+          "neuron_idx": 2030,
+          "best_role": "Agent",
+          "loading": 0.11708038628299235,
+          "pc_idx": 0,
+          "f_stat": 108.12696265182433,
+          "p_value": 5.078408033198241e-149,
+          "zscore": 0.24017095911093397,
+          "selectivity": -5.841314315795898
+        },
+        {
+          "neuron_idx": 1149,
+          "best_role": "Manner",
+          "loading": 0.23450794566848346,
+          "pc_idx": 7,
+          "f_stat": 60.70092509197149,
+          "p_value": 2.059051979871191e-84,
+          "zscore": 1.298290011333224,
+          "selectivity": 13.473407745361328
+        },
+        {
+          "neuron_idx": 1956,
+          "best_role": "Agent",
+          "loading": 0.10543809536604723,
+          "pc_idx": 7,
+          "f_stat": 60.70092509197149,
+          "p_value": 2.059051979871191e-84,
+          "zscore": 0.41463662767553494,
+          "selectivity": 2.0683341026306152
+        },
+        {
+          "neuron_idx": 478,
+          "best_role": "Manner",
+          "loading": 0.10348853284863849,
+          "pc_idx": 7,
+          "f_stat": 60.70092509197149,
+          "p_value": 2.059051979871191e-84,
+          "zscore": 0.6774872728563852,
+          "selectivity": 1.9373444318771362
+        },
+        {
+          "neuron_idx": 1708,
+          "best_role": "Location",
+          "loading": -0.10226380056064631,
+          "pc_idx": 7,
+          "f_stat": 60.70092509197149,
+          "p_value": 2.059051979871191e-84,
+          "zscore": 0.995644053827154,
+          "selectivity": 105.06002044677734
+        },
+        {
+          "neuron_idx": 75,
+          "best_role": "Location",
+          "loading": -0.09340215236260686,
+          "pc_idx": 7,
+          "f_stat": 60.70092509197149,
+          "p_value": 2.059051979871191e-84,
+          "zscore": 0.14721140328043356,
+          "selectivity": 1.2394765615463257
+        }
+      ],
+      "5": [
+        {
+          "neuron_idx": 460,
+          "best_role": "Time",
+          "loading": 0.23550949229732793,
+          "pc_idx": 3,
+          "f_stat": 384.4042580401324,
+          "p_value": 0.0,
+          "zscore": 1.70042511466179,
+          "selectivity": 13.666074752807617
+        },
+        {
+          "neuron_idx": 1521,
+          "best_role": "Time",
+          "loading": 0.15782311794464085,
+          "pc_idx": 3,
+          "f_stat": 384.4042580401324,
+          "p_value": 0.0,
+          "zscore": 1.0164241530960978,
+          "selectivity": 5.031835079193115
+        },
+        {
+          "neuron_idx": 2280,
+          "best_role": "Time",
+          "loading": 0.1473776139605511,
+          "pc_idx": 3,
+          "f_stat": 384.4042580401324,
+          "p_value": 0.0,
+          "zscore": 1.703667060573922,
+          "selectivity": 15.340357780456543
+        },
+        {
+          "neuron_idx": 2057,
+          "best_role": "Time",
+          "loading": 0.11778897227770835,
+          "pc_idx": 3,
+          "f_stat": 384.4042580401324,
+          "p_value": 0.0,
+          "zscore": 0.6894389004976849,
+          "selectivity": 7.4703850746154785
+        },
+        {
+          "neuron_idx": 2946,
+          "best_role": "Time",
+          "loading": 0.10641470825889021,
+          "pc_idx": 3,
+          "f_stat": 384.4042580401324,
+          "p_value": 0.0,
+          "zscore": 0.5916834674992376,
+          "selectivity": 5.13960075378418
+        },
+        {
+          "neuron_idx": 1248,
+          "best_role": "Agent",
+          "loading": 0.23415946424542144,
+          "pc_idx": 0,
+          "f_stat": 106.52176795544655,
+          "p_value": 6.930102306681762e-147,
+          "zscore": 0.3227764143776393,
+          "selectivity": 2.205976963043213
+        },
+        {
+          "neuron_idx": 660,
+          "best_role": "Agent",
+          "loading": 0.18441049968409867,
+          "pc_idx": 0,
+          "f_stat": 106.52176795544655,
+          "p_value": 6.930102306681762e-147,
+          "zscore": 0.32756140671384215,
+          "selectivity": 2.4975082874298096
+        },
+        {
+          "neuron_idx": 2250,
+          "best_role": "Agent",
+          "loading": 0.16444335551169767,
+          "pc_idx": 0,
+          "f_stat": 106.52176795544655,
+          "p_value": 6.930102306681762e-147,
+          "zscore": 0.4395582528983602,
+          "selectivity": 4.702304840087891
+        },
+        {
+          "neuron_idx": 1639,
+          "best_role": "Agent",
+          "loading": 0.16150424333505756,
+          "pc_idx": 0,
+          "f_stat": 106.52176795544655,
+          "p_value": 6.930102306681762e-147,
+          "zscore": 0.36029793765738244,
+          "selectivity": 2.486974000930786
+        },
+        {
+          "neuron_idx": 1427,
+          "best_role": "Agent",
+          "loading": 0.14189445314909435,
+          "pc_idx": 0,
+          "f_stat": 106.52176795544655,
+          "p_value": 6.930102306681762e-147,
+          "zscore": 0.0815908364408484,
+          "selectivity": 1.3494760990142822
+        },
+        {
+          "neuron_idx": 1718,
+          "best_role": "Agent",
+          "loading": -0.11422717246924598,
+          "pc_idx": 1,
+          "f_stat": 71.7434878790105,
+          "p_value": 9.726494760290703e-100,
+          "zscore": 0.3525255140586003,
+          "selectivity": 2.3195250034332275
+        },
+        {
+          "neuron_idx": 31,
+          "best_role": "Manner",
+          "loading": 0.10514085895968914,
+          "pc_idx": 1,
+          "f_stat": 71.7434878790105,
+          "p_value": 9.726494760290703e-100,
+          "zscore": 0.273873868958366,
+          "selectivity": 2.3841552734375
+        },
+        {
+          "neuron_idx": 2656,
+          "best_role": "Agent",
+          "loading": -0.09946895779368362,
+          "pc_idx": 1,
+          "f_stat": 71.7434878790105,
+          "p_value": 9.726494760290703e-100,
+          "zscore": 0.34593785453907056,
+          "selectivity": 4.798996925354004
+        },
+        {
+          "neuron_idx": 1583,
+          "best_role": "Manner",
+          "loading": 0.09823170550718756,
+          "pc_idx": 1,
+          "f_stat": 71.7434878790105,
+          "p_value": 9.726494760290703e-100,
+          "zscore": 0.6428447024108349,
+          "selectivity": 2.376332998275757
+        },
+        {
+          "neuron_idx": 1681,
+          "best_role": "Agent",
+          "loading": -0.09459226096203387,
+          "pc_idx": 1,
+          "f_stat": 71.7434878790105,
+          "p_value": 9.726494760290703e-100,
+          "zscore": 0.15308119556905292,
+          "selectivity": 1.380389928817749
+        },
+        {
+          "neuron_idx": 2294,
+          "best_role": "Manner",
+          "loading": 0.1532009366342472,
+          "pc_idx": 9,
+          "f_stat": 40.84018852247818,
+          "p_value": 1.933735589647671e-56,
+          "zscore": 0.7081506784505796,
+          "selectivity": 20.443157196044922
+        },
+        {
+          "neuron_idx": 1536,
+          "best_role": "Agent",
+          "loading": 0.13772988620773624,
+          "pc_idx": 9,
+          "f_stat": 40.84018852247818,
+          "p_value": 1.933735589647671e-56,
+          "zscore": 0.33008577693767865,
+          "selectivity": 3.2333927154541016
+        },
+        {
+          "neuron_idx": 2981,
+          "best_role": "Agent",
+          "loading": 0.13731121256671933,
+          "pc_idx": 9,
+          "f_stat": 40.84018852247818,
+          "p_value": 1.933735589647671e-56,
+          "zscore": 0.18793907120436934,
+          "selectivity": 2.7337608337402344
+        },
+        {
+          "neuron_idx": 1641,
+          "best_role": "Reason",
+          "loading": 0.13160955239798935,
+          "pc_idx": 9,
+          "f_stat": 40.84018852247818,
+          "p_value": 1.933735589647671e-56,
+          "zscore": 0.46521700161318524,
+          "selectivity": 6.189088344573975
+        },
+        {
+          "neuron_idx": 1774,
+          "best_role": "Agent",
+          "loading": 0.12706433375436788,
+          "pc_idx": 9,
+          "f_stat": 40.84018852247818,
+          "p_value": 1.933735589647671e-56,
+          "zscore": 0.2302096499211659,
+          "selectivity": 2.2837440967559814
+        }
+      ],
+      "6": [
+        {
+          "neuron_idx": 696,
+          "best_role": "Agent",
+          "loading": 0.30899501579828526,
+          "pc_idx": 0,
+          "f_stat": 95.3539425649912,
+          "p_value": 6.229952244146683e-132,
+          "zscore": 0.4679284835763292,
+          "selectivity": 2.7966582775115967
+        },
+        {
+          "neuron_idx": 1498,
+          "best_role": "Agent",
+          "loading": 0.26244202815001555,
+          "pc_idx": 0,
+          "f_stat": 95.3539425649912,
+          "p_value": 6.229952244146683e-132,
+          "zscore": 0.36277776913172255,
+          "selectivity": 2.138054609298706
+        },
+        {
+          "neuron_idx": 2225,
+          "best_role": "Agent",
+          "loading": 0.16447262816034533,
+          "pc_idx": 0,
+          "f_stat": 95.3539425649912,
+          "p_value": 6.229952244146683e-132,
+          "zscore": 0.5932479564964503,
+          "selectivity": 3.377129077911377
+        },
+        {
+          "neuron_idx": 421,
+          "best_role": "Agent",
+          "loading": 0.16258354654141982,
+          "pc_idx": 0,
+          "f_stat": 95.3539425649912,
+          "p_value": 6.229952244146683e-132,
+          "zscore": 0.532168837380758,
+          "selectivity": 2.2769267559051514
+        },
+        {
+          "neuron_idx": 173,
+          "best_role": "Agent",
+          "loading": 0.15574457405401754,
+          "pc_idx": 0,
+          "f_stat": 95.3539425649912,
+          "p_value": 6.229952244146683e-132,
+          "zscore": 0.3786345881534755,
+          "selectivity": 2.220305919647217
+        },
+        {
+          "neuron_idx": 2954,
+          "best_role": "Manner",
+          "loading": 0.11856085897130374,
+          "pc_idx": 8,
+          "f_stat": 86.29460048254614,
+          "p_value": 1.1323174205101087e-119,
+          "zscore": 0.20366364929932632,
+          "selectivity": 3.5267550945281982
+        },
+        {
+          "neuron_idx": 1583,
+          "best_role": "Time",
+          "loading": 0.11633470207194518,
+          "pc_idx": 8,
+          "f_stat": 86.29460048254614,
+          "p_value": 1.1323174205101087e-119,
+          "zscore": 0.5718342584326127,
+          "selectivity": 2.3033854961395264
+        },
+        {
+          "neuron_idx": 2245,
+          "best_role": "Agent",
+          "loading": 0.10845997259824151,
+          "pc_idx": 8,
+          "f_stat": 86.29460048254614,
+          "p_value": 1.1323174205101087e-119,
+          "zscore": 0.10669550744429851,
+          "selectivity": 1.6795480251312256
+        },
+        {
+          "neuron_idx": 138,
+          "best_role": "Time",
+          "loading": 0.09826922889958947,
+          "pc_idx": 8,
+          "f_stat": 86.29460048254614,
+          "p_value": 1.1323174205101087e-119,
+          "zscore": 1.72767377982934,
+          "selectivity": 12.748987197875977
+        },
+        {
+          "neuron_idx": 1794,
+          "best_role": "Manner",
+          "loading": -0.09587238806306705,
+          "pc_idx": 8,
+          "f_stat": 86.29460048254614,
+          "p_value": 1.1323174205101087e-119,
+          "zscore": 0.38049540682142535,
+          "selectivity": 1.6492133140563965
+        },
+        {
+          "neuron_idx": 1034,
+          "best_role": "Reason",
+          "loading": 0.2042765235809564,
+          "pc_idx": 1,
+          "f_stat": 73.05666480917584,
+          "p_value": 1.5022370728738626e-101,
+          "zscore": 0.4500849347966102,
+          "selectivity": 2.890748977661133
+        },
+        {
+          "neuron_idx": 679,
+          "best_role": "Manner",
+          "loading": 0.18250015907897157,
+          "pc_idx": 1,
+          "f_stat": 73.05666480917584,
+          "p_value": 1.5022370728738626e-101,
+          "zscore": 0.36931095507635914,
+          "selectivity": 1.2761892080307007
+        },
+        {
+          "neuron_idx": 727,
+          "best_role": "Agent",
+          "loading": 0.12688855548179123,
+          "pc_idx": 1,
+          "f_stat": 73.05666480917584,
+          "p_value": 1.5022370728738626e-101,
+          "zscore": 0.3222828968241052,
+          "selectivity": 3.1556358337402344
+        },
+        {
+          "neuron_idx": 1245,
+          "best_role": "Manner",
+          "loading": 0.10719573628842116,
+          "pc_idx": 1,
+          "f_stat": 73.05666480917584,
+          "p_value": 1.5022370728738626e-101,
+          "zscore": 0.5466522430167513,
+          "selectivity": 1.996914029121399
+        },
+        {
+          "neuron_idx": 426,
+          "best_role": "Agent",
+          "loading": 0.09952015701545593,
+          "pc_idx": 1,
+          "f_stat": 73.05666480917584,
+          "p_value": 1.5022370728738626e-101,
+          "zscore": 0.26115225992191377,
+          "selectivity": 2.041323184967041
+        },
+        {
+          "neuron_idx": 995,
+          "best_role": "Time",
+          "loading": 0.1767910310727419,
+          "pc_idx": 2,
+          "f_stat": 65.44568329414396,
+          "p_value": 5.102958548316739e-91,
+          "zscore": 0.8324860391849326,
+          "selectivity": 1.7220267057418823
+        },
+        {
+          "neuron_idx": 793,
+          "best_role": "Time",
+          "loading": 0.13942016652242617,
+          "pc_idx": 2,
+          "f_stat": 65.44568329414396,
+          "p_value": 5.102958548316739e-91,
+          "zscore": 0.5882896496383735,
+          "selectivity": 2.0231783390045166
+        },
+        {
+          "neuron_idx": 1247,
+          "best_role": "Agent",
+          "loading": -0.12124992543906371,
+          "pc_idx": 2,
+          "f_stat": 65.44568329414396,
+          "p_value": 5.102958548316739e-91,
+          "zscore": 0.3042428775129388,
+          "selectivity": 2.8386802673339844
+        },
+        {
+          "neuron_idx": 1963,
+          "best_role": "Manner",
+          "loading": 0.09870688726009139,
+          "pc_idx": 2,
+          "f_stat": 65.44568329414396,
+          "p_value": 5.102958548316739e-91,
+          "zscore": 0.4359126854197094,
+          "selectivity": 1.715472936630249
+        },
+        {
+          "neuron_idx": 130,
+          "best_role": "Agent",
+          "loading": -0.09499712369755392,
+          "pc_idx": 2,
+          "f_stat": 65.44568329414396,
+          "p_value": 5.102958548316739e-91,
+          "zscore": 0.7228000338221543,
+          "selectivity": 4.256073474884033
+        }
+      ],
+      "7": [
+        {
+          "neuron_idx": 627,
+          "best_role": "Reason",
+          "loading": 0.18716371480859692,
+          "pc_idx": 9,
+          "f_stat": 169.30259950907762,
+          "p_value": 8.685210089116717e-228,
+          "zscore": 0.44758119612922037,
+          "selectivity": 4.030471324920654
+        },
+        {
+          "neuron_idx": 2746,
+          "best_role": "Agent",
+          "loading": -0.14046411987191082,
+          "pc_idx": 9,
+          "f_stat": 169.30259950907762,
+          "p_value": 8.685210089116717e-228,
+          "zscore": 0.15946378526025234,
+          "selectivity": 1.2243599891662598
+        },
+        {
+          "neuron_idx": 198,
+          "best_role": "Time",
+          "loading": 0.1204221516161651,
+          "pc_idx": 9,
+          "f_stat": 169.30259950907762,
+          "p_value": 8.685210089116717e-228,
+          "zscore": 1.4585806841317706,
+          "selectivity": -532.0476684570312
+        },
+        {
+          "neuron_idx": 2238,
+          "best_role": "Time",
+          "loading": 0.11140085148739197,
+          "pc_idx": 9,
+          "f_stat": 169.30259950907762,
+          "p_value": 8.685210089116717e-228,
+          "zscore": 1.2598747492537288,
+          "selectivity": 74.98625946044922
+        },
+        {
+          "neuron_idx": 1826,
+          "best_role": "Time",
+          "loading": 0.10539445302500322,
+          "pc_idx": 9,
+          "f_stat": 169.30259950907762,
+          "p_value": 8.685210089116717e-228,
+          "zscore": 0.4720319589335367,
+          "selectivity": 3.5678160190582275
+        },
+        {
+          "neuron_idx": 68,
+          "best_role": "Manner",
+          "loading": 0.1988891355238198,
+          "pc_idx": 1,
+          "f_stat": 123.44403559279606,
+          "p_value": 3.254601316474911e-169,
+          "zscore": 0.18479723220511574,
+          "selectivity": 1.1732233762741089
+        },
+        {
+          "neuron_idx": 2035,
+          "best_role": "Time",
+          "loading": 0.1793579694103932,
+          "pc_idx": 1,
+          "f_stat": 123.44403559279606,
+          "p_value": 3.254601316474911e-169,
+          "zscore": 0.846951735657054,
+          "selectivity": 1.6866505146026611
+        },
+        {
+          "neuron_idx": 608,
+          "best_role": "Time",
+          "loading": 0.16962060837388113,
+          "pc_idx": 1,
+          "f_stat": 123.44403559279606,
+          "p_value": 3.254601316474911e-169,
+          "zscore": 0.18882634896005926,
+          "selectivity": 1.1520556211471558
+        },
+        {
+          "neuron_idx": 432,
+          "best_role": "Time",
+          "loading": 0.161000579131755,
+          "pc_idx": 1,
+          "f_stat": 123.44403559279606,
+          "p_value": 3.254601316474911e-169,
+          "zscore": 0.6501948310231273,
+          "selectivity": 1.419504165649414
+        },
+        {
+          "neuron_idx": 853,
+          "best_role": "Agent",
+          "loading": -0.14971313124229485,
+          "pc_idx": 1,
+          "f_stat": 123.44403559279606,
+          "p_value": 3.254601316474911e-169,
+          "zscore": 0.5911112646235321,
+          "selectivity": 2.478863000869751
+        },
+        {
+          "neuron_idx": 1257,
+          "best_role": "Agent",
+          "loading": 0.2113214450694445,
+          "pc_idx": 0,
+          "f_stat": 76.4388769976813,
+          "p_value": 3.3338418896271826e-106,
+          "zscore": 0.4310867209893796,
+          "selectivity": 3.6049187183380127
+        },
+        {
+          "neuron_idx": 1561,
+          "best_role": "Agent",
+          "loading": 0.20574859393439135,
+          "pc_idx": 0,
+          "f_stat": 76.4388769976813,
+          "p_value": 3.3338418896271826e-106,
+          "zscore": 0.4596241751185906,
+          "selectivity": 2.544562578201294
+        },
+        {
+          "neuron_idx": 2081,
+          "best_role": "Agent",
+          "loading": 0.1714491097029761,
+          "pc_idx": 0,
+          "f_stat": 76.4388769976813,
+          "p_value": 3.3338418896271826e-106,
+          "zscore": 0.32543557237367615,
+          "selectivity": 2.2633047103881836
+        },
+        {
+          "neuron_idx": 239,
+          "best_role": "Agent",
+          "loading": 0.16839583442426884,
+          "pc_idx": 0,
+          "f_stat": 76.4388769976813,
+          "p_value": 3.3338418896271826e-106,
+          "zscore": 0.39331042578833453,
+          "selectivity": 2.2446494102478027
+        },
+        {
+          "neuron_idx": 1599,
+          "best_role": "Agent",
+          "loading": 0.16633902761071462,
+          "pc_idx": 0,
+          "f_stat": 76.4388769976813,
+          "p_value": 3.3338418896271826e-106,
+          "zscore": 0.575635962065641,
+          "selectivity": 3.0688467025756836
+        },
+        {
+          "neuron_idx": 2616,
+          "best_role": "Manner",
+          "loading": 0.23381722381838602,
+          "pc_idx": 3,
+          "f_stat": 34.26271678063764,
+          "p_value": 4.488205860973774e-47,
+          "zscore": 0.4691158343159155,
+          "selectivity": 1.6066564321517944
+        },
+        {
+          "neuron_idx": 230,
+          "best_role": "Time",
+          "loading": 0.19684887078727664,
+          "pc_idx": 3,
+          "f_stat": 34.26271678063764,
+          "p_value": 4.488205860973774e-47,
+          "zscore": 0.48456667146819016,
+          "selectivity": 1.4535129070281982
+        },
+        {
+          "neuron_idx": 726,
+          "best_role": "Theme",
+          "loading": -0.1345660004128554,
+          "pc_idx": 3,
+          "f_stat": 34.26271678063764,
+          "p_value": 4.488205860973774e-47,
+          "zscore": 0.11754525601697437,
+          "selectivity": 1.3335354328155518
+        },
+        {
+          "neuron_idx": 2130,
+          "best_role": "Time",
+          "loading": -0.11938447545900881,
+          "pc_idx": 3,
+          "f_stat": 34.26271678063764,
+          "p_value": 4.488205860973774e-47,
+          "zscore": 1.0438037833990725,
+          "selectivity": 1.7755171060562134
+        },
+        {
+          "neuron_idx": 673,
+          "best_role": "Location",
+          "loading": -0.1086083306928329,
+          "pc_idx": 3,
+          "f_stat": 34.26271678063764,
+          "p_value": 4.488205860973774e-47,
+          "zscore": 0.25514276823168225,
+          "selectivity": 1.4623606204986572
+        }
+      ]
+    }
+  }
+}

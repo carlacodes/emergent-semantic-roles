@@ -1,0 +1,132 @@
+{
+  "model_name": "small",
+  "model_family": "custom",
+  "label": "Custom Small (3.2M)",
+  "seed": 3042,
+  "n_layers": 4,
+  "n_heads": 4,
+  "baseline_agent_f1": 0.2125,
+  "baseline_overall_f1": 0.2005,
+  "layer_component_results": {
+    "0": {
+      "depth_pct": 0,
+      "attn_agent_delta": -0.0347,
+      "attn_overall_delta": -0.042,
+      "mlp_agent_delta": -0.1061,
+      "mlp_overall_delta": -0.0867
+    },
+    "1": {
+      "depth_pct": 33,
+      "attn_agent_delta": -0.0182,
+      "attn_overall_delta": 0.0124,
+      "mlp_agent_delta": 0.0126,
+      "mlp_overall_delta": 0.0071
+    },
+    "2": {
+      "depth_pct": 67,
+      "attn_agent_delta": -0.0198,
+      "attn_overall_delta": -0.0084,
+      "mlp_agent_delta": 0.0022,
+      "mlp_overall_delta": -0.0063
+    },
+    "3": {
+      "depth_pct": 100,
+      "attn_agent_delta": -0.0233,
+      "attn_overall_delta": -0.0177,
+      "mlp_agent_delta": 0.008,
+      "mlp_overall_delta": 0.0518
+    }
+  },
+  "head_results": {
+    "0": {
+      "0": -0.0306,
+      "1": -0.0085,
+      "2": -0.02,
+      "3": -0.0309
+    },
+    "3": {
+      "0": -0.0229,
+      "1": -0.0021,
+      "2": 0.0061,
+      "3": -0.0209
+    },
+    "2": {
+      "0": -0.0073,
+      "1": -0.0086,
+      "2": -0.0057,
+      "3": 0.0103
+    }
+  },
+  "random_control": {
+    "n_trials": 5,
+    "mean_attn_overall_delta": -0.0128,
+    "std_attn_overall_delta": 0.0176,
+    "mean_mlp_overall_delta": -0.0036,
+    "std_mlp_overall_delta": 0.0678
+  },
+  "concentration": {
+    "gini_attn_layers": 0.138,
+    "gini_mlp_layers": 0.6135,
+    "gini_all_components": 0.4972,
+    "gini_heads_top3_layers": 0.3655,
+    "n_components_for_80pct": 4,
+    "total_components": 8,
+    "concentration_ratio": 0.5,
+    "most_important_heads": [
+      [
+        0,
+        3,
+        -0.0309
+      ],
+      [
+        0,
+        0,
+        -0.0306
+      ],
+      [
+        3,
+        0,
+        -0.0229
+      ],
+      [
+        3,
+        3,
+        -0.0209
+      ],
+      [
+        0,
+        2,
+        -0.02
+      ]
+    ],
+    "least_important_heads": [
+      [
+        2,
+        0,
+        -0.0073
+      ],
+      [
+        2,
+        2,
+        -0.0057
+      ],
+      [
+        3,
+        1,
+        -0.0021
+      ],
+      [
+        3,
+        2,
+        0.0061
+      ],
+      [
+        2,
+        3,
+        0.0103
+      ]
+    ]
+  },
+  "labels": "srl_labels_allennlp.json",
+  "span_mask": "sentence"
+}
