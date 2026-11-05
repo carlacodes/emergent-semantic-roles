@@ -215,7 +215,7 @@ python scripts/circuit_analysis.py \
   --output-dir "$OUT/circuit"
 ```
 
-The finetuned file it loads is `toy_llm_qasrl_finetuned.pth`. Probes use 500 examples. That F1 is layer separability. The committed emergence-isolation PDF is `figures/circuit/emergence_isolation.pdf`.
+The finetuned file it loads is `toy_llm_qasrl_finetuned.pth`. Probes use 500 examples. That F1 is layer separability. The script writes the emergence-isolation PDF to `figures/circuit/emergence_isolation.pdf`.
 
 PropBank PCA and t-SNE use the last finetune epoch:
 

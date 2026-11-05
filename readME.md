@@ -44,7 +44,7 @@ Summary of F1 results across model sizes
 - `llm_scale_up/` : our training code. The entry point is `pretrain_wikitext_finetune_qasrl_modal.py`.
 - `scripts/` holds the analyses: figures for the main result, CKA, circuit probing, and the GPT-2 and Pythia replications.
 - `scripts_for_figs/` draws the plots that appear in the paper from saved numbers.
-- `figures/` holds those plots and the JSON they were drawn from.
+- `figures/` holds the JSON behind those plots. The scripts write the PDFs and PNGs there, and the images are not committed.
 - `docker/` reruns the AllenNLP PropBank labeler. The commands are in [docker/README.md](docker/README.md).
 
 ## Checkpoints
@@ -117,7 +117,7 @@ python scripts/generate_cka_paper_figure.py
 
 Repeat the Modal command for `small`, `base`, and `medium`, or pass `--config-name all`. Each run writes `figures/cka_<size>/temporal_cka_results.json`.
 
-The probe panel is already in the repository at `figures/circuit/emergence_isolation.pdf`. `scripts/circuit_analysis.py` rebuilds it, and it needs the checkpoint directories (`--tiny-model-dir`, `--small-model-dir`, `--output-dir`, plus the pretrained paths for each size you include).
+`scripts/circuit_analysis.py` draws the probe panel, `figures/circuit/emergence_isolation.pdf`, and it needs the checkpoint directories (`--tiny-model-dir`, `--small-model-dir`, `--output-dir`, plus the pretrained paths for each size you include).
 
 The neuron plot across scales is `figures/circuit/sign_reversal_across_scales.pdf`, drawn by `scripts_for_figs/sign_reversal_across_scales.py`. Every point is the retrain lesion: the role's neurons are zeroed in the pre-trained weights and held at zero while the whole model is fine-tuned on QA-SRL, against the same number of random neurons. Our four models come from `scripts/paper_custom_lesion.py`, and GPT-2 and Pythia from `scripts/paper_public_lesion.py` (the `_modal.py` files run the same code on Modal). Both pick neurons on training rows only, stop early on a dev split carved from training, use the AllenNLP role labels, and run five seeds. The runners write their results to `archive/run_outputs/`. The GPT-2/Pythia retrain file is the output of `scripts_for_figs/merge_retrain_seeds.py`, which combines that run's per-seed files:
 
@@ -132,7 +132,7 @@ python scripts_for_figs/lesion_stats.py --role Agent --retrain \
 
 The second command prints the paired lesion-against-random tests with Holm correction. The custom file is also the role table and its overall-F1 block. The table scripts are in `scripts_for_figs/`: `critical_layer_table.py` (critical layer per role), `circuit_table.py` (component concentration) and `generate_rebuttal_figures.py` (pre-training convergence). Each docstring gives the command and its input.
 
-The PDFs committed under `figures/circuit/` are the arXiv v1 versions. The commands in this section redraw the camera-ready ones, with the AllenNLP labels. The appendix plots are:
+The commands in this section draw the camera-ready figures, with the AllenNLP labels. The appendix plots are:
 
 - PropBank PCA and t-SNE, one pair per size, under `figures/circuit/`.
 - The Small-model neuron heatmap, `figures/circuit/small_2m_neuron_selectivity_heatmap.pdf`, from the neuron list in `archive/run_outputs/role_labels_rerun/neurons_allennlp/circuit_analysis_results.json`, which `scripts/role_neuron_figures.py` writes.
