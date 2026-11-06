@@ -255,6 +255,12 @@ python scripts_for_figs/gpt2_probing_comparison.py \
 modal run scripts/frozen_embeddings_experiment.py --config-name small
 ```
 
+The paired t-tests in Table 14 come from the saved runs:
+
+```bash
+python scripts_for_figs/sep_only_stats.py
+```
+
 `--config-name all` launches the full grid, up to 80 tasks. Results land in `figures/rebuttal/frozen_embedding_results_v4_<timestamp>.json`. The frozen condition in the five-seed table trains token embeddings and the QA head, with the transformer blocks and positional embeddings frozen.
 
 ## One training run
