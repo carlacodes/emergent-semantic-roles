@@ -5,9 +5,7 @@ layer, every seed scores the frozen probe with only that layer's role neurons
 zeroed, and with the same number of random neurons from that layer zeroed.
 The effect is the role's F1 change minus the random control's change (F1
 points), averaged over seeds. The critical layer is the one with the most
-negative mean effect; a role with no negative layer has none. The paired
-t-test over seeds compares lesion and random for that layer; p is not
-corrected for having picked the layer.
+negative mean effect; a role with no negative layer has none.
 
     python scripts_for_figs/critical_layer_table.py \
         archive/run_outputs/paper_custom_lesion/custom_frozen_v3_heads_only_by_layer_allennlp/_merged/results.json
@@ -18,7 +16,6 @@ import json
 from pathlib import Path
 
 import numpy as np
-from scipy import stats
 
 from result_checks import check_protocol, check_run, check_seeds
 
@@ -46,7 +43,6 @@ def critical_layers(results):
                 rows.append({
                     "layer": layer, "n_neurons": entry["n_neurons"], "effect": float(effect.mean()),
                     "effect_sd": float(effect.std()), "relative": float(100 * effect.mean() / np.mean(base)),
-                    "p": float(stats.ttest_rel(lesion, control).pvalue) if len(seeds) > 1 else float("nan"),
                 })
             if rows:
                 worst = min(rows, key=lambda r: r["effect"])
@@ -64,7 +60,7 @@ def main():
     for label, block in results["models"].items():
         check_protocol(block, results, label, args.results)
     table = critical_layers(results)
-    print("Critical layer: F1 change beyond random (mean ± SD over seeds), % of the role's baseline, paired p")
+    print("Critical layer: F1 change beyond random (mean ± SD over seeds), % of the role's baseline")
     print("| Role | " + " | ".join(SCALES) + " |")
     print("|---" * (len(SCALES) + 1) + "|")
     for role in ROLES:
@@ -72,7 +68,7 @@ def main():
         for scale in SCALES:
             c = table.get((scale, role), {}).get("critical")
             cells.append("none" if c is None else
-                         f"L{c['layer']} ({c['effect']:+.1f} ± {c['effect_sd']:.1f}; {c['relative']:+.0f}%; p={c['p']:.3f})")
+                         f"L{c['layer']} ({c['effect']:+.1f} ± {c['effect_sd']:.1f}; {c['relative']:+.0f}%)")
         print(f"| {role} | " + " | ".join(cells) + " |")
     print("\nLaTeX rows:")
     for role in ROLES:

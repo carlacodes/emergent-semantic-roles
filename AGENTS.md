@@ -36,7 +36,7 @@ Pre-training lines, mean F1 of the best layer in `figures/rebuttal/emergence_dur
 
 GPT-2 probe JSON: Small layer 11 at 35.9% F1, Medium layer 21 at 44.2% F1.
 
-Sign-reversal Agent Δ token F1, retrain lesion, from the files the lesion runners write to `archive/run_outputs/` (see Sign reversal below): custom Tiny −0.60±1.75, Small −0.34±2.00, Base −0.10±2.31, Medium −0.25±1.12. GPT-2 Small −0.57±2.18, GPT-2 Medium +1.36±2.41. Pythia-70M −0.14±3.33, Pythia-160M −1.01±4.69, Pythia-410M −0.31±2.41. No model differs from its random control (paired t-test, p ≥ 0.18).
+Sign-reversal Agent Δ token F1, retrain lesion, from the files the lesion runners write to `archive/run_outputs/` (see Sign reversal below): custom Tiny −0.60±1.75, Small −0.34±2.00, Base −0.10±2.31, Medium −0.25±1.12. GPT-2 Small −0.57±2.18, GPT-2 Medium +1.36±2.41. Pythia-70M −0.14±3.33, Pythia-160M −1.01±4.69, Pythia-410M −0.31±2.41.
 
 ## Checkpoints
 

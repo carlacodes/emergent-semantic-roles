@@ -258,15 +258,15 @@ class TestProtocolGate:
 
 
 class TestLesionStats:
-    """Paired tests for scripts_for_figs/lesion_stats.py."""
+    """Lesion against random control for scripts_for_figs/lesion_stats.py."""
 
     def test_pairs_by_seed(self):
-        from lesion_stats import paired_tests
+        from lesion_stats import lesion_vs_random
 
         seeds = [
             {"ablation": {"Agent": {"delta": -0.10 - 0.01 * i}}, "random_control": {"Agent": {"delta": -0.01 * i}}}
             for i in range(5)
         ]
-        (row,) = paired_tests({"frozen": {"M": seeds}}, "Agent")
+        (row,) = lesion_vs_random({"frozen": {"M": seeds}}, "Agent")
         assert row["difference"] == pytest.approx(-10.0)
-        assert row["n"] == 5 and row["p"] < 1e-6
+        assert row["n"] == 5

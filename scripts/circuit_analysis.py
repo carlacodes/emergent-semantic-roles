@@ -2415,8 +2415,7 @@ def run_pca_neuron_analysis(model, dataloader, device, n_layers, output_dir, mod
         # Report discriminative PCs
         print(f"    Discriminative PCs (sorted by F-statistic):")
         for pc in pca_results['discriminative_pcs'][:5]:
-            sig = "***" if pc['p_value'] < 0.001 else "**" if pc['p_value'] < 0.01 else "*" if pc['p_value'] < 0.05 else ""
-            print(f"      PC{pc['pc_idx']}: F={pc['f_statistic']:.2f}, p={pc['p_value']:.4f}{sig}, var={pc['variance_explained']*100:.1f}%")
+            print(f"      PC{pc['pc_idx']}: F={pc['f_statistic']:.2f}, var={pc['variance_explained']*100:.1f}%")
 
         # Report top selective neurons
         print(f"    Top role-selective neurons (from PCA loadings):")

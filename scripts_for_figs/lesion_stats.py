@@ -1,8 +1,8 @@
-"""Paired lesion-vs-random tests for Figure 3.
+"""Lesion against matched random control for Figure 3.
 
 For each model and arm, every seed scores the role lesion and its matched
-random control against the same baseline, so the test pairs them by seed:
-a two-sided paired t-test on (lesion delta, random delta) over the 5 seeds.
+random control against the same baseline, so the difference pairs them by
+seed.
 
     python scripts_for_figs/lesion_stats.py --role Agent \
         --frozen  CUSTOM_FROZEN.json  PUBLIC_FROZEN.json \
@@ -12,8 +12,6 @@ a two-sided paired t-test on (lesion delta, random delta) over the 5 seeds.
 import argparse
 import json
 from statistics import mean, pstdev
-
-from scipy import stats
 
 from result_checks import add_once, check_protocol, check_run, check_seeds
 
@@ -32,20 +30,18 @@ def per_seed(paths):
     return rows
 
 
-def paired_tests(arms, role):
-    """One row per (arm, model): lesion, random, paired difference, t, p."""
+def lesion_vs_random(arms, role):
+    """One row per (arm, model): lesion, random, paired difference."""
     out = []
     for arm, rows in arms.items():
         for label, seeds in rows.items():
             lesion = [row["ablation"][role]["delta"] * 100 for row in seeds]
             control = [row["random_control"][role]["delta"] * 100 for row in seeds]
-            test = stats.ttest_rel(lesion, control)
             out.append({
                 "arm": arm, "model": label, "n": len(seeds),
                 "lesion": mean(lesion), "lesion_sd": pstdev(lesion),
                 "random": mean(control), "random_sd": pstdev(control),
                 "difference": mean(a - b for a, b in zip(lesion, control)),
-                "t": float(test.statistic), "p": float(test.pvalue),
             })
     return out
 
@@ -57,14 +53,13 @@ def main():
     parser.add_argument("--retrain", nargs="+", default=[])
     args = parser.parse_args()
     arms = {name: per_seed(paths) for name, paths in (("frozen", args.frozen), ("retrain", args.retrain)) if paths}
-    print(f"{args.role}: lesion vs matched random control, paired over seeds (F1 points, mean ± population SD)")
-    print("| Arm | Model | n | Lesion | Random | Lesion − random | t | p |")
-    print("|---|---|---|---|---|---|---|---|")
-    for row in paired_tests(arms, args.role):
+    print(f"{args.role}: lesion vs matched random control over seeds (F1 points, mean ± population SD)")
+    print("| Arm | Model | n | Lesion | Random | Lesion − random |")
+    print("|---|---|---|---|---|---|")
+    for row in lesion_vs_random(arms, args.role):
         print(
             f"| {row['arm']} | {row['model']} | {row['n']} | {row['lesion']:+.2f} ± {row['lesion_sd']:.2f} "
-            f"| {row['random']:+.2f} ± {row['random_sd']:.2f} | {row['difference']:+.2f} | {row['t']:+.2f} "
-            f"| {row['p']:.4f} |"
+            f"| {row['random']:+.2f} ± {row['random_sd']:.2f} | {row['difference']:+.2f} |"
         )
 
 

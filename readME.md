@@ -130,7 +130,7 @@ python scripts_for_figs/lesion_stats.py --role Agent --retrain \
   archive/run_outputs/paper_public_lesion_public_retrain_v3_allennlp_min5_merged.json
 ```
 
-The second command prints the paired lesion-against-random tests. The custom file is also the role table and its overall-F1 block. The table scripts are in `scripts_for_figs/`: `critical_layer_table.py` (critical layer per role), `circuit_table.py` (component concentration) and `generate_rebuttal_figures.py` (pre-training convergence). Each docstring gives the command and its input.
+The second command prints each lesion next to its matched random control. The custom file is also the role table and its overall-F1 block. The table scripts are in `scripts_for_figs/`: `critical_layer_table.py` (critical layer per role), `circuit_table.py` (component concentration) and `generate_rebuttal_figures.py` (pre-training convergence). Each docstring gives the command and its input.
 
 The commands in this section draw the camera-ready figures, with the AllenNLP labels. The appendix plots are:
 

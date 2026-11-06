@@ -46,22 +46,12 @@ def inverse_fisher_z(z):
     return np.tanh(z)
 
 
-def test_normality(data, name=""):
-    """Test if data follows normal distribution."""
-    if len(data) < 8:
-        return {"test": "insufficient_data", "p_value": np.nan}
-
-    # Shapiro-Wilk test
-    stat, p_value = stats.shapiro(data)
-
-    # Also compute skewness and kurtosis
+def distribution_shape(data):
+    """Skewness, kurtosis, mean and SD of a distribution."""
     skewness = stats.skew(data)
     kurtosis = stats.kurtosis(data)
 
     return {
-        "shapiro_stat": stat,
-        "p_value": p_value,
-        "is_normal": p_value > 0.05,
         "skewness": skewness,
         "kurtosis": kurtosis,
         "mean": np.mean(data),
@@ -536,20 +526,20 @@ def main():
         all_within = np.clip(all_within, -1, 1)
         all_across = np.clip(all_across, -1, 1)
 
-        # 1. Test normality
-        print("\n1. NORMALITY TESTS (Fisher-z transformed):")
+        # 1. Distribution shape
+        print("\n1. DISTRIBUTION SHAPE (Fisher-z transformed):")
         within_z = fisher_z_transform(np.array(all_within))
         across_z = fisher_z_transform(np.array(all_across))
 
-        within_norm = test_normality(within_z, "within-role")
-        across_norm = test_normality(across_z, "across-role")
+        within_shape = distribution_shape(within_z)
+        across_shape = distribution_shape(across_z)
 
-        print(f"   Within-role: normal={within_norm['is_normal']}, p={within_norm['p_value']:.4f}")
-        print(f"   Across-role: normal={across_norm['is_normal']}, p={across_norm['p_value']:.4f}")
+        print(f"   Within-role: skewness={within_shape['skewness']:.3f}, kurtosis={within_shape['kurtosis']:.3f}")
+        print(f"   Across-role: skewness={across_shape['skewness']:.3f}, kurtosis={across_shape['kurtosis']:.3f}")
 
-        analysis_results[model_name]['normality'] = {
-            'within': within_norm,
-            'across': across_norm,
+        analysis_results[model_name]['shape'] = {
+            'within': within_shape,
+            'across': across_shape,
         }
 
         # 2. Fit Gaussian Mixture
