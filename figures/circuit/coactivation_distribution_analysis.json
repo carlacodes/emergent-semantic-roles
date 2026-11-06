@@ -1,0 +1,437 @@
+{
+  "tiny": {
+    "normality": {
+      "within": {
+        "shapiro_stat": 0.9738495785502608,
+        "p_value": 0.8331474109344017,
+        "is_normal": true,
+        "skewness": 0.20136129909482303,
+        "kurtosis": -0.6793853909256429,
+        "mean": 0.26771926861906553,
+        "std": 0.23199215554128622
+      },
+      "across": {
+        "shapiro_stat": 0.9626019821776685,
+        "p_value": 0.06311019123095492,
+        "is_normal": true,
+        "skewness": -0.5690515029726534,
+        "kurtosis": 1.8382609238157892,
+        "mean": 0.037979705386723364,
+        "std": 0.3403412749413813
+      }
+    },
+    "gmm": {
+      "means": [
+        -0.14989884402887446,
+        0.22290021273296654
+      ],
+      "stds": [
+        0.2662660887013967,
+        0.2101321658310344
+      ],
+      "weights": [
+        0.35279312246728595,
+        0.6472068775327141
+      ],
+      "d_prime": 1.554320347935387,
+      "classification_accuracy": 0.5,
+      "bic": 49.79133621288309,
+      "aic": 37.88120303951368
+    },
+    "layer_progression": {
+      "layers": [
+        0,
+        1
+      ],
+      "differences": [
+        0.13131414801965813,
+        0.4257203404469131
+      ],
+      "best_model": "insufficient_data"
+    }
+  },
+  "small": {
+    "normality": {
+      "within": {
+        "shapiro_stat": 0.978109523492842,
+        "p_value": 0.6196316056846598,
+        "is_normal": true,
+        "skewness": 0.4171089292441105,
+        "kurtosis": 0.2584303648870603,
+        "mean": 0.26333505183511646,
+        "std": 0.31021925434369524
+      },
+      "across": {
+        "shapiro_stat": 0.7174994942948385,
+        "p_value": 6.84716929808607e-14,
+        "is_normal": false,
+        "skewness": -3.9201954978604254,
+        "kurtosis": 29.056142907374948,
+        "mean": 0.051243504236550504,
+        "std": 0.4931827578112704
+      }
+    },
+    "gmm": {
+      "means": [
+        -0.07031047540612852,
+        0.2214870458122396
+      ],
+      "stds": [
+        0.3330375351818411,
+        0.23826078261174488
+      ],
+      "weights": [
+        0.381798743699284,
+        0.618201256300716
+      ],
+      "d_prime": 1.0077507127682042,
+      "classification_accuracy": 0.4375,
+      "bic": 102.09341117893058,
+      "aic": 86.71754210276144
+    },
+    "layer_progression": {
+      "layers": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "differences": [
+        -0.031084579844027765,
+        0.0054329875970869496,
+        0.20881185747583014,
+        0.4239763526947391
+      ],
+      "linear": {
+        "params": {
+          "a": 0.15685616674766534,
+          "b": -0.08350009564571192
+        },
+        "r_squared": 0.9305516080400895,
+        "equation": "\u0394\u03c1 = 0.157 \u00d7 layer + -0.084"
+      },
+      "exponential": {
+        "params": {
+          "a": 1.999999999999999,
+          "b": 0.06488263601259697
+        },
+        "r_squared": 0.8370284296643324,
+        "equation": "\u0394\u03c1 = 2.000 \u00d7 (1 - e^(-0.065 \u00d7 layer))"
+      },
+      "best_model": "linear",
+      "best_r_squared": 0.9305516080400895
+    }
+  },
+  "base": {
+    "normality": {
+      "within": {
+        "shapiro_stat": 0.9333902077093671,
+        "p_value": 0.0027738169942235565,
+        "is_normal": false,
+        "skewness": 1.145332052995487,
+        "kurtosis": 3.666439849616493,
+        "mean": 0.15011758980517945,
+        "std": 0.2927928376032614
+      },
+      "across": {
+        "shapiro_stat": 0.9675670062584676,
+        "p_value": 0.0003384005548894404,
+        "is_normal": false,
+        "skewness": -0.46160052045779904,
+        "kurtosis": 2.1856694653003697,
+        "mean": 0.1399714287937643,
+        "std": 0.2989598044304697
+      }
+    },
+    "gmm": {
+      "means": [
+        -0.04019874115432176,
+        0.23172333057497002
+      ],
+      "stds": [
+        0.2568902453260802,
+        0.2055285065629096
+      ],
+      "weights": [
+        0.36563206891600064,
+        0.6343679310839994
+      ],
+      "d_prime": 1.1688976080161724,
+      "classification_accuracy": 0.3458333333333333,
+      "bic": 60.28442935388938,
+      "aic": 42.881234737179426
+    },
+    "layer_progression": {
+      "layers": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "differences": [
+        0.05217607938296473,
+        -0.01756456315335103,
+        -0.008618482055673615,
+        0.02793827174771657,
+        0.14087463629298974,
+        0.04308101524427337
+      ],
+      "linear": {
+        "params": {
+          "a": 0.013325686610675125,
+          "b": 0.006333609708918275
+        },
+        "r_squared": 0.19235064458209306,
+        "equation": "\u0394\u03c1 = 0.013 \u00d7 layer + 0.006"
+      },
+      "exponential": {
+        "params": {
+          "a": 1.9999333774253338,
+          "b": 0.007634257202573008
+        },
+        "r_squared": 0.18656787496849592,
+        "equation": "\u0394\u03c1 = 2.000 \u00d7 (1 - e^(-0.008 \u00d7 layer))"
+      },
+      "best_model": "linear",
+      "best_r_squared": 0.19235064458209306
+    }
+  },
+  "medium": {
+    "normality": {
+      "within": {
+        "shapiro_stat": 0.9861308273386186,
+        "p_value": 0.5429349734812379,
+        "is_normal": true,
+        "skewness": 0.32219130562839077,
+        "kurtosis": 0.4330898751935419,
+        "mean": 0.2909323770715231,
+        "std": 0.2651946587468089
+      },
+      "across": {
+        "shapiro_stat": 0.9033450105719376,
+        "p_value": 2.576590950977259e-11,
+        "is_normal": false,
+        "skewness": 1.6035482417466604,
+        "kurtosis": 5.783071906999751,
+        "mean": 0.15912747521755535,
+        "std": 0.3353663984228247
+      }
+    },
+    "gmm": {
+      "means": [
+        0.009541147992975884,
+        0.34106883607309174
+      ],
+      "stds": [
+        0.19494853188036884,
+        0.21908884000303921
+      ],
+      "weights": [
+        0.5208428839602763,
+        0.4791571160397236
+      ],
+      "d_prime": 1.5987234005923885,
+      "classification_accuracy": 0.603125,
+      "bic": 86.53556116486071,
+      "aic": 67.69395618589185
+    },
+    "layer_progression": {
+      "layers": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "differences": [
+        0.048052456629038315,
+        0.03941247035665385,
+        0.11638591619603562,
+        0.18867139573894837,
+        0.03649325085740446,
+        0.08930157869610758,
+        0.2892294319072638,
+        0.2745676585633693
+      ],
+      "linear": {
+        "params": {
+          "a": 0.03096738171112512,
+          "b": 0.026878433869644613
+        },
+        "r_squared": 0.5371629556960826,
+        "equation": "\u0394\u03c1 = 0.031 \u00d7 layer + 0.027"
+      },
+      "exponential": {
+        "params": {
+          "a": 1.9999999999999998,
+          "b": 0.019125585181097294
+        },
+        "r_squared": 0.5101235555301216,
+        "equation": "\u0394\u03c1 = 2.000 \u00d7 (1 - e^(-0.019 \u00d7 layer))"
+      },
+      "best_model": "linear",
+      "best_r_squared": 0.5371629556960826
+    }
+  },
+  "unified": {
+    "equation": {
+      "equation": "\u0394\u03c1(l) = 0.293 \u00d7 (l/L)^2.01",
+      "alpha": 0.29284495367561997,
+      "alpha_se": 0.04731648757527593,
+      "beta": 2.014717637301563,
+      "beta_se": 0.7963826847578656,
+      "r_squared": 0.500910554745793,
+      "interpretation": {
+        "alpha": "Asymptotic separation between within-role and across-role correlations",
+        "beta": "Rate of emergence (\u03b2>1: accelerating, \u03b2<1: decelerating, \u03b2=1: linear)"
+      },
+      "data_points": [
+        {
+          "model": "tiny",
+          "layer": 0,
+          "normalized_layer": 0.0,
+          "difference": 0.13131414801965813,
+          "n_layers": 2
+        },
+        {
+          "model": "tiny",
+          "layer": 1,
+          "normalized_layer": 1.0,
+          "difference": 0.4257203404469131,
+          "n_layers": 2
+        },
+        {
+          "model": "small",
+          "layer": 0,
+          "normalized_layer": 0.0,
+          "difference": -0.031084579844027765,
+          "n_layers": 4
+        },
+        {
+          "model": "small",
+          "layer": 1,
+          "normalized_layer": 0.3333333333333333,
+          "difference": 0.0054329875970869496,
+          "n_layers": 4
+        },
+        {
+          "model": "small",
+          "layer": 2,
+          "normalized_layer": 0.6666666666666666,
+          "difference": 0.20881185747583014,
+          "n_layers": 4
+        },
+        {
+          "model": "small",
+          "layer": 3,
+          "normalized_layer": 1.0,
+          "difference": 0.4239763526947391,
+          "n_layers": 4
+        },
+        {
+          "model": "base",
+          "layer": 0,
+          "normalized_layer": 0.0,
+          "difference": 0.05217607938296473,
+          "n_layers": 6
+        },
+        {
+          "model": "base",
+          "layer": 1,
+          "normalized_layer": 0.2,
+          "difference": -0.01756456315335103,
+          "n_layers": 6
+        },
+        {
+          "model": "base",
+          "layer": 2,
+          "normalized_layer": 0.4,
+          "difference": -0.008618482055673615,
+          "n_layers": 6
+        },
+        {
+          "model": "base",
+          "layer": 3,
+          "normalized_layer": 0.6,
+          "difference": 0.02793827174771657,
+          "n_layers": 6
+        },
+        {
+          "model": "base",
+          "layer": 4,
+          "normalized_layer": 0.8,
+          "difference": 0.14087463629298974,
+          "n_layers": 6
+        },
+        {
+          "model": "base",
+          "layer": 5,
+          "normalized_layer": 1.0,
+          "difference": 0.04308101524427337,
+          "n_layers": 6
+        },
+        {
+          "model": "medium",
+          "layer": 0,
+          "normalized_layer": 0.0,
+          "difference": 0.048052456629038315,
+          "n_layers": 8
+        },
+        {
+          "model": "medium",
+          "layer": 1,
+          "normalized_layer": 0.14285714285714285,
+          "difference": 0.03941247035665385,
+          "n_layers": 8
+        },
+        {
+          "model": "medium",
+          "layer": 2,
+          "normalized_layer": 0.2857142857142857,
+          "difference": 0.11638591619603562,
+          "n_layers": 8
+        },
+        {
+          "model": "medium",
+          "layer": 3,
+          "normalized_layer": 0.42857142857142855,
+          "difference": 0.18867139573894837,
+          "n_layers": 8
+        },
+        {
+          "model": "medium",
+          "layer": 4,
+          "normalized_layer": 0.5714285714285714,
+          "difference": 0.03649325085740446,
+          "n_layers": 8
+        },
+        {
+          "model": "medium",
+          "layer": 5,
+          "normalized_layer": 0.7142857142857143,
+          "difference": 0.08930157869610758,
+          "n_layers": 8
+        },
+        {
+          "model": "medium",
+          "layer": 6,
+          "normalized_layer": 0.8571428571428571,
+          "difference": 0.2892294319072638,
+          "n_layers": 8
+        },
+        {
+          "model": "medium",
+          "layer": 7,
+          "normalized_layer": 1.0,
+          "difference": 0.2745676585633693,
+          "n_layers": 8
+        }
+      ]
+    }
+  }
+}

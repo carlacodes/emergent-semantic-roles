@@ -1,0 +1,103 @@
+======================================================================
+NEURON-LEVEL EQUATIONS FOR SEMANTIC ROLE LABELING
+======================================================================
+
+For token t at position p with semantic role r:
+
+  h_t = Embedding(token_t) + PositionEmb(p)
+
+  Layer 0:
+    x = LayerNorm(h + Attention(h))
+    neuron_activations = GELU(W_in^0 · x)
+    
+    Role-selective neurons in Layer 0:
+      Agent: neurons [51]
+      Location: neurons [901]
+      Quantity: neurons [511, 2, 675, 197, 409]
+      Time: neurons [0]
+    h = h + W_out^0 · neuron_activations
+
+  Layer 1:
+    x = LayerNorm(h + Attention(h))
+    neuron_activations = GELU(W_in^1 · x)
+    
+    Role-selective neurons in Layer 1:
+      Agent: neurons [186]
+      Location: neurons [530]
+      Manner: neurons [856]
+      Quantity: neurons [805, 440, 284, 160, 966]
+      Time: neurons [169, 611]
+    h = h + W_out^1 · neuron_activations
+
+  Layer 2:
+    x = LayerNorm(h + Attention(h))
+    neuron_activations = GELU(W_in^2 · x)
+    
+    Role-selective neurons in Layer 2:
+      Location: neurons [723]
+      Quantity: neurons [163, 456, 54, 942, 250]
+      Time: neurons [318]
+    h = h + W_out^2 · neuron_activations
+
+  Layer 3:
+    x = LayerNorm(h + Attention(h))
+    neuron_activations = GELU(W_in^3 · x)
+    
+    Role-selective neurons in Layer 3:
+      Agent: neurons [575, 234]
+      Location: neurons [876]
+      Quantity: neurons [454, 520, 235, 201, 467]
+    h = h + W_out^3 · neuron_activations
+
+  Final output:
+    P(start=t) = σ(w_start · LayerNorm(h_t))
+    P(end=t) = σ(w_end · LayerNorm(h_t))
+
+----------------------------------------------------------------------
+ROLE-SPECIFIC ACTIVATION PATTERNS
+----------------------------------------------------------------------
+
+Agent Detection Circuit:
+  Layer 0: Neuron 51 (selectivity=38064652.00, activation=0.381)
+  Layer 1: Neuron 186 (selectivity=53471284.00, activation=0.535)
+  Layer 2: Neuron 884 (selectivity=23628948.00, activation=0.236)
+  Layer 3: Neuron 575 (selectivity=62741788.00, activation=0.627)
+
+Location Detection Circuit:
+  Layer 0: Neuron 901 (selectivity=35183236.00, activation=0.352)
+  Layer 1: Neuron 530 (selectivity=36678652.00, activation=0.367)
+  Layer 2: Neuron 723 (selectivity=29883904.00, activation=0.299)
+  Layer 3: Neuron 876 (selectivity=30136836.00, activation=0.301)
+
+Manner Detection Circuit:
+  Layer 0: Neuron 709 (selectivity=30534870.00, activation=0.305)
+  Layer 1: Neuron 856 (selectivity=37083240.00, activation=0.371)
+  Layer 3: Neuron 150 (selectivity=26617962.00, activation=0.266)
+
+Quantity Detection Circuit:
+  Layer 0: Neuron 511 (selectivity=43183516.00, activation=0.432)
+  Layer 1: Neuron 805 (selectivity=47333692.00, activation=0.473)
+  Layer 2: Neuron 163 (selectivity=50462716.00, activation=0.505)
+  Layer 3: Neuron 454 (selectivity=40993604.00, activation=0.410)
+
+Reason Detection Circuit:
+  Layer 3: Neuron 462 (selectivity=26499626.00, activation=0.265)
+
+Time Detection Circuit:
+  Layer 0: Neuron 0 (selectivity=41982668.00, activation=0.420)
+  Layer 1: Neuron 169 (selectivity=41575508.00, activation=0.416)
+  Layer 2: Neuron 318 (selectivity=58806456.00, activation=0.588)
+  Layer 3: Neuron 356 (selectivity=26228762.00, activation=0.262)
+
+----------------------------------------------------------------------
+SUMMARY EQUATION
+----------------------------------------------------------------------
+
+For a token t to be identified as answer with role r:
+
+  score(t, r) = Σ_l Σ_{n ∈ N_r^l} w_n · GELU(W_in[n] · x_t^l)
+
+  where:
+    N_r^l = set of role-selective neurons for role r in layer l
+    w_n = contribution weight of neuron n (from probe or ablation)
+    x_t^l = representation of token t at layer l

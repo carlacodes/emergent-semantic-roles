@@ -1,0 +1,843 @@
+{
+  "seeds": [
+    42,
+    1042,
+    2042,
+    3042,
+    4042
+  ],
+  "configs": [
+    "tiny",
+    "small",
+    "base",
+    "medium"
+  ],
+  "results": {
+    "tiny": {
+      "fully_frozen": {
+        "pretrained_f1_mean": 0.1954,
+        "pretrained_f1_std": 0.0038,
+        "pretrained_f1_all": [
+          0.199,
+          0.1927,
+          0.2008,
+          0.1939,
+          0.1906
+        ],
+        "random_f1_mean": 0.2271,
+        "random_f1_std": 0.0,
+        "random_f1_all": [
+          0.2271,
+          0.2271,
+          0.2271,
+          0.2271,
+          0.2271
+        ],
+        "emergence_mean": -0.0317,
+        "n_seeds": 5
+      },
+      "sep_only": {
+        "pretrained_f1_mean": 0.2392,
+        "pretrained_f1_std": 0.0098,
+        "pretrained_f1_all": [
+          0.2493,
+          0.225,
+          0.2416,
+          0.2309,
+          0.2495
+        ],
+        "random_f1_mean": 0.2374,
+        "random_f1_std": 0.0,
+        "random_f1_all": [
+          0.2374,
+          0.2374,
+          0.2374,
+          0.2374,
+          0.2374
+        ],
+        "emergence_mean": 0.0019,
+        "n_seeds": 5
+      }
+    },
+    "small": {
+      "fully_frozen": {
+        "pretrained_f1_mean": 0.2102,
+        "pretrained_f1_std": 0.0028,
+        "pretrained_f1_all": [
+          0.2064,
+          0.2139,
+          0.2093,
+          0.2085,
+          0.2128
+        ],
+        "random_f1_mean": 0.2724,
+        "random_f1_std": 0.0,
+        "random_f1_all": [
+          0.2724,
+          0.2724,
+          0.2724,
+          0.2724,
+          0.2724
+        ],
+        "emergence_mean": -0.0623,
+        "n_seeds": 5
+      },
+      "sep_only": {
+        "pretrained_f1_mean": 0.2786,
+        "pretrained_f1_std": 0.0105,
+        "pretrained_f1_all": [
+          0.2934,
+          0.2732,
+          0.264,
+          0.2875,
+          0.2748
+        ],
+        "random_f1_mean": 0.2702,
+        "random_f1_std": 0.0,
+        "random_f1_all": [
+          0.2702,
+          0.2702,
+          0.2702,
+          0.2702,
+          0.2702
+        ],
+        "emergence_mean": 0.0083,
+        "n_seeds": 5
+      }
+    },
+    "base": {
+      "fully_frozen": {
+        "pretrained_f1_mean": 0.226,
+        "pretrained_f1_std": 0.0029,
+        "pretrained_f1_all": [
+          0.2299,
+          0.2278,
+          0.224,
+          0.2215,
+          0.227
+        ],
+        "random_f1_mean": 0.2839,
+        "random_f1_std": 0.0,
+        "random_f1_all": [
+          0.2839,
+          0.2839,
+          0.2839,
+          0.2839,
+          0.2839
+        ],
+        "emergence_mean": -0.0579,
+        "n_seeds": 5
+      },
+      "sep_only": {
+        "pretrained_f1_mean": 0.305,
+        "pretrained_f1_std": 0.0084,
+        "pretrained_f1_all": [
+          0.2958,
+          0.3197,
+          0.2979,
+          0.3049,
+          0.307
+        ],
+        "random_f1_mean": 0.2802,
+        "random_f1_std": 0.0,
+        "random_f1_all": [
+          0.2802,
+          0.2802,
+          0.2802,
+          0.2802,
+          0.2802
+        ],
+        "emergence_mean": 0.0249,
+        "n_seeds": 5
+      }
+    },
+    "medium": {
+      "fully_frozen": {
+        "pretrained_f1_mean": 0.2289,
+        "pretrained_f1_std": 0.001,
+        "pretrained_f1_all": [
+          0.2306,
+          0.2296,
+          0.2281,
+          0.2281,
+          0.2283
+        ],
+        "random_f1_mean": 0.2941,
+        "random_f1_std": 0.0,
+        "random_f1_all": [
+          0.2941,
+          0.2941,
+          0.2941,
+          0.2941,
+          0.2941
+        ],
+        "emergence_mean": -0.0651,
+        "n_seeds": 5
+      },
+      "sep_only": {
+        "pretrained_f1_mean": 0.3163,
+        "pretrained_f1_std": 0.0036,
+        "pretrained_f1_all": [
+          0.3129,
+          0.3125,
+          0.3153,
+          0.3218,
+          0.3188
+        ],
+        "random_f1_mean": 0.2863,
+        "random_f1_std": 0.0,
+        "random_f1_all": [
+          0.2863,
+          0.2863,
+          0.2863,
+          0.2863,
+          0.2863
+        ],
+        "emergence_mean": 0.03,
+        "n_seeds": 5
+      }
+    }
+  },
+  "raw_results": [
+    {
+      "config_name": "tiny",
+      "freeze_mode": "fully_frozen",
+      "random_baseline": false,
+      "seed": 42,
+      "f1": 0.19895110852116984,
+      "model_dir": "/models/TinyQA_spe200k_frozen_20260325-221340"
+    },
+    {
+      "config_name": "tiny",
+      "freeze_mode": "fully_frozen",
+      "random_baseline": false,
+      "seed": 1042,
+      "f1": 0.19274707770564758,
+      "model_dir": "/models/TinyQA_spe200k_frozen_20260325-221436"
+    },
+    {
+      "config_name": "tiny",
+      "freeze_mode": "fully_frozen",
+      "random_baseline": false,
+      "seed": 2042,
+      "f1": 0.20081461159053546,
+      "model_dir": "/models/TinyQA_spe200k_frozen_20260325-221348"
+    },
+    {
+      "config_name": "tiny",
+      "freeze_mode": "fully_frozen",
+      "random_baseline": false,
+      "seed": 3042,
+      "f1": 0.19385694161734848,
+      "model_dir": "/models/TinyQA_spe200k_frozen_20260325-221356"
+    },
+    {
+      "config_name": "tiny",
+      "freeze_mode": "fully_frozen",
+      "random_baseline": false,
+      "seed": 4042,
+      "f1": 0.19063114252790994,
+      "model_dir": "/models/TinyQA_spe200k_frozen_20260325-221354"
+    },
+    {
+      "config_name": "tiny",
+      "freeze_mode": "fully_frozen",
+      "random_baseline": true,
+      "seed": 42,
+      "f1": 0.2271470230009991,
+      "model_dir": "/models/TinyQA_spe200k_frozen_random_20260325-221354"
+    },
+    {
+      "config_name": "tiny",
+      "freeze_mode": "fully_frozen",
+      "random_baseline": true,
+      "seed": 1042,
+      "f1": 0.2271470230009991,
+      "model_dir": "/models/TinyQA_spe200k_frozen_random_20260325-221356"
+    },
+    {
+      "config_name": "tiny",
+      "freeze_mode": "fully_frozen",
+      "random_baseline": true,
+      "seed": 2042,
+      "f1": 0.2271470230009991,
+      "model_dir": "/models/TinyQA_spe200k_frozen_random_20260325-221357"
+    },
+    {
+      "config_name": "tiny",
+      "freeze_mode": "fully_frozen",
+      "random_baseline": true,
+      "seed": 3042,
+      "f1": 0.2271470230009991,
+      "model_dir": "/models/TinyQA_spe200k_frozen_random_20260325-221401"
+    },
+    {
+      "config_name": "tiny",
+      "freeze_mode": "fully_frozen",
+      "random_baseline": true,
+      "seed": 4042,
+      "f1": 0.2271470230009991,
+      "model_dir": "/models/TinyQA_spe200k_frozen_random_20260325-221404"
+    },
+    {
+      "config_name": "tiny",
+      "freeze_mode": "sep_only",
+      "random_baseline": false,
+      "seed": 42,
+      "f1": 0.2492575879909672,
+      "model_dir": "/models/TinyQA_spe200k_frozen_20260325-221512"
+    },
+    {
+      "config_name": "tiny",
+      "freeze_mode": "sep_only",
+      "random_baseline": false,
+      "seed": 1042,
+      "f1": 0.2250024645314489,
+      "model_dir": "/models/TinyQA_spe200k_frozen_20260325-221521"
+    },
+    {
+      "config_name": "tiny",
+      "freeze_mode": "sep_only",
+      "random_baseline": false,
+      "seed": 2042,
+      "f1": 0.24158043408535917,
+      "model_dir": "/models/TinyQA_spe200k_frozen_20260325-221526"
+    },
+    {
+      "config_name": "tiny",
+      "freeze_mode": "sep_only",
+      "random_baseline": false,
+      "seed": 3042,
+      "f1": 0.23086088529914897,
+      "model_dir": "/models/TinyQA_spe200k_frozen_20260325-221530"
+    },
+    {
+      "config_name": "tiny",
+      "freeze_mode": "sep_only",
+      "random_baseline": false,
+      "seed": 4042,
+      "f1": 0.2495113217264475,
+      "model_dir": "/models/TinyQA_spe200k_frozen_20260325-221538"
+    },
+    {
+      "config_name": "tiny",
+      "freeze_mode": "sep_only",
+      "random_baseline": true,
+      "seed": 42,
+      "f1": 0.23736200261364518,
+      "model_dir": "/models/TinyQA_spe200k_frozen_random_20260325-221538"
+    },
+    {
+      "config_name": "tiny",
+      "freeze_mode": "sep_only",
+      "random_baseline": true,
+      "seed": 1042,
+      "f1": 0.23736200261364518,
+      "model_dir": "/models/TinyQA_spe200k_frozen_random_20260325-221539"
+    },
+    {
+      "config_name": "tiny",
+      "freeze_mode": "sep_only",
+      "random_baseline": true,
+      "seed": 2042,
+      "f1": 0.23736200261364518,
+      "model_dir": "/models/TinyQA_spe200k_frozen_random_20260325-221550"
+    },
+    {
+      "config_name": "tiny",
+      "freeze_mode": "sep_only",
+      "random_baseline": true,
+      "seed": 3042,
+      "f1": 0.23736200261364518,
+      "model_dir": "/models/TinyQA_spe200k_frozen_random_20260325-221553"
+    },
+    {
+      "config_name": "tiny",
+      "freeze_mode": "sep_only",
+      "random_baseline": true,
+      "seed": 4042,
+      "f1": 0.23736200261364518,
+      "model_dir": "/models/TinyQA_spe200k_frozen_random_20260325-221643"
+    },
+    {
+      "config_name": "small",
+      "freeze_mode": "fully_frozen",
+      "random_baseline": false,
+      "seed": 42,
+      "f1": 0.20641325601230912,
+      "model_dir": "/models/SmallQA_spe400k_frozen_20260325-221657"
+    },
+    {
+      "config_name": "small",
+      "freeze_mode": "fully_frozen",
+      "random_baseline": false,
+      "seed": 1042,
+      "f1": 0.2139047243856476,
+      "model_dir": "/models/SmallQA_spe400k_frozen_20260325-221700"
+    },
+    {
+      "config_name": "small",
+      "freeze_mode": "fully_frozen",
+      "random_baseline": false,
+      "seed": 2042,
+      "f1": 0.20933434743924523,
+      "model_dir": "/models/SmallQA_spe400k_frozen_20260325-221713"
+    },
+    {
+      "config_name": "small",
+      "freeze_mode": "fully_frozen",
+      "random_baseline": false,
+      "seed": 3042,
+      "f1": 0.20848254269575656,
+      "model_dir": "/models/SmallQA_spe400k_frozen_20260325-221729"
+    },
+    {
+      "config_name": "small",
+      "freeze_mode": "fully_frozen",
+      "random_baseline": false,
+      "seed": 4042,
+      "f1": 0.21277894206259865,
+      "model_dir": "/models/SmallQA_spe400k_frozen_20260325-221730"
+    },
+    {
+      "config_name": "small",
+      "freeze_mode": "fully_frozen",
+      "random_baseline": true,
+      "seed": 42,
+      "f1": 0.27243480454693186,
+      "model_dir": "/models/SmallQA_spe400k_frozen_random_20260325-221730"
+    },
+    {
+      "config_name": "small",
+      "freeze_mode": "fully_frozen",
+      "random_baseline": true,
+      "seed": 1042,
+      "f1": 0.27243480454693186,
+      "model_dir": "/models/SmallQA_spe400k_frozen_random_20260325-221734"
+    },
+    {
+      "config_name": "small",
+      "freeze_mode": "fully_frozen",
+      "random_baseline": true,
+      "seed": 2042,
+      "f1": 0.27243480454693186,
+      "model_dir": "/models/SmallQA_spe400k_frozen_random_20260325-221734"
+    },
+    {
+      "config_name": "small",
+      "freeze_mode": "fully_frozen",
+      "random_baseline": true,
+      "seed": 3042,
+      "f1": 0.27243480454693186,
+      "model_dir": "/models/SmallQA_spe400k_frozen_random_20260325-221758"
+    },
+    {
+      "config_name": "small",
+      "freeze_mode": "fully_frozen",
+      "random_baseline": true,
+      "seed": 4042,
+      "f1": 0.27243480454693186,
+      "model_dir": "/models/SmallQA_spe400k_frozen_random_20260325-221919"
+    },
+    {
+      "config_name": "small",
+      "freeze_mode": "sep_only",
+      "random_baseline": false,
+      "seed": 42,
+      "f1": 0.29341812916834414,
+      "model_dir": "/models/SmallQA_spe400k_frozen_20260325-221925"
+    },
+    {
+      "config_name": "small",
+      "freeze_mode": "sep_only",
+      "random_baseline": false,
+      "seed": 1042,
+      "f1": 0.27322983838397696,
+      "model_dir": "/models/SmallQA_spe400k_frozen_20260325-221927"
+    },
+    {
+      "config_name": "small",
+      "freeze_mode": "sep_only",
+      "random_baseline": false,
+      "seed": 2042,
+      "f1": 0.26398193939234166,
+      "model_dir": "/models/SmallQA_spe400k_frozen_20260325-221928"
+    },
+    {
+      "config_name": "small",
+      "freeze_mode": "sep_only",
+      "random_baseline": false,
+      "seed": 3042,
+      "f1": 0.2875042917262865,
+      "model_dir": "/models/SmallQA_spe400k_frozen_20260325-222001"
+    },
+    {
+      "config_name": "small",
+      "freeze_mode": "sep_only",
+      "random_baseline": false,
+      "seed": 4042,
+      "f1": 0.27476376128453506,
+      "model_dir": "/models/SmallQA_spe400k_frozen_20260325-222023"
+    },
+    {
+      "config_name": "small",
+      "freeze_mode": "sep_only",
+      "random_baseline": true,
+      "seed": 42,
+      "f1": 0.27023396585278375,
+      "model_dir": "/models/SmallQA_spe400k_frozen_random_20260325-222029"
+    },
+    {
+      "config_name": "small",
+      "freeze_mode": "sep_only",
+      "random_baseline": true,
+      "seed": 1042,
+      "f1": 0.27023396585278375,
+      "model_dir": "/models/SmallQA_spe400k_frozen_random_20260325-222032"
+    },
+    {
+      "config_name": "small",
+      "freeze_mode": "sep_only",
+      "random_baseline": true,
+      "seed": 2042,
+      "f1": 0.27023396585278375,
+      "model_dir": "/models/SmallQA_spe400k_frozen_random_20260325-222033"
+    },
+    {
+      "config_name": "small",
+      "freeze_mode": "sep_only",
+      "random_baseline": true,
+      "seed": 3042,
+      "f1": 0.27023396585278375,
+      "model_dir": "/models/SmallQA_spe400k_frozen_random_20260325-222055"
+    },
+    {
+      "config_name": "small",
+      "freeze_mode": "sep_only",
+      "random_baseline": true,
+      "seed": 4042,
+      "f1": 0.27023396585278375,
+      "model_dir": "/models/SmallQA_spe400k_frozen_random_20260325-222228"
+    },
+    {
+      "config_name": "base",
+      "freeze_mode": "fully_frozen",
+      "random_baseline": false,
+      "seed": 42,
+      "f1": 0.22990678129239342,
+      "model_dir": "/models/BaseQA_spe800k_frozen_20260325-222312"
+    },
+    {
+      "config_name": "base",
+      "freeze_mode": "fully_frozen",
+      "random_baseline": false,
+      "seed": 1042,
+      "f1": 0.22776512705193364,
+      "model_dir": "/models/BaseQA_spe800k_frozen_20260325-222319"
+    },
+    {
+      "config_name": "base",
+      "freeze_mode": "fully_frozen",
+      "random_baseline": false,
+      "seed": 2042,
+      "f1": 0.22395939466307985,
+      "model_dir": "/models/BaseQA_spe800k_frozen_20260325-222327"
+    },
+    {
+      "config_name": "base",
+      "freeze_mode": "fully_frozen",
+      "random_baseline": false,
+      "seed": 3042,
+      "f1": 0.22154867773559905,
+      "model_dir": "/models/BaseQA_spe800k_frozen_20260325-222357"
+    },
+    {
+      "config_name": "base",
+      "freeze_mode": "fully_frozen",
+      "random_baseline": false,
+      "seed": 4042,
+      "f1": 0.2269540207108006,
+      "model_dir": "/models/BaseQA_spe800k_frozen_20260325-222413"
+    },
+    {
+      "config_name": "base",
+      "freeze_mode": "fully_frozen",
+      "random_baseline": true,
+      "seed": 42,
+      "f1": 0.2839153851333653,
+      "model_dir": "/models/BaseQA_spe800k_frozen_random_20260325-222420"
+    },
+    {
+      "config_name": "base",
+      "freeze_mode": "fully_frozen",
+      "random_baseline": true,
+      "seed": 1042,
+      "f1": 0.2839153851333653,
+      "model_dir": "/models/BaseQA_spe800k_frozen_random_20260325-222420"
+    },
+    {
+      "config_name": "base",
+      "freeze_mode": "fully_frozen",
+      "random_baseline": true,
+      "seed": 2042,
+      "f1": 0.2839153851333653,
+      "model_dir": "/models/BaseQA_spe800k_frozen_random_20260325-222423"
+    },
+    {
+      "config_name": "base",
+      "freeze_mode": "fully_frozen",
+      "random_baseline": true,
+      "seed": 3042,
+      "f1": 0.2839153851333653,
+      "model_dir": "/models/BaseQA_spe800k_frozen_random_20260325-222444"
+    },
+    {
+      "config_name": "base",
+      "freeze_mode": "fully_frozen",
+      "random_baseline": true,
+      "seed": 4042,
+      "f1": 0.2839153851333653,
+      "model_dir": "/models/BaseQA_spe800k_frozen_random_20260325-222615"
+    },
+    {
+      "config_name": "base",
+      "freeze_mode": "sep_only",
+      "random_baseline": false,
+      "seed": 42,
+      "f1": 0.2957718564543097,
+      "model_dir": "/models/BaseQA_spe800k_frozen_20260325-222945"
+    },
+    {
+      "config_name": "base",
+      "freeze_mode": "sep_only",
+      "random_baseline": false,
+      "seed": 1042,
+      "f1": 0.3197283248875249,
+      "model_dir": "/models/BaseQA_spe800k_frozen_20260325-222950"
+    },
+    {
+      "config_name": "base",
+      "freeze_mode": "sep_only",
+      "random_baseline": false,
+      "seed": 2042,
+      "f1": 0.2978887998456394,
+      "model_dir": "/models/BaseQA_spe800k_frozen_20260325-222954"
+    },
+    {
+      "config_name": "base",
+      "freeze_mode": "sep_only",
+      "random_baseline": false,
+      "seed": 3042,
+      "f1": 0.3048770396936086,
+      "model_dir": "/models/BaseQA_spe800k_frozen_20260325-223036"
+    },
+    {
+      "config_name": "base",
+      "freeze_mode": "sep_only",
+      "random_baseline": false,
+      "seed": 4042,
+      "f1": 0.3069679604370161,
+      "model_dir": "/models/BaseQA_spe800k_frozen_20260325-223050"
+    },
+    {
+      "config_name": "base",
+      "freeze_mode": "sep_only",
+      "random_baseline": true,
+      "seed": 42,
+      "f1": 0.28018083091379303,
+      "model_dir": "/models/BaseQA_spe800k_frozen_random_20260325-223052"
+    },
+    {
+      "config_name": "base",
+      "freeze_mode": "sep_only",
+      "random_baseline": true,
+      "seed": 1042,
+      "f1": 0.28018083091379303,
+      "model_dir": "/models/BaseQA_spe800k_frozen_random_20260325-223122"
+    },
+    {
+      "config_name": "base",
+      "freeze_mode": "sep_only",
+      "random_baseline": true,
+      "seed": 2042,
+      "f1": 0.28018083091379303,
+      "model_dir": "/models/BaseQA_spe800k_frozen_random_20260325-223148"
+    },
+    {
+      "config_name": "base",
+      "freeze_mode": "sep_only",
+      "random_baseline": true,
+      "seed": 3042,
+      "f1": 0.28018083091379303,
+      "model_dir": "/models/BaseQA_spe800k_frozen_random_20260325-223153"
+    },
+    {
+      "config_name": "base",
+      "freeze_mode": "sep_only",
+      "random_baseline": true,
+      "seed": 4042,
+      "f1": 0.28018083091379303,
+      "model_dir": "/models/BaseQA_spe800k_frozen_random_20260325-223446"
+    },
+    {
+      "config_name": "medium",
+      "freeze_mode": "fully_frozen",
+      "random_baseline": false,
+      "seed": 42,
+      "f1": 0.23062137757974482,
+      "model_dir": "/models/MediumQA_spe1500k_frozen_20260325-223906"
+    },
+    {
+      "config_name": "medium",
+      "freeze_mode": "fully_frozen",
+      "random_baseline": false,
+      "seed": 1042,
+      "f1": 0.22955917953819982,
+      "model_dir": "/models/MediumQA_spe1500k_frozen_20260325-224102"
+    },
+    {
+      "config_name": "medium",
+      "freeze_mode": "fully_frozen",
+      "random_baseline": false,
+      "seed": 2042,
+      "f1": 0.2280731648139361,
+      "model_dir": "/models/MediumQA_spe1500k_frozen_20260325-224113"
+    },
+    {
+      "config_name": "medium",
+      "freeze_mode": "fully_frozen",
+      "random_baseline": false,
+      "seed": 3042,
+      "f1": 0.22809715269840145,
+      "model_dir": "/models/MediumQA_spe1500k_frozen_20260325-224135"
+    },
+    {
+      "config_name": "medium",
+      "freeze_mode": "fully_frozen",
+      "random_baseline": false,
+      "seed": 4042,
+      "f1": 0.2282738402125332,
+      "model_dir": "/models/MediumQA_spe1500k_frozen_20260325-224203"
+    },
+    {
+      "config_name": "medium",
+      "freeze_mode": "fully_frozen",
+      "random_baseline": true,
+      "seed": 42,
+      "f1": 0.2940554383120694,
+      "model_dir": "/models/MediumQA_spe1500k_frozen_random_20260325-224210"
+    },
+    {
+      "config_name": "medium",
+      "freeze_mode": "fully_frozen",
+      "random_baseline": true,
+      "seed": 1042,
+      "f1": 0.2940554383120694,
+      "model_dir": "/models/MediumQA_spe1500k_frozen_random_20260325-224230"
+    },
+    {
+      "config_name": "medium",
+      "freeze_mode": "fully_frozen",
+      "random_baseline": true,
+      "seed": 2042,
+      "f1": 0.2940554383120694,
+      "model_dir": "/models/MediumQA_spe1500k_frozen_random_20260325-224313"
+    },
+    {
+      "config_name": "medium",
+      "freeze_mode": "fully_frozen",
+      "random_baseline": true,
+      "seed": 3042,
+      "f1": 0.2940554383120694,
+      "model_dir": "/models/MediumQA_spe1500k_frozen_random_20260325-224320"
+    },
+    {
+      "config_name": "medium",
+      "freeze_mode": "fully_frozen",
+      "random_baseline": true,
+      "seed": 4042,
+      "f1": 0.2940554383120694,
+      "model_dir": "/models/MediumQA_spe1500k_frozen_random_20260325-224619"
+    },
+    {
+      "config_name": "medium",
+      "freeze_mode": "sep_only",
+      "random_baseline": false,
+      "seed": 42,
+      "f1": 0.3128648771400476,
+      "model_dir": "/models/MediumQA_spe1500k_frozen_20260325-225355"
+    },
+    {
+      "config_name": "medium",
+      "freeze_mode": "sep_only",
+      "random_baseline": false,
+      "seed": 1042,
+      "f1": 0.3125271048872342,
+      "model_dir": "/models/MediumQA_spe1500k_frozen_20260325-225420"
+    },
+    {
+      "config_name": "medium",
+      "freeze_mode": "sep_only",
+      "random_baseline": false,
+      "seed": 2042,
+      "f1": 0.3153268313345654,
+      "model_dir": "/models/MediumQA_spe1500k_frozen_20260325-225500"
+    },
+    {
+      "config_name": "medium",
+      "freeze_mode": "sep_only",
+      "random_baseline": false,
+      "seed": 3042,
+      "f1": 0.32178930026576796,
+      "model_dir": "/models/MediumQA_spe1500k_frozen_20260325-225501"
+    },
+    {
+      "config_name": "medium",
+      "freeze_mode": "sep_only",
+      "random_baseline": false,
+      "seed": 4042,
+      "f1": 0.31878003066745647,
+      "model_dir": "/models/MediumQA_spe1500k_frozen_20260325-225818"
+    },
+    {
+      "config_name": "medium",
+      "freeze_mode": "sep_only",
+      "random_baseline": true,
+      "seed": 42,
+      "f1": 0.28627261687477124,
+      "model_dir": "/models/MediumQA_spe1500k_frozen_random_20260325-225841"
+    },
+    {
+      "config_name": "medium",
+      "freeze_mode": "sep_only",
+      "random_baseline": true,
+      "seed": 1042,
+      "f1": 0.28627261687477124,
+      "model_dir": "/models/MediumQA_spe1500k_frozen_random_20260325-225943"
+    },
+    {
+      "config_name": "medium",
+      "freeze_mode": "sep_only",
+      "random_baseline": true,
+      "seed": 2042,
+      "f1": 0.28627261687477124,
+      "model_dir": "/models/MediumQA_spe1500k_frozen_random_20260325-225952"
+    },
+    {
+      "config_name": "medium",
+      "freeze_mode": "sep_only",
+      "random_baseline": true,
+      "seed": 3042,
+      "f1": 0.28627261687477124,
+      "model_dir": "/models/MediumQA_spe1500k_frozen_random_20260325-230101"
+    },
+    {
+      "config_name": "medium",
+      "freeze_mode": "sep_only",
+      "random_baseline": true,
+      "seed": 4042,
+      "f1": 0.28627261687477124,
+      "model_dir": "/models/MediumQA_spe1500k_frozen_random_20260325-230154"
+    }
+  ]
+}

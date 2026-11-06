@@ -1,0 +1,84 @@
+{
+  "seeds": [
+    99
+  ],
+  "baseline_per_role": {
+    "Other": 0.0,
+    "Other__std": 0.0,
+    "Reason": 0.0,
+    "Reason__std": 0.0,
+    "Theme": 0.0,
+    "Theme__std": 0.0,
+    "Agent": 0.0,
+    "Agent__std": 0.0,
+    "Location": 0.0,
+    "Location__std": 0.0,
+    "Overall": 0.0,
+    "Overall__std": 0.0,
+    "Manner": 0.0,
+    "Manner__std": 0.0,
+    "Time": 0.0,
+    "Time__std": 0.0
+  },
+  "thresholds": {
+    "20": {
+      "top_n": 20,
+      "neurons_per_role": {
+        "Agent": 10,
+        "Time": 10,
+        "Location": 5,
+        "Manner": 2
+      },
+      "ablation_per_role": {
+        "Agent": {
+          "n_neurons": 10,
+          "baseline_role_f1": 0.0,
+          "baseline_role_f1_std": 0.0,
+          "ablated_role_f1": 0.0,
+          "ablated_role_f1_std": 0.0,
+          "delta": 0.0,
+          "delta_std": 0.0,
+          "deltas_per_seed": [
+            0.0
+          ]
+        },
+        "Time": {
+          "n_neurons": 10,
+          "baseline_role_f1": 0.0,
+          "baseline_role_f1_std": 0.0,
+          "ablated_role_f1": 0.0,
+          "ablated_role_f1_std": 0.0,
+          "delta": 0.0,
+          "delta_std": 0.0,
+          "deltas_per_seed": [
+            0.0
+          ]
+        },
+        "Location": {
+          "n_neurons": 5,
+          "baseline_role_f1": 0.0,
+          "baseline_role_f1_std": 0.0,
+          "ablated_role_f1": 0.0,
+          "ablated_role_f1_std": 0.0,
+          "delta": 0.0,
+          "delta_std": 0.0,
+          "deltas_per_seed": [
+            0.0
+          ]
+        },
+        "Manner": {
+          "n_neurons": 2,
+          "baseline_role_f1": 0.0,
+          "baseline_role_f1_std": 0.0,
+          "ablated_role_f1": 0.0,
+          "ablated_role_f1_std": 0.0,
+          "delta": 0.0,
+          "delta_std": 0.0,
+          "deltas_per_seed": [
+            0.0
+          ]
+        }
+      }
+    }
+  }
+}

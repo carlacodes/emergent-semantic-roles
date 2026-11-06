@@ -1,0 +1,1934 @@
+{
+  "protocol": "frozen_backbone_qa_head_activation_zero_at_eval",
+  "n_seeds": 5,
+  "seeds": [
+    42,
+    43,
+    44,
+    45,
+    46
+  ],
+  "n_epochs": 30,
+  "patience": 8,
+  "max_train_samples": 0,
+  "max_val_samples": 0,
+  "max_length": 128,
+  "roles": [
+    "Agent",
+    "Location",
+    "Time",
+    "Manner"
+  ],
+  "metrics": [
+    "exact_span",
+    "token_f1"
+  ],
+  "tiny": {
+    "per_seed": [
+      {
+        "seed": 42,
+        "epochs_trained": 23,
+        "baseline": {
+          "exact_span": {
+            "Theme": 0.027410207939508508,
+            "Manner": 0.0,
+            "Agent": 0.04911591355599214,
+            "Location": 0.021739130434782608,
+            "Time": 0.0,
+            "Reason": 0.0,
+            "Other": 0.0,
+            "Recipient": 0.0,
+            "Overall": 0.026752767527675275
+          },
+          "token_f1": {
+            "Theme": 0.23612953216217702,
+            "Manner": 0.12483069789311423,
+            "Agent": 0.1425069458841991,
+            "Location": 0.18818652924315515,
+            "Time": 0.15979705984012274,
+            "Reason": 0.22209223195029892,
+            "Other": 0.11141446061354528,
+            "Recipient": 0.16666666666666669,
+            "Overall": 0.1955542838613048
+          }
+        },
+        "ablation": {
+          "Agent": {
+            "n_neurons": 7,
+            "exact_span": {
+              "baseline": 0.04911591355599214,
+              "ablated": 0.0550098231827112,
+              "delta": 0.005893909626719061
+            },
+            "token_f1": {
+              "baseline": 0.1425069458841991,
+              "ablated": 0.15403550975574018,
+              "delta": 0.011528563871541081
+            }
+          },
+          "Location": {
+            "n_neurons": 1,
+            "exact_span": {
+              "baseline": 0.021739130434782608,
+              "ablated": 0.021739130434782608,
+              "delta": 0.0
+            },
+            "token_f1": {
+              "baseline": 0.18818652924315515,
+              "ablated": 0.1961111714472659,
+              "delta": 0.007924642204110738
+            }
+          },
+          "Time": {
+            "n_neurons": 4,
+            "exact_span": {
+              "baseline": 0.0,
+              "ablated": 0.004405286343612335,
+              "delta": 0.004405286343612335
+            },
+            "token_f1": {
+              "baseline": 0.15979705984012274,
+              "ablated": 0.18581503129240948,
+              "delta": 0.026017971452286737
+            }
+          },
+          "Manner": {
+            "n_neurons": 3,
+            "exact_span": {
+              "baseline": 0.0,
+              "ablated": 0.0,
+              "delta": 0.0
+            },
+            "token_f1": {
+              "baseline": 0.12483069789311423,
+              "ablated": 0.12916352456514196,
+              "delta": 0.004332826672027737
+            }
+          }
+        },
+        "config": "tiny"
+      },
+      {
+        "seed": 43,
+        "epochs_trained": 17,
+        "baseline": {
+          "exact_span": {
+            "Theme": 0.027410207939508508,
+            "Manner": 0.0,
+            "Agent": 0.06286836935166994,
+            "Location": 0.021739130434782608,
+            "Time": 0.0,
+            "Reason": 0.0,
+            "Other": 0.0,
+            "Recipient": 0.0,
+            "Overall": 0.029981549815498155
+          },
+          "token_f1": {
+            "Theme": 0.22847861996489638,
+            "Manner": 0.10681880203741276,
+            "Agent": 0.15309941884554154,
+            "Location": 0.18069807129089394,
+            "Time": 0.15663972284855282,
+            "Reason": 0.2118128638164347,
+            "Other": 0.09461843013330427,
+            "Recipient": 0.16666666666666669,
+            "Overall": 0.19204818974495427
+          }
+        },
+        "ablation": {
+          "Agent": {
+            "n_neurons": 7,
+            "exact_span": {
+              "baseline": 0.06286836935166994,
+              "ablated": 0.06679764243614932,
+              "delta": 0.003929273084479379
+            },
+            "token_f1": {
+              "baseline": 0.15309941884554154,
+              "ablated": 0.16180913218507878,
+              "delta": 0.00870971333953724
+            }
+          },
+          "Location": {
+            "n_neurons": 1,
+            "exact_span": {
+              "baseline": 0.021739130434782608,
+              "ablated": 0.021739130434782608,
+              "delta": 0.0
+            },
+            "token_f1": {
+              "baseline": 0.18069807129089394,
+              "ablated": 0.1731765725198926,
+              "delta": -0.007521498771001334
+            }
+          },
+          "Time": {
+            "n_neurons": 4,
+            "exact_span": {
+              "baseline": 0.0,
+              "ablated": 0.0,
+              "delta": 0.0
+            },
+            "token_f1": {
+              "baseline": 0.15663972284855282,
+              "ablated": 0.196120489891275,
+              "delta": 0.03948076704272219
+            }
+          },
+          "Manner": {
+            "n_neurons": 3,
+            "exact_span": {
+              "baseline": 0.0,
+              "ablated": 0.0,
+              "delta": 0.0
+            },
+            "token_f1": {
+              "baseline": 0.10681880203741276,
+              "ablated": 0.11961181906273467,
+              "delta": 0.012793017025321915
+            }
+          }
+        },
+        "config": "tiny"
+      },
+      {
+        "seed": 44,
+        "epochs_trained": 30,
+        "baseline": {
+          "exact_span": {
+            "Theme": 0.030245746691871456,
+            "Manner": 0.0,
+            "Agent": 0.047151277013752456,
+            "Location": 0.021739130434782608,
+            "Time": 0.0,
+            "Reason": 0.0,
+            "Other": 0.0,
+            "Recipient": 0.0,
+            "Overall": 0.027675276752767528
+          },
+          "token_f1": {
+            "Theme": 0.2491841706538247,
+            "Manner": 0.13426346558970162,
+            "Agent": 0.15258996219278617,
+            "Location": 0.20196026979920084,
+            "Time": 0.16816241666334994,
+            "Reason": 0.22048863007272446,
+            "Other": 0.11430653929509765,
+            "Recipient": 0.16666666666666669,
+            "Overall": 0.20673830696980947
+          }
+        },
+        "ablation": {
+          "Agent": {
+            "n_neurons": 7,
+            "exact_span": {
+              "baseline": 0.047151277013752456,
+              "ablated": 0.04518664047151277,
+              "delta": -0.0019646365422396825
+            },
+            "token_f1": {
+              "baseline": 0.15258996219278617,
+              "ablated": 0.15363857926446575,
+              "delta": 0.0010486170716795806
+            }
+          },
+          "Location": {
+            "n_neurons": 1,
+            "exact_span": {
+              "baseline": 0.021739130434782608,
+              "ablated": 0.021739130434782608,
+              "delta": 0.0
+            },
+            "token_f1": {
+              "baseline": 0.20196026979920084,
+              "ablated": 0.21148668142512536,
+              "delta": 0.009526411625924519
+            }
+          },
+          "Time": {
+            "n_neurons": 4,
+            "exact_span": {
+              "baseline": 0.0,
+              "ablated": 0.00881057268722467,
+              "delta": 0.00881057268722467
+            },
+            "token_f1": {
+              "baseline": 0.16816241666334994,
+              "ablated": 0.19575917970503937,
+              "delta": 0.027596763041689426
+            }
+          },
+          "Manner": {
+            "n_neurons": 3,
+            "exact_span": {
+              "baseline": 0.0,
+              "ablated": 0.0,
+              "delta": 0.0
+            },
+            "token_f1": {
+              "baseline": 0.13426346558970162,
+              "ablated": 0.13512011892934933,
+              "delta": 0.0008566533396477116
+            }
+          }
+        },
+        "config": "tiny"
+      },
+      {
+        "seed": 45,
+        "epochs_trained": 30,
+        "baseline": {
+          "exact_span": {
+            "Theme": 0.03497164461247637,
+            "Manner": 0.0,
+            "Agent": 0.068762278978389,
+            "Location": 0.016304347826086956,
+            "Time": 0.0,
+            "Reason": 0.0,
+            "Other": 0.0,
+            "Recipient": 0.0,
+            "Overall": 0.03459409594095941
+          },
+          "token_f1": {
+            "Theme": 0.23654391136455621,
+            "Manner": 0.12608254288499046,
+            "Agent": 0.17054999259469417,
+            "Location": 0.17854631115728867,
+            "Time": 0.15023719006734154,
+            "Reason": 0.21253831554706745,
+            "Other": 0.06572954124441538,
+            "Recipient": 0.16666666666666669,
+            "Overall": 0.19994123414578505
+          }
+        },
+        "ablation": {
+          "Agent": {
+            "n_neurons": 7,
+            "exact_span": {
+              "baseline": 0.068762278978389,
+              "ablated": 0.060903732809430254,
+              "delta": -0.00785854616895875
+            },
+            "token_f1": {
+              "baseline": 0.17054999259469417,
+              "ablated": 0.16708628271584103,
+              "delta": -0.0034637098788531384
+            }
+          },
+          "Location": {
+            "n_neurons": 1,
+            "exact_span": {
+              "baseline": 0.016304347826086956,
+              "ablated": 0.016304347826086956,
+              "delta": 0.0
+            },
+            "token_f1": {
+              "baseline": 0.17854631115728867,
+              "ablated": 0.1795067765484484,
+              "delta": 0.0009604653911597372
+            }
+          },
+          "Time": {
+            "n_neurons": 4,
+            "exact_span": {
+              "baseline": 0.0,
+              "ablated": 0.004405286343612335,
+              "delta": 0.004405286343612335
+            },
+            "token_f1": {
+              "baseline": 0.15023719006734154,
+              "ablated": 0.1783352678625157,
+              "delta": 0.028098077795174148
+            }
+          },
+          "Manner": {
+            "n_neurons": 3,
+            "exact_span": {
+              "baseline": 0.0,
+              "ablated": 0.0,
+              "delta": 0.0
+            },
+            "token_f1": {
+              "baseline": 0.12608254288499046,
+              "ablated": 0.13891507670255007,
+              "delta": 0.01283253381755961
+            }
+          }
+        },
+        "config": "tiny"
+      },
+      {
+        "seed": 46,
+        "epochs_trained": 24,
+        "baseline": {
+          "exact_span": {
+            "Theme": 0.024574669187145556,
+            "Manner": 0.0,
+            "Agent": 0.06483300589390963,
+            "Location": 0.016304347826086956,
+            "Time": 0.00881057268722467,
+            "Reason": 0.0,
+            "Other": 0.0,
+            "Recipient": 0.0,
+            "Overall": 0.02952029520295203
+          },
+          "token_f1": {
+            "Theme": 0.22528227853321384,
+            "Manner": 0.10500050665036195,
+            "Agent": 0.16100509939872143,
+            "Location": 0.1574265536061905,
+            "Time": 0.17123473828871977,
+            "Reason": 0.21296487914727738,
+            "Other": 0.11064182194616977,
+            "Recipient": 0.16666666666666669,
+            "Overall": 0.19196331422623675
+          }
+        },
+        "ablation": {
+          "Agent": {
+            "n_neurons": 7,
+            "exact_span": {
+              "baseline": 0.06483300589390963,
+              "ablated": 0.05893909626719057,
+              "delta": -0.005893909626719054
+            },
+            "token_f1": {
+              "baseline": 0.16100509939872143,
+              "ablated": 0.16047480531579877,
+              "delta": -0.0005302940829226555
+            }
+          },
+          "Location": {
+            "n_neurons": 1,
+            "exact_span": {
+              "baseline": 0.016304347826086956,
+              "ablated": 0.016304347826086956,
+              "delta": 0.0
+            },
+            "token_f1": {
+              "baseline": 0.1574265536061905,
+              "ablated": 0.15795561993666962,
+              "delta": 0.000529066330479111
+            }
+          },
+          "Time": {
+            "n_neurons": 4,
+            "exact_span": {
+              "baseline": 0.00881057268722467,
+              "ablated": 0.01762114537444934,
+              "delta": 0.00881057268722467
+            },
+            "token_f1": {
+              "baseline": 0.17123473828871977,
+              "ablated": 0.1942161288140497,
+              "delta": 0.022981390525329937
+            }
+          },
+          "Manner": {
+            "n_neurons": 3,
+            "exact_span": {
+              "baseline": 0.0,
+              "ablated": 0.0,
+              "delta": 0.0
+            },
+            "token_f1": {
+              "baseline": 0.10500050665036195,
+              "ablated": 0.11602790946620871,
+              "delta": 0.011027402815846757
+            }
+          }
+        },
+        "config": "tiny"
+      }
+    ],
+    "aggregate": {
+      "Agent": {
+        "exact_span": {
+          "delta_mean": -0.0011787819253438094,
+          "delta_std": 0.005358814026320576,
+          "delta_pct_mean": -0.11787819253438095,
+          "delta_pct_std": 0.5358814026320576
+        },
+        "token_f1": {
+          "delta_mean": 0.0034585780641964215,
+          "delta_std": 0.005698002737252367,
+          "delta_pct_mean": 0.34585780641964214,
+          "delta_pct_std": 0.5698002737252368
+        }
+      },
+      "Location": {
+        "exact_span": {
+          "delta_mean": 0.0,
+          "delta_std": 0.0,
+          "delta_pct_mean": 0.0,
+          "delta_pct_std": 0.0
+        },
+        "token_f1": {
+          "delta_mean": 0.002283817356134554,
+          "delta_std": 0.006086849967933374,
+          "delta_pct_mean": 0.22838173561345543,
+          "delta_pct_std": 0.6086849967933374
+        }
+      },
+      "Time": {
+        "exact_span": {
+          "delta_mean": 0.005286343612334802,
+          "delta_std": 0.0032966144376862924,
+          "delta_pct_mean": 0.5286343612334803,
+          "delta_pct_std": 0.3296614437686292
+        },
+        "token_f1": {
+          "delta_mean": 0.028834993971440487,
+          "delta_std": 0.00561442846154795,
+          "delta_pct_mean": 2.883499397144049,
+          "delta_pct_std": 0.561442846154795
+        }
+      },
+      "Manner": {
+        "exact_span": {
+          "delta_mean": 0.0,
+          "delta_std": 0.0,
+          "delta_pct_mean": 0.0,
+          "delta_pct_std": 0.0
+        },
+        "token_f1": {
+          "delta_mean": 0.008368486734080745,
+          "delta_std": 0.004884428574023163,
+          "delta_pct_mean": 0.8368486734080746,
+          "delta_pct_std": 0.4884428574023163
+        }
+      }
+    }
+  },
+  "small": {
+    "per_seed": [
+      {
+        "seed": 42,
+        "epochs_trained": 15,
+        "baseline": {
+          "exact_span": {
+            "Theme": 0.030245746691871456,
+            "Manner": 0.01,
+            "Agent": 0.0825147347740668,
+            "Location": 0.005434782608695652,
+            "Time": 0.013215859030837005,
+            "Reason": 0.0,
+            "Other": 0.0,
+            "Recipient": 0.0,
+            "Overall": 0.03643911439114391
+          },
+          "token_f1": {
+            "Theme": 0.24530951355314287,
+            "Manner": 0.18115248060178396,
+            "Agent": 0.22127350299732398,
+            "Location": 0.12039312636635283,
+            "Time": 0.19147999094221202,
+            "Reason": 0.2208893815059221,
+            "Other": 0.16161475932642982,
+            "Recipient": 0.5,
+            "Overall": 0.2193027517805172
+          }
+        },
+        "ablation": {
+          "Agent": {
+            "n_neurons": 12,
+            "exact_span": {
+              "baseline": 0.0825147347740668,
+              "ablated": 0.05304518664047151,
+              "delta": -0.029469548133595293
+            },
+            "token_f1": {
+              "baseline": 0.22127350299732398,
+              "ablated": 0.17180427801523693,
+              "delta": -0.04946922498208706
+            }
+          },
+          "Location": {
+            "n_neurons": 9,
+            "exact_span": {
+              "baseline": 0.005434782608695652,
+              "ablated": 0.010869565217391304,
+              "delta": 0.005434782608695652
+            },
+            "token_f1": {
+              "baseline": 0.12039312636635283,
+              "ablated": 0.1312754795015785,
+              "delta": 0.010882353135225675
+            }
+          },
+          "Time": {
+            "n_neurons": 21,
+            "exact_span": {
+              "baseline": 0.013215859030837005,
+              "ablated": 0.0,
+              "delta": -0.013215859030837005
+            },
+            "token_f1": {
+              "baseline": 0.19147999094221202,
+              "ablated": 0.1533944825664195,
+              "delta": -0.038085508375792526
+            }
+          },
+          "Manner": {
+            "n_neurons": 14,
+            "exact_span": {
+              "baseline": 0.01,
+              "ablated": 0.0,
+              "delta": -0.01
+            },
+            "token_f1": {
+              "baseline": 0.18115248060178396,
+              "ablated": 0.1819071277655992,
+              "delta": 0.0007546471638152363
+            }
+          }
+        },
+        "config": "small"
+      },
+      {
+        "seed": 43,
+        "epochs_trained": 12,
+        "baseline": {
+          "exact_span": {
+            "Theme": 0.02835538752362949,
+            "Manner": 0.0,
+            "Agent": 0.08055009823182711,
+            "Location": 0.03260869565217391,
+            "Time": 0.05726872246696035,
+            "Reason": 0.0,
+            "Other": 0.0,
+            "Recipient": 0.0,
+            "Overall": 0.04151291512915129
+          },
+          "token_f1": {
+            "Theme": 0.22661298121161244,
+            "Manner": 0.1762442380972231,
+            "Agent": 0.22404521544211053,
+            "Location": 0.15419442137062234,
+            "Time": 0.2253057339894442,
+            "Reason": 0.23172355688390286,
+            "Other": 0.1167058035479088,
+            "Recipient": 0.6666666666666666,
+            "Overall": 0.21722135045134583
+          }
+        },
+        "ablation": {
+          "Agent": {
+            "n_neurons": 12,
+            "exact_span": {
+              "baseline": 0.08055009823182711,
+              "ablated": 0.07072691552062868,
+              "delta": -0.009823182711198433
+            },
+            "token_f1": {
+              "baseline": 0.22404521544211053,
+              "ablated": 0.18776689048766598,
+              "delta": -0.03627832495444455
+            }
+          },
+          "Location": {
+            "n_neurons": 9,
+            "exact_span": {
+              "baseline": 0.03260869565217391,
+              "ablated": 0.02717391304347826,
+              "delta": -0.005434782608695652
+            },
+            "token_f1": {
+              "baseline": 0.15419442137062234,
+              "ablated": 0.15171178261813095,
+              "delta": -0.002482638752491384
+            }
+          },
+          "Time": {
+            "n_neurons": 21,
+            "exact_span": {
+              "baseline": 0.05726872246696035,
+              "ablated": 0.00881057268722467,
+              "delta": -0.048458149779735685
+            },
+            "token_f1": {
+              "baseline": 0.2253057339894442,
+              "ablated": 0.18175408890137448,
+              "delta": -0.04355164508806972
+            }
+          },
+          "Manner": {
+            "n_neurons": 14,
+            "exact_span": {
+              "baseline": 0.0,
+              "ablated": 0.0,
+              "delta": 0.0
+            },
+            "token_f1": {
+              "baseline": 0.1762442380972231,
+              "ablated": 0.18204926954376396,
+              "delta": 0.005805031446540876
+            }
+          }
+        },
+        "config": "small"
+      },
+      {
+        "seed": 44,
+        "epochs_trained": 21,
+        "baseline": {
+          "exact_span": {
+            "Theme": 0.03213610586011342,
+            "Manner": 0.0,
+            "Agent": 0.10216110019646366,
+            "Location": 0.010869565217391304,
+            "Time": 0.00881057268722467,
+            "Reason": 0.0,
+            "Other": 0.0,
+            "Recipient": 0.0,
+            "Overall": 0.04151291512915129
+          },
+          "token_f1": {
+            "Theme": 0.22598457773801833,
+            "Manner": 0.18266883796591657,
+            "Agent": 0.22131050149940548,
+            "Location": 0.11947716517294282,
+            "Time": 0.15764979922211037,
+            "Reason": 0.2254531123108582,
+            "Other": 0.03386243386243386,
+            "Recipient": 0.6666666666666666,
+            "Overall": 0.20575427221485953
+          }
+        },
+        "ablation": {
+          "Agent": {
+            "n_neurons": 12,
+            "exact_span": {
+              "baseline": 0.10216110019646366,
+              "ablated": 0.10019646365422397,
+              "delta": -0.0019646365422396894
+            },
+            "token_f1": {
+              "baseline": 0.22131050149940548,
+              "ablated": 0.20837716494200131,
+              "delta": -0.012933336557404168
+            }
+          },
+          "Location": {
+            "n_neurons": 9,
+            "exact_span": {
+              "baseline": 0.010869565217391304,
+              "ablated": 0.010869565217391304,
+              "delta": 0.0
+            },
+            "token_f1": {
+              "baseline": 0.11947716517294282,
+              "ablated": 0.12828016648209564,
+              "delta": 0.00880300130915282
+            }
+          },
+          "Time": {
+            "n_neurons": 21,
+            "exact_span": {
+              "baseline": 0.00881057268722467,
+              "ablated": 0.0,
+              "delta": -0.00881057268722467
+            },
+            "token_f1": {
+              "baseline": 0.15764979922211037,
+              "ablated": 0.12572225325979203,
+              "delta": -0.03192754596231834
+            }
+          },
+          "Manner": {
+            "n_neurons": 14,
+            "exact_span": {
+              "baseline": 0.0,
+              "ablated": 0.0,
+              "delta": 0.0
+            },
+            "token_f1": {
+              "baseline": 0.18266883796591657,
+              "ablated": 0.15421818636156476,
+              "delta": -0.028450651604351812
+            }
+          }
+        },
+        "config": "small"
+      },
+      {
+        "seed": 45,
+        "epochs_trained": 20,
+        "baseline": {
+          "exact_span": {
+            "Theme": 0.031190926275992438,
+            "Manner": 0.0,
+            "Agent": 0.09233791748526522,
+            "Location": 0.016304347826086956,
+            "Time": 0.048458149779735685,
+            "Reason": 0.0,
+            "Other": 0.0,
+            "Recipient": 0.0,
+            "Overall": 0.043357933579335796
+          },
+          "token_f1": {
+            "Theme": 0.23062818362399232,
+            "Manner": 0.1757602586559632,
+            "Agent": 0.2160765831942618,
+            "Location": 0.12271539771840125,
+            "Time": 0.21403233491233778,
+            "Reason": 0.2231297114586506,
+            "Other": 0.17118437118437116,
+            "Recipient": 0.5,
+            "Overall": 0.21336938777453554
+          }
+        },
+        "ablation": {
+          "Agent": {
+            "n_neurons": 12,
+            "exact_span": {
+              "baseline": 0.09233791748526522,
+              "ablated": 0.07858546168958742,
+              "delta": -0.013752455795677798
+            },
+            "token_f1": {
+              "baseline": 0.2160765831942618,
+              "ablated": 0.18690083266991914,
+              "delta": -0.029175750524342653
+            }
+          },
+          "Location": {
+            "n_neurons": 9,
+            "exact_span": {
+              "baseline": 0.016304347826086956,
+              "ablated": 0.016304347826086956,
+              "delta": 0.0
+            },
+            "token_f1": {
+              "baseline": 0.12271539771840125,
+              "ablated": 0.12992676176979495,
+              "delta": 0.007211364051393707
+            }
+          },
+          "Time": {
+            "n_neurons": 21,
+            "exact_span": {
+              "baseline": 0.048458149779735685,
+              "ablated": 0.00881057268722467,
+              "delta": -0.039647577092511016
+            },
+            "token_f1": {
+              "baseline": 0.21403233491233778,
+              "ablated": 0.15930419473816773,
+              "delta": -0.05472814017417005
+            }
+          },
+          "Manner": {
+            "n_neurons": 14,
+            "exact_span": {
+              "baseline": 0.0,
+              "ablated": 0.0,
+              "delta": 0.0
+            },
+            "token_f1": {
+              "baseline": 0.1757602586559632,
+              "ablated": 0.17720670051700957,
+              "delta": 0.0014464418610463659
+            }
+          }
+        },
+        "config": "small"
+      },
+      {
+        "seed": 46,
+        "epochs_trained": 23,
+        "baseline": {
+          "exact_span": {
+            "Theme": 0.030245746691871456,
+            "Manner": 0.0,
+            "Agent": 0.09233791748526522,
+            "Location": 0.016304347826086956,
+            "Time": 0.03524229074889868,
+            "Reason": 0.0,
+            "Other": 0.0,
+            "Recipient": 0.0,
+            "Overall": 0.04151291512915129
+          },
+          "token_f1": {
+            "Theme": 0.2290315655458699,
+            "Manner": 0.18686896125650077,
+            "Agent": 0.22823320792162832,
+            "Location": 0.13041589079637286,
+            "Time": 0.21819968666754833,
+            "Reason": 0.22116549786215614,
+            "Other": 0.0649964018385071,
+            "Recipient": 0.6666666666666666,
+            "Overall": 0.21639954279990944
+          }
+        },
+        "ablation": {
+          "Agent": {
+            "n_neurons": 12,
+            "exact_span": {
+              "baseline": 0.09233791748526522,
+              "ablated": 0.07662082514734773,
+              "delta": -0.015717092337917488
+            },
+            "token_f1": {
+              "baseline": 0.22823320792162832,
+              "ablated": 0.1894976256299085,
+              "delta": -0.03873558229171983
+            }
+          },
+          "Location": {
+            "n_neurons": 9,
+            "exact_span": {
+              "baseline": 0.016304347826086956,
+              "ablated": 0.010869565217391304,
+              "delta": -0.005434782608695652
+            },
+            "token_f1": {
+              "baseline": 0.13041589079637286,
+              "ablated": 0.1242564853034973,
+              "delta": -0.0061594054928755665
+            }
+          },
+          "Time": {
+            "n_neurons": 21,
+            "exact_span": {
+              "baseline": 0.03524229074889868,
+              "ablated": 0.00881057268722467,
+              "delta": -0.026431718061674013
+            },
+            "token_f1": {
+              "baseline": 0.21819968666754833,
+              "ablated": 0.16157353248860537,
+              "delta": -0.056626154178942956
+            }
+          },
+          "Manner": {
+            "n_neurons": 14,
+            "exact_span": {
+              "baseline": 0.0,
+              "ablated": 0.0,
+              "delta": 0.0
+            },
+            "token_f1": {
+              "baseline": 0.18686896125650077,
+              "ablated": 0.19958049971803923,
+              "delta": 0.012711538461538469
+            }
+          }
+        },
+        "config": "small"
+      }
+    ],
+    "aggregate": {
+      "Agent": {
+        "exact_span": {
+          "delta_mean": -0.014145383104125742,
+          "delta_std": 0.00899451720413328,
+          "delta_pct_mean": -1.4145383104125742,
+          "delta_pct_std": 0.899451720413328
+        },
+        "token_f1": {
+          "delta_mean": -0.033318443861999655,
+          "delta_std": 0.01209684689120992,
+          "delta_pct_mean": -3.3318443861999656,
+          "delta_pct_std": 1.209684689120992
+        }
+      },
+      "Location": {
+        "exact_span": {
+          "delta_mean": -0.0010869565217391304,
+          "delta_std": 0.0040670188986673276,
+          "delta_pct_mean": -0.10869565217391304,
+          "delta_pct_std": 0.4067018898667328
+        },
+        "token_f1": {
+          "delta_mean": 0.00365093485008105,
+          "delta_std": 0.006713826898182463,
+          "delta_pct_mean": 0.365093485008105,
+          "delta_pct_std": 0.6713826898182463
+        }
+      },
+      "Time": {
+        "exact_span": {
+          "delta_mean": -0.02731277533039648,
+          "delta_std": 0.015106985197781718,
+          "delta_pct_mean": -2.731277533039648,
+          "delta_pct_std": 1.5106985197781717
+        },
+        "token_f1": {
+          "delta_mean": -0.044983798755858714,
+          "delta_std": 0.009493153751822867,
+          "delta_pct_mean": -4.498379875585871,
+          "delta_pct_std": 0.9493153751822867
+        }
+      },
+      "Manner": {
+        "exact_span": {
+          "delta_mean": -0.002,
+          "delta_std": 0.004,
+          "delta_pct_mean": -0.2,
+          "delta_pct_std": 0.4
+        },
+        "token_f1": {
+          "delta_mean": -0.0015465985342821731,
+          "delta_std": 0.014109734427938248,
+          "delta_pct_mean": -0.1546598534282173,
+          "delta_pct_std": 1.4109734427938248
+        }
+      }
+    }
+  },
+  "base": {
+    "per_seed": [
+      {
+        "seed": 42,
+        "epochs_trained": 27,
+        "baseline": {
+          "exact_span": {
+            "Theme": 0.055765595463137994,
+            "Manner": 0.01,
+            "Agent": 0.16110019646365423,
+            "Location": 0.021739130434782608,
+            "Time": 0.048458149779735685,
+            "Reason": 0.0136986301369863,
+            "Other": 0.0,
+            "Recipient": 0.0,
+            "Overall": 0.07287822878228782
+          },
+          "token_f1": {
+            "Theme": 0.24822596632491506,
+            "Manner": 0.11495299806152183,
+            "Agent": 0.2801791278544085,
+            "Location": 0.1638863856923152,
+            "Time": 0.1822650132364632,
+            "Reason": 0.22519844307682133,
+            "Other": 0.10793650793650794,
+            "Recipient": 0.16666666666666669,
+            "Overall": 0.233694957806669
+          }
+        },
+        "ablation": {
+          "Agent": {
+            "n_neurons": 25,
+            "exact_span": {
+              "baseline": 0.16110019646365423,
+              "ablated": 0.14538310412573674,
+              "delta": -0.015717092337917488
+            },
+            "token_f1": {
+              "baseline": 0.2801791278544085,
+              "ablated": 0.2616851711667729,
+              "delta": -0.018493956687635593
+            }
+          },
+          "Location": {
+            "n_neurons": 15,
+            "exact_span": {
+              "baseline": 0.021739130434782608,
+              "ablated": 0.021739130434782608,
+              "delta": 0.0
+            },
+            "token_f1": {
+              "baseline": 0.1638863856923152,
+              "ablated": 0.1717119049518032,
+              "delta": 0.00782551925948799
+            }
+          },
+          "Time": {
+            "n_neurons": 21,
+            "exact_span": {
+              "baseline": 0.048458149779735685,
+              "ablated": 0.048458149779735685,
+              "delta": 0.0
+            },
+            "token_f1": {
+              "baseline": 0.1822650132364632,
+              "ablated": 0.17263638094217404,
+              "delta": -0.009628632294289174
+            }
+          },
+          "Manner": {
+            "n_neurons": 10,
+            "exact_span": {
+              "baseline": 0.01,
+              "ablated": 0.01,
+              "delta": 0.0
+            },
+            "token_f1": {
+              "baseline": 0.11495299806152183,
+              "ablated": 0.1224196647281885,
+              "delta": 0.007466666666666663
+            }
+          }
+        },
+        "config": "base"
+      },
+      {
+        "seed": 43,
+        "epochs_trained": 21,
+        "baseline": {
+          "exact_span": {
+            "Theme": 0.04253308128544423,
+            "Manner": 0.01,
+            "Agent": 0.10216110019646366,
+            "Location": 0.021739130434782608,
+            "Time": 0.05286343612334802,
+            "Reason": 0.0,
+            "Other": 0.0,
+            "Recipient": 0.0,
+            "Overall": 0.052583025830258305
+          },
+          "token_f1": {
+            "Theme": 0.2709402300357244,
+            "Manner": 0.16505035971586768,
+            "Agent": 0.22545299378219938,
+            "Location": 0.1925750990348637,
+            "Time": 0.20509695878696962,
+            "Reason": 0.24837006625735694,
+            "Other": 0.17223690363063185,
+            "Recipient": 0.16666666666666669,
+            "Overall": 0.2402924828303319
+          }
+        },
+        "ablation": {
+          "Agent": {
+            "n_neurons": 25,
+            "exact_span": {
+              "baseline": 0.10216110019646366,
+              "ablated": 0.10216110019646366,
+              "delta": 0.0
+            },
+            "token_f1": {
+              "baseline": 0.22545299378219938,
+              "ablated": 0.2150625549115266,
+              "delta": -0.010390438870672786
+            }
+          },
+          "Location": {
+            "n_neurons": 15,
+            "exact_span": {
+              "baseline": 0.021739130434782608,
+              "ablated": 0.021739130434782608,
+              "delta": 0.0
+            },
+            "token_f1": {
+              "baseline": 0.1925750990348637,
+              "ablated": 0.19539563325208914,
+              "delta": 0.0028205342172254455
+            }
+          },
+          "Time": {
+            "n_neurons": 21,
+            "exact_span": {
+              "baseline": 0.05286343612334802,
+              "ablated": 0.05726872246696035,
+              "delta": 0.004405286343612334
+            },
+            "token_f1": {
+              "baseline": 0.20509695878696962,
+              "ablated": 0.19901151602213316,
+              "delta": -0.006085442764836468
+            }
+          },
+          "Manner": {
+            "n_neurons": 10,
+            "exact_span": {
+              "baseline": 0.01,
+              "ablated": 0.0,
+              "delta": -0.01
+            },
+            "token_f1": {
+              "baseline": 0.16505035971586768,
+              "ablated": 0.15751301272499776,
+              "delta": -0.007537346990869914
+            }
+          }
+        },
+        "config": "base"
+      },
+      {
+        "seed": 44,
+        "epochs_trained": 30,
+        "baseline": {
+          "exact_span": {
+            "Theme": 0.0671077504725898,
+            "Manner": 0.01,
+            "Agent": 0.16306483300589392,
+            "Location": 0.021739130434782608,
+            "Time": 0.07488986784140969,
+            "Reason": 0.0273972602739726,
+            "Other": 0.0,
+            "Recipient": 0.0,
+            "Overall": 0.08210332103321033
+          },
+          "token_f1": {
+            "Theme": 0.259732742084072,
+            "Manner": 0.12659554040941542,
+            "Agent": 0.28799720117299815,
+            "Location": 0.1797101793686913,
+            "Time": 0.2234773376414131,
+            "Reason": 0.2273946332932305,
+            "Other": 0.022222222222222223,
+            "Recipient": 0.125,
+            "Overall": 0.246783459767124
+          }
+        },
+        "ablation": {
+          "Agent": {
+            "n_neurons": 25,
+            "exact_span": {
+              "baseline": 0.16306483300589392,
+              "ablated": 0.137524557956778,
+              "delta": -0.025540275049115907
+            },
+            "token_f1": {
+              "baseline": 0.28799720117299815,
+              "ablated": 0.26856411684369164,
+              "delta": -0.019433084329306516
+            }
+          },
+          "Location": {
+            "n_neurons": 15,
+            "exact_span": {
+              "baseline": 0.021739130434782608,
+              "ablated": 0.021739130434782608,
+              "delta": 0.0
+            },
+            "token_f1": {
+              "baseline": 0.1797101793686913,
+              "ablated": 0.18718389045349998,
+              "delta": 0.007473711084808682
+            }
+          },
+          "Time": {
+            "n_neurons": 21,
+            "exact_span": {
+              "baseline": 0.07488986784140969,
+              "ablated": 0.07488986784140969,
+              "delta": 0.0
+            },
+            "token_f1": {
+              "baseline": 0.2234773376414131,
+              "ablated": 0.21148500488634145,
+              "delta": -0.011992332755071639
+            }
+          },
+          "Manner": {
+            "n_neurons": 10,
+            "exact_span": {
+              "baseline": 0.01,
+              "ablated": 0.01,
+              "delta": 0.0
+            },
+            "token_f1": {
+              "baseline": 0.12659554040941542,
+              "ablated": 0.12681963004526978,
+              "delta": 0.00022408963585435204
+            }
+          }
+        },
+        "config": "base"
+      },
+      {
+        "seed": 45,
+        "epochs_trained": 19,
+        "baseline": {
+          "exact_span": {
+            "Theme": 0.04064272211720227,
+            "Manner": 0.01,
+            "Agent": 0.10216110019646366,
+            "Location": 0.03804347826086957,
+            "Time": 0.07929515418502203,
+            "Reason": 0.0,
+            "Other": 0.0,
+            "Recipient": 0.0,
+            "Overall": 0.05581180811808118
+          },
+          "token_f1": {
+            "Theme": 0.26371856149940937,
+            "Manner": 0.18477550631285794,
+            "Agent": 0.2221298827908622,
+            "Location": 0.2355823115401718,
+            "Time": 0.24777194856471157,
+            "Reason": 0.24831750846661615,
+            "Other": 0.12985871271585558,
+            "Recipient": 0.125,
+            "Overall": 0.24468281157499616
+          }
+        },
+        "ablation": {
+          "Agent": {
+            "n_neurons": 25,
+            "exact_span": {
+              "baseline": 0.10216110019646366,
+              "ablated": 0.09430255402750491,
+              "delta": -0.007858546168958744
+            },
+            "token_f1": {
+              "baseline": 0.2221298827908622,
+              "ablated": 0.2102111175481215,
+              "delta": -0.011918765242740714
+            }
+          },
+          "Location": {
+            "n_neurons": 15,
+            "exact_span": {
+              "baseline": 0.03804347826086957,
+              "ablated": 0.03804347826086957,
+              "delta": 0.0
+            },
+            "token_f1": {
+              "baseline": 0.2355823115401718,
+              "ablated": 0.24431711190782093,
+              "delta": 0.00873480036764912
+            }
+          },
+          "Time": {
+            "n_neurons": 21,
+            "exact_span": {
+              "baseline": 0.07929515418502203,
+              "ablated": 0.08370044052863436,
+              "delta": 0.004405286343612327
+            },
+            "token_f1": {
+              "baseline": 0.24777194856471157,
+              "ablated": 0.23692363318133258,
+              "delta": -0.010848315383378992
+            }
+          },
+          "Manner": {
+            "n_neurons": 10,
+            "exact_span": {
+              "baseline": 0.01,
+              "ablated": 0.01,
+              "delta": 0.0
+            },
+            "token_f1": {
+              "baseline": 0.18477550631285794,
+              "ablated": 0.18775448529183691,
+              "delta": 0.0029789789789789745
+            }
+          }
+        },
+        "config": "base"
+      },
+      {
+        "seed": 46,
+        "epochs_trained": 23,
+        "baseline": {
+          "exact_span": {
+            "Theme": 0.048204158790170135,
+            "Manner": 0.01,
+            "Agent": 0.13555992141453832,
+            "Location": 0.016304347826086956,
+            "Time": 0.06167400881057269,
+            "Reason": 0.0,
+            "Other": 0.0,
+            "Recipient": 0.0,
+            "Overall": 0.06365313653136531
+          },
+          "token_f1": {
+            "Theme": 0.24308666283217992,
+            "Manner": 0.12622157446432677,
+            "Agent": 0.2615286414952474,
+            "Location": 0.1720239226982989,
+            "Time": 0.2194939403384098,
+            "Reason": 0.22016217944667274,
+            "Other": 0.24323858742463395,
+            "Recipient": 0.16666666666666669,
+            "Overall": 0.23268321158744273
+          }
+        },
+        "ablation": {
+          "Agent": {
+            "n_neurons": 25,
+            "exact_span": {
+              "baseline": 0.13555992141453832,
+              "ablated": 0.12180746561886051,
+              "delta": -0.013752455795677812
+            },
+            "token_f1": {
+              "baseline": 0.2615286414952474,
+              "ablated": 0.24286179799323795,
+              "delta": -0.01866684350200945
+            }
+          },
+          "Location": {
+            "n_neurons": 15,
+            "exact_span": {
+              "baseline": 0.016304347826086956,
+              "ablated": 0.016304347826086956,
+              "delta": 0.0
+            },
+            "token_f1": {
+              "baseline": 0.1720239226982989,
+              "ablated": 0.185343869361513,
+              "delta": 0.013319946663214122
+            }
+          },
+          "Time": {
+            "n_neurons": 21,
+            "exact_span": {
+              "baseline": 0.06167400881057269,
+              "ablated": 0.06607929515418502,
+              "delta": 0.004405286343612334
+            },
+            "token_f1": {
+              "baseline": 0.2194939403384098,
+              "ablated": 0.21644028727446432,
+              "delta": -0.0030536530639454773
+            }
+          },
+          "Manner": {
+            "n_neurons": 10,
+            "exact_span": {
+              "baseline": 0.01,
+              "ablated": 0.01,
+              "delta": 0.0
+            },
+            "token_f1": {
+              "baseline": 0.12622157446432677,
+              "ablated": 0.13285549867964633,
+              "delta": 0.006633924215319553
+            }
+          }
+        },
+        "config": "base"
+      }
+    ],
+    "aggregate": {
+      "Agent": {
+        "exact_span": {
+          "delta_mean": -0.01257367387033399,
+          "delta_std": 0.008482134831010962,
+          "delta_pct_mean": -1.257367387033399,
+          "delta_pct_std": 0.8482134831010962
+        },
+        "token_f1": {
+          "delta_mean": -0.01578061772647301,
+          "delta_std": 0.0038210195637806677,
+          "delta_pct_mean": -1.578061772647301,
+          "delta_pct_std": 0.38210195637806676
+        }
+      },
+      "Location": {
+        "exact_span": {
+          "delta_mean": 0.0,
+          "delta_std": 0.0,
+          "delta_pct_mean": 0.0,
+          "delta_pct_std": 0.0
+        },
+        "token_f1": {
+          "delta_mean": 0.008034902318477071,
+          "delta_std": 0.0033457424457528193,
+          "delta_pct_mean": 0.8034902318477071,
+          "delta_pct_std": 0.33457424457528195
+        }
+      },
+      "Time": {
+        "exact_span": {
+          "delta_mean": 0.002643171806167399,
+          "delta_std": 0.0021581407425402435,
+          "delta_pct_mean": 0.2643171806167399,
+          "delta_pct_std": 0.21581407425402435
+        },
+        "token_f1": {
+          "delta_mean": -0.00832167525230435,
+          "delta_std": 0.0032960147778558456,
+          "delta_pct_mean": -0.832167525230435,
+          "delta_pct_std": 0.3296014777855846
+        }
+      },
+      "Manner": {
+        "exact_span": {
+          "delta_mean": -0.002,
+          "delta_std": 0.004,
+          "delta_pct_mean": -0.2,
+          "delta_pct_std": 0.4
+        },
+        "token_f1": {
+          "delta_mean": 0.001953262501189926,
+          "delta_std": 0.005411469693083613,
+          "delta_pct_mean": 0.19532625011899257,
+          "delta_pct_std": 0.5411469693083614
+        }
+      }
+    }
+  },
+  "medium": {
+    "per_seed": [
+      {
+        "seed": 42,
+        "epochs_trained": 9,
+        "baseline": {
+          "exact_span": {
+            "Theme": 0.038752362948960305,
+            "Manner": 0.01,
+            "Agent": 0.16895874263261296,
+            "Location": 0.010869565217391304,
+            "Time": 0.04405286343612335,
+            "Reason": 0.0,
+            "Other": 0.0,
+            "Recipient": 0.0,
+            "Overall": 0.06457564575645756
+          },
+          "token_f1": {
+            "Theme": 0.226748587846436,
+            "Manner": 0.10084689047313025,
+            "Agent": 0.309975307310776,
+            "Location": 0.1686459870009053,
+            "Time": 0.19247305359243624,
+            "Reason": 0.19453650156400332,
+            "Other": 0.0652854358117516,
+            "Recipient": 0.0,
+            "Overall": 0.22955019249770547
+          }
+        },
+        "ablation": {
+          "Agent": {
+            "n_neurons": 28,
+            "exact_span": {
+              "baseline": 0.16895874263261296,
+              "ablated": 0.16110019646365423,
+              "delta": -0.00785854616895873
+            },
+            "token_f1": {
+              "baseline": 0.309975307310776,
+              "ablated": 0.29231491345800414,
+              "delta": -0.01766039385277185
+            }
+          },
+          "Location": {
+            "n_neurons": 16,
+            "exact_span": {
+              "baseline": 0.010869565217391304,
+              "ablated": 0.010869565217391304,
+              "delta": 0.0
+            },
+            "token_f1": {
+              "baseline": 0.1686459870009053,
+              "ablated": 0.1721391564587487,
+              "delta": 0.0034931694578433925
+            }
+          },
+          "Time": {
+            "n_neurons": 34,
+            "exact_span": {
+              "baseline": 0.04405286343612335,
+              "ablated": 0.048458149779735685,
+              "delta": 0.004405286343612334
+            },
+            "token_f1": {
+              "baseline": 0.19247305359243624,
+              "ablated": 0.19516146739114004,
+              "delta": 0.002688413798703798
+            }
+          },
+          "Manner": {
+            "n_neurons": 12,
+            "exact_span": {
+              "baseline": 0.01,
+              "ablated": 0.01,
+              "delta": 0.0
+            },
+            "token_f1": {
+              "baseline": 0.10084689047313025,
+              "ablated": 0.1131971883234281,
+              "delta": 0.012350297850297842
+            }
+          }
+        },
+        "config": "medium"
+      },
+      {
+        "seed": 43,
+        "epochs_trained": 9,
+        "baseline": {
+          "exact_span": {
+            "Theme": 0.05387523629489603,
+            "Manner": 0.0,
+            "Agent": 0.20235756385068762,
+            "Location": 0.016304347826086956,
+            "Time": 0.04405286343612335,
+            "Reason": 0.0,
+            "Other": 0.0,
+            "Recipient": 0.0,
+            "Overall": 0.0797970479704797
+          },
+          "token_f1": {
+            "Theme": 0.2348758365783,
+            "Manner": 0.09805108424880374,
+            "Agent": 0.3318384493538963,
+            "Location": 0.1619648966276687,
+            "Time": 0.1849981769865696,
+            "Reason": 0.15380113177233137,
+            "Other": 0.05015873015873016,
+            "Recipient": 0.3333333333333333,
+            "Overall": 0.2360019241880651
+          }
+        },
+        "ablation": {
+          "Agent": {
+            "n_neurons": 28,
+            "exact_span": {
+              "baseline": 0.20235756385068762,
+              "ablated": 0.21414538310412573,
+              "delta": 0.011787819253438109
+            },
+            "token_f1": {
+              "baseline": 0.3318384493538963,
+              "ablated": 0.3321863635626423,
+              "delta": 0.0003479142087460252
+            }
+          },
+          "Location": {
+            "n_neurons": 16,
+            "exact_span": {
+              "baseline": 0.016304347826086956,
+              "ablated": 0.016304347826086956,
+              "delta": 0.0
+            },
+            "token_f1": {
+              "baseline": 0.1619648966276687,
+              "ablated": 0.16241807101751604,
+              "delta": 0.0004531743898473495
+            }
+          },
+          "Time": {
+            "n_neurons": 34,
+            "exact_span": {
+              "baseline": 0.04405286343612335,
+              "ablated": 0.039647577092511016,
+              "delta": -0.004405286343612334
+            },
+            "token_f1": {
+              "baseline": 0.1849981769865696,
+              "ablated": 0.179798014136128,
+              "delta": -0.0052001628504415864
+            }
+          },
+          "Manner": {
+            "n_neurons": 12,
+            "exact_span": {
+              "baseline": 0.0,
+              "ablated": 0.0,
+              "delta": 0.0
+            },
+            "token_f1": {
+              "baseline": 0.09805108424880374,
+              "ablated": 0.10328767428711791,
+              "delta": 0.005236590038314171
+            }
+          }
+        },
+        "config": "medium"
+      },
+      {
+        "seed": 44,
+        "epochs_trained": 9,
+        "baseline": {
+          "exact_span": {
+            "Theme": 0.0444234404536862,
+            "Manner": 0.02,
+            "Agent": 0.14734774066797643,
+            "Location": 0.016304347826086956,
+            "Time": 0.05286343612334802,
+            "Reason": 0.0,
+            "Other": 0.0,
+            "Recipient": 0.0,
+            "Overall": 0.06411439114391145
+          },
+          "token_f1": {
+            "Theme": 0.2347743198731936,
+            "Manner": 0.13971030076077898,
+            "Agent": 0.27035557540745486,
+            "Location": 0.177350205205518,
+            "Time": 0.18149249405725545,
+            "Reason": 0.19804476297949536,
+            "Other": 0.16937900306321357,
+            "Recipient": 0.3333333333333333,
+            "Overall": 0.22669239008452102
+          }
+        },
+        "ablation": {
+          "Agent": {
+            "n_neurons": 28,
+            "exact_span": {
+              "baseline": 0.14734774066797643,
+              "ablated": 0.137524557956778,
+              "delta": -0.00982318271119842
+            },
+            "token_f1": {
+              "baseline": 0.27035557540745486,
+              "ablated": 0.2583672521603241,
+              "delta": -0.011988323247130783
+            }
+          },
+          "Location": {
+            "n_neurons": 16,
+            "exact_span": {
+              "baseline": 0.016304347826086956,
+              "ablated": 0.016304347826086956,
+              "delta": 0.0
+            },
+            "token_f1": {
+              "baseline": 0.177350205205518,
+              "ablated": 0.1794292252193206,
+              "delta": 0.002079020013802585
+            }
+          },
+          "Time": {
+            "n_neurons": 34,
+            "exact_span": {
+              "baseline": 0.05286343612334802,
+              "ablated": 0.05286343612334802,
+              "delta": 0.0
+            },
+            "token_f1": {
+              "baseline": 0.18149249405725545,
+              "ablated": 0.19761762305978242,
+              "delta": 0.016125129002526967
+            }
+          },
+          "Manner": {
+            "n_neurons": 12,
+            "exact_span": {
+              "baseline": 0.02,
+              "ablated": 0.02,
+              "delta": 0.0
+            },
+            "token_f1": {
+              "baseline": 0.13971030076077898,
+              "ablated": 0.1396252198590086,
+              "delta": -8.508090177036798e-05
+            }
+          }
+        },
+        "config": "medium"
+      },
+      {
+        "seed": 45,
+        "epochs_trained": 9,
+        "baseline": {
+          "exact_span": {
+            "Theme": 0.04253308128544423,
+            "Manner": 0.01,
+            "Agent": 0.14145383104125736,
+            "Location": 0.02717391304347826,
+            "Time": 0.030837004405286344,
+            "Reason": 0.0,
+            "Other": 0.0,
+            "Recipient": 0.0,
+            "Overall": 0.05996309963099631
+          },
+          "token_f1": {
+            "Theme": 0.25510854603573635,
+            "Manner": 0.15413068675841143,
+            "Agent": 0.27417921165460013,
+            "Location": 0.18769076368225196,
+            "Time": 0.1776450408053393,
+            "Reason": 0.19002779244747933,
+            "Other": 0.1288791927027221,
+            "Recipient": 0.0,
+            "Overall": 0.23779560453569876
+          }
+        },
+        "ablation": {
+          "Agent": {
+            "n_neurons": 28,
+            "exact_span": {
+              "baseline": 0.14145383104125736,
+              "ablated": 0.15520628683693516,
+              "delta": 0.013752455795677798
+            },
+            "token_f1": {
+              "baseline": 0.27417921165460013,
+              "ablated": 0.28067158770251743,
+              "delta": 0.006492376047917303
+            }
+          },
+          "Location": {
+            "n_neurons": 16,
+            "exact_span": {
+              "baseline": 0.02717391304347826,
+              "ablated": 0.02717391304347826,
+              "delta": 0.0
+            },
+            "token_f1": {
+              "baseline": 0.18769076368225196,
+              "ablated": 0.1900915870069883,
+              "delta": 0.0024008233247363453
+            }
+          },
+          "Time": {
+            "n_neurons": 34,
+            "exact_span": {
+              "baseline": 0.030837004405286344,
+              "ablated": 0.03524229074889868,
+              "delta": 0.004405286343612338
+            },
+            "token_f1": {
+              "baseline": 0.1776450408053393,
+              "ablated": 0.17035219425756074,
+              "delta": -0.007292846547778564
+            }
+          },
+          "Manner": {
+            "n_neurons": 12,
+            "exact_span": {
+              "baseline": 0.01,
+              "ablated": 0.01,
+              "delta": 0.0
+            },
+            "token_f1": {
+              "baseline": 0.15413068675841143,
+              "ablated": 0.15931127283899751,
+              "delta": 0.00518058608058608
+            }
+          }
+        },
+        "config": "medium"
+      },
+      {
+        "seed": 46,
+        "epochs_trained": 12,
+        "baseline": {
+          "exact_span": {
+            "Theme": 0.046313799621928164,
+            "Manner": 0.0,
+            "Agent": 0.15913555992141454,
+            "Location": 0.021739130434782608,
+            "Time": 0.04405286343612335,
+            "Reason": 0.0,
+            "Other": 0.0,
+            "Recipient": 0.0,
+            "Overall": 0.06642066420664207
+          },
+          "token_f1": {
+            "Theme": 0.2460779274430951,
+            "Manner": 0.13320885044784514,
+            "Agent": 0.2958037508894439,
+            "Location": 0.18782185126144538,
+            "Time": 0.19088535806765855,
+            "Reason": 0.1963360579192469,
+            "Other": 0.19177093059446002,
+            "Recipient": 0.0,
+            "Overall": 0.23954554178173082
+          }
+        },
+        "ablation": {
+          "Agent": {
+            "n_neurons": 28,
+            "exact_span": {
+              "baseline": 0.15913555992141454,
+              "ablated": 0.15324165029469547,
+              "delta": -0.005893909626719068
+            },
+            "token_f1": {
+              "baseline": 0.2958037508894439,
+              "ablated": 0.27873647332587664,
+              "delta": -0.01706727756356724
+            }
+          },
+          "Location": {
+            "n_neurons": 16,
+            "exact_span": {
+              "baseline": 0.021739130434782608,
+              "ablated": 0.021739130434782608,
+              "delta": 0.0
+            },
+            "token_f1": {
+              "baseline": 0.18782185126144538,
+              "ablated": 0.18889158943072584,
+              "delta": 0.0010697381692804653
+            }
+          },
+          "Time": {
+            "n_neurons": 34,
+            "exact_span": {
+              "baseline": 0.04405286343612335,
+              "ablated": 0.04405286343612335,
+              "delta": 0.0
+            },
+            "token_f1": {
+              "baseline": 0.19088535806765855,
+              "ablated": 0.19001610633477448,
+              "delta": -0.0008692517328840743
+            }
+          },
+          "Manner": {
+            "n_neurons": 12,
+            "exact_span": {
+              "baseline": 0.0,
+              "ablated": 0.0,
+              "delta": 0.0
+            },
+            "token_f1": {
+              "baseline": 0.13320885044784514,
+              "ablated": 0.1397191936471728,
+              "delta": 0.006510343199327667
+            }
+          }
+        },
+        "config": "medium"
+      }
+    ],
+    "aggregate": {
+      "Agent": {
+        "exact_span": {
+          "delta_mean": 0.0003929273084479379,
+          "delta_std": 0.010200986236343548,
+          "delta_pct_mean": 0.03929273084479379,
+          "delta_pct_std": 1.0200986236343548
+        },
+        "token_f1": {
+          "delta_mean": -0.007975140881361309,
+          "delta_std": 0.009707306520358562,
+          "delta_pct_mean": -0.7975140881361309,
+          "delta_pct_std": 0.9707306520358563
+        }
+      },
+      "Location": {
+        "exact_span": {
+          "delta_mean": 0.0,
+          "delta_std": 0.0,
+          "delta_pct_mean": 0.0,
+          "delta_pct_std": 0.0
+        },
+        "token_f1": {
+          "delta_mean": 0.0018991850711020275,
+          "delta_std": 0.0010586497836909668,
+          "delta_pct_mean": 0.18991850711020275,
+          "delta_pct_std": 0.10586497836909668
+        }
+      },
+      "Time": {
+        "exact_span": {
+          "delta_mean": 0.0008810572687224675,
+          "delta_std": 0.0032966144376862924,
+          "delta_pct_mean": 0.08810572687224676,
+          "delta_pct_std": 0.3296614437686292
+        },
+        "token_f1": {
+          "delta_mean": 0.001090256334025308,
+          "delta_std": 0.00827389826801691,
+          "delta_pct_mean": 0.1090256334025308,
+          "delta_pct_std": 0.827389826801691
+        }
+      },
+      "Manner": {
+        "exact_span": {
+          "delta_mean": 0.0,
+          "delta_std": 0.0,
+          "delta_pct_mean": 0.0,
+          "delta_pct_std": 0.0
+        },
+        "token_f1": {
+          "delta_mean": 0.005838547253351078,
+          "delta_std": 0.0039683457899637705,
+          "delta_pct_mean": 0.5838547253351078,
+          "delta_pct_std": 0.39683457899637703
+        }
+      }
+    }
+  }
+}

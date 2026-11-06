@@ -1,0 +1,23 @@
+.venv
+.venv1
+.idea
+.DS_Store
+.data
+.models
+downloaded_models/
+models
+llm_scale_up/models
+*.egg-info/
+build/
+.venv_allennlp/
+
+# Run logs stay out of the repository.
+logs/
+results/
+*.pid
+
+__pycache__/
+*.pyc
+
+# Result files the runners write.
+archive/

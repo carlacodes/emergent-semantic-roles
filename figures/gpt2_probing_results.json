@@ -1,0 +1,187 @@
+{
+  "gpt2": {
+    "model_name": "gpt2",
+    "n_layers": 12,
+    "n_probe_samples": 500,
+    "per_layer_results": {
+      "embeddings": {
+        "start_acc": 0.14399999380111694,
+        "end_acc": 0.15199999511241913,
+        "f1": 0.18820614536776714
+      },
+      "layer_1": {
+        "start_acc": 0.27000001072883606,
+        "end_acc": 0.29600000381469727,
+        "f1": 0.2794402844719696
+      },
+      "layer_2": {
+        "start_acc": 0.27399998903274536,
+        "end_acc": 0.2980000078678131,
+        "f1": 0.27908296344030387
+      },
+      "layer_3": {
+        "start_acc": 0.3100000023841858,
+        "end_acc": 0.30399999022483826,
+        "f1": 0.2737446199093825
+      },
+      "layer_4": {
+        "start_acc": 0.33000001311302185,
+        "end_acc": 0.3179999887943268,
+        "f1": 0.2914456640541742
+      },
+      "layer_5": {
+        "start_acc": 0.36399999260902405,
+        "end_acc": 0.328000009059906,
+        "f1": 0.287241512603742
+      },
+      "layer_6": {
+        "start_acc": 0.3540000021457672,
+        "end_acc": 0.3700000047683716,
+        "f1": 0.3234465086912119
+      },
+      "layer_7": {
+        "start_acc": 0.38999998569488525,
+        "end_acc": 0.35199999809265137,
+        "f1": 0.3098758957772229
+      },
+      "layer_8": {
+        "start_acc": 0.39399999380111694,
+        "end_acc": 0.3540000021457672,
+        "f1": 0.3372326639683233
+      },
+      "layer_9": {
+        "start_acc": 0.38999998569488525,
+        "end_acc": 0.3659999966621399,
+        "f1": 0.31175793954141107
+      },
+      "layer_10": {
+        "start_acc": 0.37599998712539673,
+        "end_acc": 0.3659999966621399,
+        "f1": 0.3161824983010386
+      },
+      "layer_11": {
+        "start_acc": 0.40400001406669617,
+        "end_acc": 0.3799999952316284,
+        "f1": 0.3594096970839514
+      },
+      "layer_12": {
+        "start_acc": 0.2800000011920929,
+        "end_acc": 0.3140000104904175,
+        "f1": 0.28692347395145595
+      }
+    }
+  },
+  "gpt2-medium": {
+    "model_name": "gpt2-medium",
+    "n_layers": 24,
+    "n_probe_samples": 500,
+    "per_layer_results": {
+      "embeddings": {
+        "f1": 0.175,
+        "from_interrupted_run": true
+      },
+      "layer_1": {
+        "f1": 0.29,
+        "from_interrupted_run": true
+      },
+      "layer_2": {
+        "f1": 0.304,
+        "from_interrupted_run": true
+      },
+      "layer_3": {
+        "f1": 0.298,
+        "from_interrupted_run": true
+      },
+      "layer_4": {
+        "f1": 0.292,
+        "from_interrupted_run": true
+      },
+      "layer_5": {
+        "f1": 0.303,
+        "from_interrupted_run": true
+      },
+      "layer_6": {
+        "f1": 0.316,
+        "from_interrupted_run": true
+      },
+      "layer_7": {
+        "f1": 0.342,
+        "from_interrupted_run": true
+      },
+      "layer_8": {
+        "f1": 0.324,
+        "from_interrupted_run": true
+      },
+      "layer_9": {
+        "f1": 0.34299999999999997,
+        "from_interrupted_run": true
+      },
+      "layer_10": {
+        "f1": 0.382,
+        "from_interrupted_run": true
+      },
+      "layer_11": {
+        "f1": 0.366,
+        "from_interrupted_run": true
+      },
+      "layer_12": {
+        "f1": 0.434,
+        "from_interrupted_run": true
+      },
+      "layer_13": {
+        "f1": 0.4,
+        "from_interrupted_run": true
+      },
+      "layer_14": {
+        "f1": 0.41100000000000003,
+        "from_interrupted_run": true
+      },
+      "layer_15": {
+        "f1": 0.415,
+        "from_interrupted_run": true
+      },
+      "layer_16": {
+        "f1": 0.39,
+        "from_interrupted_run": true
+      },
+      "layer_17": {
+        "f1": 0.414,
+        "from_interrupted_run": true
+      },
+      "layer_18": {
+        "f1": 0.43700000000000006,
+        "from_interrupted_run": true
+      },
+      "layer_19": {
+        "start_acc": 0.46000000834465027,
+        "end_acc": 0.4399999976158142,
+        "f1": 0.40205923778460795
+      },
+      "layer_20": {
+        "start_acc": 0.49000000953674316,
+        "end_acc": 0.43799999356269836,
+        "f1": 0.3926988180301742
+      },
+      "layer_21": {
+        "start_acc": 0.5019999742507935,
+        "end_acc": 0.4519999921321869,
+        "f1": 0.44248077469794106
+      },
+      "layer_22": {
+        "start_acc": 0.4440000057220459,
+        "end_acc": 0.4560000002384186,
+        "f1": 0.41721190652235135
+      },
+      "layer_23": {
+        "start_acc": 0.4399999976158142,
+        "end_acc": 0.45399999618530273,
+        "f1": 0.42732308281477266
+      },
+      "layer_24": {
+        "start_acc": 0.30399999022483826,
+        "end_acc": 0.3499999940395355,
+        "f1": 0.3131172163845994
+      }
+    }
+  }
+}

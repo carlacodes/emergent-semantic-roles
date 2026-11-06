@@ -1,0 +1,38 @@
+============================================================
+NEURAL ALGORITHM FOR SEMANTIC ROLE LABELING
+============================================================
+
+STEP 1: Question Parsing
+----------------------------------------
+  Heads: Head 1.0, Head 1.1, Head 1.2, Head 2.0, Head 3.2, Head 3.6, Head 5.5
+  Function: Attend within question to identify semantic role type
+  (who → Agent, what → Theme, where → Location)
+
+STEP 2: Question-Context Bridging
+----------------------------------------
+  No specialized bridging heads identified
+
+STEP 3: Context Integration
+----------------------------------------
+  Heads: Head 1.4, Head 1.5, Head 1.6, Head 2.1, Head 2.2, Head 2.6, Head 2.7, Head 3.0, Head 3.1, Head 3.3, Head 3.4, Head 3.5, Head 4.0, Head 4.1, Head 4.2, Head 4.3, Head 4.4, Head 4.5, Head 4.6, Head 4.7, Head 5.0, Head 5.1, Head 5.2, Head 5.3, Head 5.4, Head 5.6, Head 5.7
+  Function: Sentence tokens gather question information
+  Enables answer candidates to 'know' what role is being queried
+
+STEP 4: Answer Selection
+----------------------------------------
+  Heads: Head 0.0, Head 0.1, Head 0.2, Head 0.3, Head 0.4, Head 0.5, Head 0.6, Head 0.7, Head 1.3, Head 1.7, Head 2.3, Head 2.4, Head 2.5, Head 3.7
+  Function: Concentrate attention on answer span tokens
+  Creates distinguishable representations for probe to read
+
+MATHEMATICAL FORMULATION
+----------------------------------------
+  Given: question Q, sentence S, candidate token t
+
+  1. q = QuestionEncode(Q)  # Role type embedding
+  2. For each layer l:
+       h_t = Attention_l(h_t, [Q; S])  # Contextualize
+  3. P(t = start) = σ(W_start · h_t)
+     P(t = end) = σ(W_end · h_t)
+
+  Where attention implements role-specific selection via
+  learned query-key compatibility between Q and S tokens.

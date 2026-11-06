@@ -1,0 +1,130 @@
+{
+  "tiny": {
+    "config": "tiny",
+    "timestamp": "2026-03-25T19:33:22.238102",
+    "pretrained_model": "TinyQA_spe200k_20251231-005835/toy_llm_unified_pretrained.pth",
+    "original_frozen": {
+      "best_val_f1": 0.3460537138485355,
+      "model_dir": "/models/TinyQA_spe200k_frozen_20260325-193326",
+      "description": "QA head + token embeddings trainable"
+    },
+    "fully_frozen": {
+      "best_val_f1": 0.19258703212729827,
+      "model_dir": "/models/TinyQA_spe200k_frozen_20260325-193419",
+      "description": "QA head only trainable (all embeddings frozen)"
+    },
+    "nearly_frozen_sep_only": {
+      "best_val_f1": 0.22075892097285907,
+      "model_dir": "/models/TinyQA_spe200k_frozen_20260325-193607",
+      "description": "QA head + [SEP] embedding only trainable (all other embeddings frozen)"
+    },
+    "random_baseline": {
+      "best_val_f1": 0.2517416521878605,
+      "model_dir": "/models/TinyQA_spe200k_frozen_random_20260325-193804",
+      "description": "Random init, QA head only"
+    },
+    "emergence_scores": {
+      "original_frozen_vs_random": 0.09431206166067502,
+      "fully_frozen_vs_random": -0.05915462006056221,
+      "nearly_frozen_vs_random": -0.03098273121500142,
+      "embedding_adaptation_effect": 0.12529479287567644,
+      "sep_token_effect": 0.028171888845560794
+    }
+  },
+  "small": {
+    "config": "small",
+    "timestamp": "2026-03-25T19:33:27.915511",
+    "pretrained_model": "SmallQA_spe400k_20251231-020349/toy_llm_unified_pretrained.pth",
+    "original_frozen": {
+      "best_val_f1": 0.35086657859438297,
+      "model_dir": "/models/SmallQA_spe400k_frozen_20260325-193340",
+      "description": "QA head + token embeddings trainable"
+    },
+    "fully_frozen": {
+      "best_val_f1": 0.2191038140592828,
+      "model_dir": "/models/SmallQA_spe400k_frozen_20260325-193536",
+      "description": "QA head only trainable (all embeddings frozen)"
+    },
+    "nearly_frozen_sep_only": {
+      "best_val_f1": 0.29089770322207303,
+      "model_dir": "/models/SmallQA_spe400k_frozen_20260325-193858",
+      "description": "QA head + [SEP] embedding only trainable (all other embeddings frozen)"
+    },
+    "random_baseline": {
+      "best_val_f1": 0.2867577810721271,
+      "model_dir": "/models/SmallQA_spe400k_frozen_random_20260325-194347",
+      "description": "Random init, QA head only"
+    },
+    "emergence_scores": {
+      "original_frozen_vs_random": 0.06410879752225584,
+      "fully_frozen_vs_random": -0.06765396701284432,
+      "nearly_frozen_vs_random": 0.004139922149945907,
+      "embedding_adaptation_effect": 0.05996887537230994,
+      "sep_token_effect": 0.07179388916279023
+    }
+  },
+  "base": {
+    "config": "base",
+    "timestamp": "2026-03-25T19:33:32.389060",
+    "pretrained_model": "BaseQA_spe800k_20251231-020357/toy_llm_unified_pretrained.pth",
+    "original_frozen": {
+      "best_val_f1": 0.38502051427345385,
+      "model_dir": "/models/BaseQA_spe800k_frozen_20260325-193336",
+      "description": "QA head + token embeddings trainable"
+    },
+    "fully_frozen": {
+      "best_val_f1": 0.22411361282474862,
+      "model_dir": "/models/BaseQA_spe800k_frozen_20260325-193729",
+      "description": "QA head only trainable (all embeddings frozen)"
+    },
+    "nearly_frozen_sep_only": {
+      "best_val_f1": 0.2957435865057934,
+      "model_dir": "/models/BaseQA_spe800k_frozen_20260325-194442",
+      "description": "QA head + [SEP] embedding only trainable (all other embeddings frozen)"
+    },
+    "random_baseline": {
+      "best_val_f1": 0.2990693801050996,
+      "model_dir": "/models/BaseQA_spe800k_frozen_random_20260325-195541",
+      "description": "Random init, QA head only"
+    },
+    "emergence_scores": {
+      "original_frozen_vs_random": 0.08595113416835426,
+      "fully_frozen_vs_random": -0.07495576728035097,
+      "nearly_frozen_vs_random": -0.0033257935993061816,
+      "embedding_adaptation_effect": 0.08927692776766044,
+      "sep_token_effect": 0.07162997368104479
+    }
+  },
+  "medium": {
+    "config": "medium",
+    "timestamp": "2026-03-25T19:33:44.108345",
+    "pretrained_model": "MediumQA_spe1500k_20251231-020410/toy_llm_unified_pretrained.pth",
+    "original_frozen": {
+      "best_val_f1": 0.4155189383938128,
+      "model_dir": "/models/MediumQA_spe1500k_frozen_20260325-193545",
+      "description": "QA head + token embeddings trainable"
+    },
+    "fully_frozen": {
+      "best_val_f1": 0.22007092952858587,
+      "model_dir": "/models/MediumQA_spe1500k_frozen_20260325-194804",
+      "description": "QA head only trainable (all embeddings frozen)"
+    },
+    "nearly_frozen_sep_only": {
+      "best_val_f1": 0.3169520040355103,
+      "model_dir": "/models/MediumQA_spe1500k_frozen_20260325-200113",
+      "description": "QA head + [SEP] embedding only trainable (all other embeddings frozen)"
+    },
+    "random_baseline": {
+      "best_val_f1": 0.3162873402024968,
+      "model_dir": "/models/MediumQA_spe1500k_frozen_random_20260325-203254",
+      "description": "Random init, QA head only"
+    },
+    "emergence_scores": {
+      "original_frozen_vs_random": 0.099231598191316,
+      "fully_frozen_vs_random": -0.09621641067391096,
+      "nearly_frozen_vs_random": 0.0006646638330135013,
+      "embedding_adaptation_effect": 0.0985669343583025,
+      "sep_token_effect": 0.09688107450692446
+    }
+  }
+}
