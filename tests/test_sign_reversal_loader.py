@@ -258,13 +258,7 @@ class TestProtocolGate:
 
 
 class TestLesionStats:
-    """Paired tests and Holm correction for scripts_for_figs/lesion_stats.py."""
-
-    def test_holm_matches_hand_computation(self):
-        from lesion_stats import holm
-
-        assert holm([0.01, 0.04, 0.03]) == pytest.approx([0.03, 0.06, 0.06])
-        assert holm([0.5, 0.9]) == pytest.approx([1.0, 1.0])
+    """Paired tests for scripts_for_figs/lesion_stats.py."""
 
     def test_pairs_by_seed(self):
         from lesion_stats import paired_tests

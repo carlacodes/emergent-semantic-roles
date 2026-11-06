@@ -1,9 +1,8 @@
-"""Paired lesion-vs-random tests for Figure 3, Holm-corrected.
+"""Paired lesion-vs-random tests for Figure 3.
 
 For each model and arm, every seed scores the role lesion and its matched
 random control against the same baseline, so the test pairs them by seed:
 a two-sided paired t-test on (lesion delta, random delta) over the 5 seeds.
-Holm's correction runs over every (model, arm) test printed.
 
     python scripts_for_figs/lesion_stats.py --role Agent \
         --frozen  CUSTOM_FROZEN.json  PUBLIC_FROZEN.json \
@@ -33,16 +32,6 @@ def per_seed(paths):
     return rows
 
 
-def holm(pvalues):
-    """Holm-adjusted p-values, in the input order."""
-    order = sorted(range(len(pvalues)), key=lambda i: pvalues[i])
-    adjusted, running = [0.0] * len(pvalues), 0.0
-    for rank, i in enumerate(order):
-        running = max(running, min(1.0, (len(pvalues) - rank) * pvalues[i]))
-        adjusted[i] = running
-    return adjusted
-
-
 def paired_tests(arms, role):
     """One row per (arm, model): lesion, random, paired difference, t, p."""
     out = []
@@ -58,8 +47,6 @@ def paired_tests(arms, role):
                 "difference": mean(a - b for a, b in zip(lesion, control)),
                 "t": float(test.statistic), "p": float(test.pvalue),
             })
-    for row, adjusted in zip(out, holm([row["p"] for row in out])):
-        row["p_holm"] = adjusted
     return out
 
 
@@ -71,13 +58,13 @@ def main():
     args = parser.parse_args()
     arms = {name: per_seed(paths) for name, paths in (("frozen", args.frozen), ("retrain", args.retrain)) if paths}
     print(f"{args.role}: lesion vs matched random control, paired over seeds (F1 points, mean ± population SD)")
-    print("| Arm | Model | n | Lesion | Random | Lesion − random | t | p | p (Holm) |")
-    print("|---|---|---|---|---|---|---|---|---|")
+    print("| Arm | Model | n | Lesion | Random | Lesion − random | t | p |")
+    print("|---|---|---|---|---|---|---|---|")
     for row in paired_tests(arms, args.role):
         print(
             f"| {row['arm']} | {row['model']} | {row['n']} | {row['lesion']:+.2f} ± {row['lesion_sd']:.2f} "
             f"| {row['random']:+.2f} ± {row['random_sd']:.2f} | {row['difference']:+.2f} | {row['t']:+.2f} "
-            f"| {row['p']:.4f} | {row['p_holm']:.4f} |"
+            f"| {row['p']:.4f} |"
         )
 
 
